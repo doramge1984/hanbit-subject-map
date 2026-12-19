@@ -393,7 +393,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 <section id="setup" data-tab="home"><div class="wrap">
   <span class="eyebrow">사전 세팅</span><span class="tmin">수업 전</span>
   <h2 class="sec">시작 전에 · 크롬과 구글 계정 준비</h2>
-  <p class="lead">아래 4가지를 먼저 해 두면 실습이 막히지 않아요.</p>
+  <p class="lead">아래 3가지를 먼저 해 두면 실습이 막히지 않아요.</p>
   <div class="grid" style="gap:14px">
   <div class="card chromecard" id="chromecard"><h3>① 크롬으로 열기</h3>
     <p>오늘 실습(제미나이, 제미나이 노트북, 구글 드라이브)은 모두 <b>크롬</b>에서 해요. 다른 앱이나 브라우저에서 열면 로그인이 풀리거나, 드라이브 ‘최근 문서’가 안 보일 수 있어요.</p>
@@ -401,12 +401,8 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <div class="cbtns"><a class="btnlink" href="https://apps.apple.com/kr/app/google-chrome/id535886823" target="_blank" rel="noopener">아이패드 · 크롬 설치·업데이트</a><a class="btnlink" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">갤럭시탭 · 크롬 설치·업데이트</a><a class="btnlink ghost" id="cc-open" href="#">크롬으로 이 웹교안 열기</a></div>
     <p class="hint" style="margin-top:8px;background:#fff7e0;border:1px solid #f3d98a;border-radius:10px;padding:8px 12px;color:#5a4300">🔄 <b>크롬이 이미 있어도 한 번 업데이트해요.</b> 위 버튼을 눌러 스토어에서 <b>‘업데이트’</b>가 보이면 눌러요(‘열기’만 보이면 최신이에요). 오래된 크롬은 제미나이·노트북 화면이 깨지거나 버튼이 안 보일 수 있어요.</p>
     <p class="hint" style="margin-top:8px">크롬을 설치했으면 크롬에서 <b>학교 구글 계정</b>으로 로그인해요. 이 웹교안의 제미나이·노트북·드라이브 버튼은 <b>자동으로 크롬에서</b> 열려요.</p></div>
-  <div class="card"><h3>② 크롬에서 구글 계정으로 로그인</h3>
-    <p>크롬 오른쪽 위 동그란 프로필을 눌러 로그인해요. <b>학교 구글 계정</b>이나 내 구글 계정을 써요. 이미 로그인돼 있으면 넘어가요.</p>
-    <div class="cbtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><a class="btnlink" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 계정 로그인하기</a><a class="btnlink ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">로그인 확인 · 제미나이 열기</a></div>
-    <p class="hint" style="margin-top:8px">제미나이가 열리고 오른쪽 위에 내 프로필이 보이면 준비 끝이에요.</p></div>
-  <div class="card" id="toolcheck"><h3>③ 제미나이·노트북이 열리는지 확인</h3>
-    <p>버튼을 눌러 열어 보고, 되면 <b>✓ 돼요</b>, 안 되면 <b>✕ 안 돼요</b>를 눌러요. 하나라도 안 되면 ④로 가요.</p>
+  <div class="card" id="toolcheck"><h3>② 제미나이·노트북이 열리는지 확인</h3>
+    <p>버튼을 눌러 열어 보고, 되면 <b>✓ 돼요</b>, 안 되면 <b>✕ 안 돼요</b>를 눌러요. 로그인 화면이 나오면 <b>학교 구글 계정</b>(또는 내 구글 계정)으로 로그인해요. 하나라도 안 되면 ③으로 가요.</p>
     <ol class="tcl">
       <li data-k="gem"><div class="tq"><b>제미나이</b> · 채팅창에 “안녕”을 쳐서 <b>답이 오면</b> 성공<a class="btnlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기</a></div><div class="tyn"><button type="button" data-v="1">✓ 돼요</button><button type="button" data-v="0">✕ 안 돼요</button></div></li>
       <li data-k="nb"><div class="tq"><b>제미나이 노트북</b> · <b>‘새 노트북 만들기’</b>가 보이면 성공<a class="btnlink" href="https://notebook.google.com" target="_blank" rel="noopener">노트북 열기</a></div><div class="tyn"><button type="button" data-v="1">✓ 돼요</button><button type="button" data-v="0">✕ 안 돼요</button></div></li>
@@ -415,12 +411,12 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     </ol>
     <div class="tres" id="tres"></div>
     <details class="tfaq"><summary>이런 화면이 나오면?</summary><ul>
-      <li><b>“사용할 수 없음 / 관리자에게 문의”</b> → 학교 계정에서 아직 꺼져 있는 거예요. ④ 선생님 계정을 빌려요.</li>
-      <li><b>로그인 화면만 계속 나와요</b> → ②로 돌아가 크롬에 로그인했는지 확인해요.</li>
-      <li><b>사이트 도구·만화만 안 보여요</b> → 크롬·앱을 업데이트하고 새로고침해요. 그래도 없으면 짝꿍 화면으로 같이 하거나 ④로 가요.</li>
+      <li><b>“사용할 수 없음 / 관리자에게 문의”</b> → 학교 계정에서 아직 꺼져 있는 거예요. ③ 선생님 계정을 빌려요.</li>
+      <li><b>로그인 화면만 계속 나와요</b> → 크롬 오른쪽 위 동그란 프로필을 눌러 로그인했는지 확인해요.</li>
+      <li><b>사이트 도구·만화만 안 보여요</b> → 크롬·앱을 업데이트하고 새로고침해요. 그래도 없으면 짝꿍 화면으로 같이 하거나 ③으로 가요.</li>
     </ul></details></div>
-  <div class="card" id="loanacct"><h3>④ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
-    <p>③에서 안 되는 게 있거나 구글 계정이 없으면, 내 <b>반·번호</b>에 맞는 계정으로 로그인해요. <b>비밀번호는 선생님이 칠판이나 종이로 알려 줘요.</b> (이 페이지에는 적지 않아요.)</p>
+  <div class="card" id="loanacct"><h3>③ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
+    <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 내 <b>반·번호</b>에 맞는 계정으로 로그인해요. <b>비밀번호는 선생님이 칠판이나 종이로 알려 줘요.</b> (이 페이지에는 적지 않아요.)</p>
     <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px">아이디 뒤에 <b>@aaj.kr</b>을 붙여요. 예: <code>aa101@aaj.kr</code> · <b>내 교시 줄</b>에서 선생님이 알려 준 번호 하나를 써요.</p><div class="acg"><b>1교시</b><span><code>aa101</code> <code>aa102</code> <code>aa103</code> <code>aa104</code> <code>aa105</code> <code>aa106</code> <code>aa107</code> <code>aa108</code> <code>aa109</code> <code>aa110</code> <code>aa111</code> <code>aa112</code></span></div><div class="acg"><b>3교시</b><span><code>aa113</code> <code>aa114</code> <code>aa115</code> <code>aa116</code> <code>aa117</code> <code>aa118</code> <code>aa119</code> <code>aa120</code> <code>aa121</code> <code>aa122</code> <code>aa123</code> <code>aa124</code> <code>aa125</code></span></div><div class="acg"><b>6교시</b><span><code>aa126</code> <code>aa127</code> <code>aa128</code> <code>aa129</code> <code>aa130</code> <code>aa131</code> <code>aa132</code> <code>aa133</code> <code>aa134</code> <code>aa135</code> <code>aa136</code> <code>aa137</code></span></div><div class="acg"><b>7교시</b><span><code>aa138</code> <code>aa139</code> <code>aa140</code> <code>aa141</code> <code>aa142</code> <code>aa143</code> <code>aa144</code> <code>aa145</code> <code>aa146</code> <code>aa147</code> <code>aa148</code> <code>aa149</code> <code>aa150</code></span></div></div>
     <p class="hint" style="margin-top:8px">수업이 끝나면 크롬 프로필에서 <b>로그아웃</b>해요. 빌린 계정에는 이름·점수 같은 개인정보를 적지 않아요.</p></div>
   </div>
@@ -1305,7 +1301,7 @@ ov.addEventListener('click',function(){ov.style.display='none'});document.addEve
 (function(){var K='wirye_check_v1',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 var box=document.getElementById('toolcheck');if(!box)return;
 function draw(){var lis=box.querySelectorAll('.tcl li'),n=0,no=[];lis.forEach(function(li){var v=S[li.dataset.k];li.classList.toggle('ok',v===1);li.classList.toggle('no',v===0);if(v===1)n++;if(v===0)no.push(li.querySelector('b').textContent)});
-var r=document.getElementById('tres');if(no.length){r.className='tres no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+' → <a href="#loanacct">④ 선생님 계정 빌리기</a>로 가서 그 계정으로 다시 확인해요.'}
+var r=document.getElementById('tres');if(no.length){r.className='tres no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+' → <a href="#loanacct">③ 선생님 계정 빌리기</a>로 가서 그 계정으로 다시 확인해요.'}
 else if(n===lis.length){r.className='tres ok';r.innerHTML='✅ 모두 돼요! 오늘 실습 준비 끝이에요.'}else{r.className='tres';r.innerHTML=''}
 if(window.onToolCheck)window.onToolCheck(S,n,no)}
 box.addEventListener('click',function(e){var b=e.target.closest('.tyn button');if(!b)return;var k=b.closest('li').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw()});
