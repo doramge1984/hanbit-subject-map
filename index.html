@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>노트북LM으로 짜는 내 2학년 과목 · 위례한빛고 1학년 특강</title>
+<meta name="claude:search" content="고등학교 1학년이 노트북LM으로 2학년 선택과목을 직접 짜 보는 60분 실습 웹교안입니다. 대학 권장과목 문서를 먼저 소스로 넣어 희망 학과의 과목을 찾고, 그 결과를 소스로 바꿔 학교 편제표와 겹쳐 학기별 계획과 우선순위를 정합니다. 흰 바탕에 구글 블루와 제미나이 그라데이션, 접고 펼치는 단계 카드와 완료 버튼, 복사 버튼이 있는 프롬프트가 있고, 강사 모드를 켜면 강사 메모가 보입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --cream:#ffffff;--cream-2:#f1f3f4;--paper:#ffffff;
+    --navy:#243551;--navy-2:#34496b;--teal:#1e8e3e;--terra:#1967d2;--gold:#e8a020;
+    --ink:#2f2a24;--muted:#7a7064;--line:#e8eaed;--shadow:0 14px 40px rgba(36,53,81,.14);
+  }
+  *{box-sizing:border-box;min-width:0;}
+  html{scroll-behavior:smooth;font-size:21px;}
+  body{margin:0;font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);line-height:1.72;overflow-x:clip;
+    background:radial-gradient(1200px 600px at 80% -10%,#f8f9fa 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#ffffff 0%,transparent 55%),var(--cream);}
+  a{color:var(--terra);}
+  :focus-visible{outline:3px solid #4285f4;outline-offset:2px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12);}
+  .nav-inner{max-width:1240px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .brand{font-weight:600;color:#fff;display:flex;align-items:center;gap:8px;font-size:1.02rem;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px rgba(25,103,210,.18);}
+  .nav-links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .nav-links a{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 3px 10px rgba(25,103,210,.35);animation:navGlow 3.6s ease-in-out infinite;}
+  .nav-links a:nth-child(2){animation-delay:.3s;}.nav-links a:nth-child(3){animation-delay:.6s;}.nav-links a:nth-child(4){animation-delay:.9s;}.nav-links a:nth-child(5){animation-delay:1.2s;}.nav-links a:nth-child(6){animation-delay:1.5s;}.nav-links a:nth-child(7){animation-delay:1.8s;}
+  .nav-links a:hover{background:linear-gradient(135deg,#5a95f6,#ab85d6);transform:translateY(-1px);}
+  @keyframes navGlow{0%,100%{box-shadow:0 3px 10px rgba(25,103,210,.35),0 0 8px rgba(66,133,244,.35);}50%{box-shadow:0 3px 12px rgba(25,103,210,.45),0 0 20px rgba(110,168,255,.75);}}
+  .tbtn{margin-left:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(255,255,255,.85);border-radius:999px;padding:5px 13px;font:600 .74rem/1.4 inherit;cursor:pointer;min-height:32px;}
+  body.tm .tbtn{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px;}
+  section{padding:62px 0;border-bottom:1px dashed var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#80868b;margin-bottom:14px;}
+  .eyebrow::before{content:"✦";color:#9b72cb;}
+  h2.sec{font-size:1.9rem;margin:0 0 10px;color:var(--navy);font-weight:600;letter-spacing:-.01em;line-height:1.3;}
+  .lead{font-size:1.06rem;color:var(--muted);max-width:760px;margin:0 0 26px;}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:74px 0 64px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(36,53,81,.04),transparent 40%);}
+  .stamp-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid #dadce0;color:#5f6368;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.8rem;letter-spacing:.12em;background:rgba(255,255,255,.5);}
+  .hero h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1.15;margin:20px 0 14px;color:var(--navy);font-weight:600;letter-spacing:-.035em;}
+  .hl{background:linear-gradient(100deg,#4285f4,#9b72cb 40%,#d96570 72%,#f2994a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.sub{font-size:1.1rem;color:var(--navy-2);max-width:720px;margin:0 0 26px;}
+  .meta-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .chip{background:var(--paper);border-radius:22px;padding:10px 15px;font-size:.88rem;color:var(--navy-2);font-weight:600;box-shadow:0 4px 14px rgba(36,53,81,.08);}
+  .chip b{color:var(--terra);}
+
+  /* 흐름 띠 */
+  .flowmap{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin:8px 0 0;}
+  .fstep{flex:1 1 210px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(232,160,32,.4);border-left:4px solid var(--accent);border-radius:14px;padding:10px 12px;box-shadow:0 4px 12px rgba(36,53,81,.06);text-decoration:none;}
+  .fstep:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(36,53,81,.12);}
+  .fnum{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;color:#fff;background:var(--accent);}
+  .fmeta b{display:block;font-size:.86rem;color:var(--navy);line-height:1.25;font-weight:600;}
+  .fmeta .ft{display:block;font-size:.7rem;color:var(--muted);}
+  .a1{--accent:#174ea6;}.a2{--accent:#1967d2;}.a3{--accent:#4285f4;}.a4{--accent:#8ab4f8;}
+
+  /* 소스 보드 */
+  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;}
+  .bcol{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 28px rgba(36,53,81,.10),0 2px 6px rgba(36,53,81,.05);display:flex;flex-direction:column;gap:8px;}
+  .bcol .bt{font-size:.74rem;font-weight:600;letter-spacing:.12em;color:#80868b;}
+  .src{border-radius:12px;padding:8px 12px;font-size:.84rem;font-weight:600;color:var(--navy);background:#f8f9fa;border:1px solid var(--line);}
+  .src.new{background:#e8f0fe;border-color:#aecbfa;color:#174ea6;}
+  .src.new::after{content:"  NEW";font-size:.64rem;font-weight:700;color:#9b72cb;letter-spacing:.08em;}
+  .bcol p{margin:auto 0 0;font-size:.8rem;color:var(--muted);line-height:1.55;}
+  @media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+  /* CARDS */
+  .grid{display:grid;gap:18px;}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(36,53,81,.12),0 2px 6px rgba(36,53,81,.06);}
+  .card h3{margin:0 0 8px;color:var(--navy);font-size:1.05rem;font-weight:600;}
+  .card p{margin:0;color:var(--muted);font-size:.92rem;}
+  .card .kn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600;font-size:.85rem;margin-bottom:8px;}
+  @media(max-width:860px){.grid-3,.grid-2{grid-template-columns:minmax(0,1fr);}}
+
+  /* STEP CARDS */
+  .stepcard{background:var(--paper);border-radius:24px;padding:0 28px;margin-bottom:1.6rem;box-shadow:0 6px 20px rgba(36,53,81,.05),0 0 22px rgba(25,103,210,.16);scroll-margin-top:74px;animation:cardGlow 3.6s ease-in-out infinite;}
+  @keyframes cardGlow{0%,100%{box-shadow:0 6px 20px rgba(36,53,81,.05),0 0 18px rgba(25,103,210,.12);}50%{box-shadow:0 6px 20px rgba(36,53,81,.05),0 0 30px rgba(25,103,210,.26);}}
+  .stepcard .head{display:flex;align-items:center;gap:14px;cursor:pointer;padding:22px 0;user-select:none;}
+  .stepcard .head:hover h3{color:var(--terra);}
+  .stepcard .num{flex:none;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.15rem;box-shadow:0 5px 14px rgba(25,103,210,.35);}
+  .stepcard .head h3{margin:0;color:var(--navy);font-size:1.2rem;font-weight:600;line-height:1.35;}
+  .donebtn{flex:none;margin-left:auto;border:1px solid var(--line);background:var(--cream-2);color:var(--muted);border-radius:999px;padding:5px 13px;font:600 .78rem/1.4 inherit;cursor:pointer;min-height:32px;}
+  .donebtn:hover{border-color:var(--teal);color:var(--teal);}
+  .stepcard.done .donebtn{background:var(--teal);color:#fff;border-color:var(--teal);}
+  .stepcard.done .num{background:var(--teal);box-shadow:0 2px 8px rgba(60,64,67,.14);}
+  .stepcard.done .head h3{color:var(--muted);}
+  .chev{flex:none;color:var(--terra);font-size:1.05rem;transition:transform .2s;}
+  .stepcard.collapsed .chev{transform:rotate(-90deg);}
+  .m-body{padding:0 0 26px;}
+  .stepcard.collapsed .m-body{display:none;}
+  .stepcard p{margin:6px 0;}
+  .stepcard ol,.stepcard ul{margin:8px 0 0;padding-left:22px;}
+  .stepcard li{margin-bottom:7px;}
+  .note{background:#f8f9fa;border-left:4px solid #4285f4;border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px;font-size:.92rem;color:var(--navy-2);}
+  .warn{background:#fff1f0;border-left:4px solid #e05555;border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px;font-size:.92rem;color:#7a2020;}
+  .plabel{margin:18px 0 6px;font-weight:600;font-size:.88rem;color:var(--navy);}
+  .prompt-box{background:#fff;border:1px solid #d4e2ff;border-radius:14px;padding:16px 92px 16px 18px;font-size:.9rem;color:var(--ink);line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;position:relative;margin:6px 0;}
+  .prompt-box .copy{position:absolute;top:10px;right:10px;background:#1967d2;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:34px;font:600 .78rem/1 inherit;cursor:pointer;box-shadow:0 3px 10px rgba(25,103,210,.3);}
+  .prompt-box .copy.ok{background:var(--teal);}
+  .btnlink{display:inline-flex;align-items:center;min-height:44px;margin:10px 10px 4px 0;background:#1967d2;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:0 22px;border-radius:14px;box-shadow:0 4px 14px rgba(60,64,67,.16);}
+  .btnlink.ghost{background:#fff;color:#1967d2;border:1px solid #aecbfa;box-shadow:none;}
+  .rules{list-style:none;padding:0!important;counter-reset:r;display:grid;gap:8px;}
+  .rules li{counter-increment:r;display:flex;gap:12px;align-items:baseline;background:#f8f9fa;border-radius:14px;padding:11px 16px;margin:0!important;}
+  .rules li::before{content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:600;transform:translateY(3px);}
+  .rules li.key::before{background:linear-gradient(135deg,#4285f4,#9b72cb);}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:.74rem;letter-spacing:.08em;color:#80868b;font-weight:600;}
+  td b{color:var(--terra);font-weight:600;}
+
+  /* 강사 모드 */
+  details.tip{display:none;margin-top:16px;background:#fef7e0;border:1px solid #f9d97b;border-radius:14px;padding:2px 18px;}
+  body.tm details.tip{display:block;}
+  details.tip summary{cursor:pointer;font-weight:600;color:#7a4f00;padding:12px 0;list-style:none;font-size:.9rem;}
+  details.tip summary::-webkit-details-marker{display:none;}
+  details.tip summary::before{content:"▸  ";}
+  details.tip[open] summary::before{content:"▾  ";}
+  .tip-body{padding:0 0 14px;color:#5c3d00;font-size:.88rem;}
+  .tip-body ul{margin:0;padding-left:20px;}
+  .tip-body a{color:#7a4f00;}
+  .tmin{display:none;margin-left:8px;font-size:.7rem;font-weight:600;color:#7a4f00;background:#fef7e0;border:1px solid #f9d97b;border-radius:999px;padding:2px 9px;vertical-align:middle;}
+  body.tm .tmin{display:inline-block;}
+
+  .why-box{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#f1f3f4;border-radius:20px;padding:34px 32px;box-shadow:var(--shadow);text-align:center;}
+  .why-box h3{color:#fff;margin:0 0 12px;font-size:1.35rem;font-weight:600;}
+  .why-box p{color:#d9e0ec;margin:0 0 8px;}
+  footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.8rem;}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.nav-links a,.stepcard{animation:none;}}
+  @media(max-width:600px){
+    html{font-size:18px;}
+    .nav-links{margin-left:0;}
+    .stepcard{padding:0 18px;}
+    .stepcard .head{flex-wrap:wrap;}
+    .prompt-box{padding:52px 16px 14px;}
+    .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:#80868b;font-size:.78rem}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
+  <div class="nav-links" aria-label="단계로 이동">
+    <a href="#step1" title="권장과목 문서">1</a><a href="#step2" title="희망 학과">2</a><a href="#step3" title="섞이지 않았나">3</a><a href="#step4" title="메모를 소스로">4</a><a href="#step5" title="편제표 비교">5</a><a href="#step6" title="우선순위">6</a><a href="#step7" title="놓친 과목">7</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a>
+    <button class="tbtn" id="tbtn" type="button" aria-pressed="false">강사 모드</button>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="stamp-badge">NOTEBOOKLM · 고교학점제 실습</span>
+  <h1>노트북LM으로 짜는<br><span class="hl">내 2학년 과목 계획</span></h1>
+  <p class="sub">대학이 원하는 과목을 먼저 찾고, 그걸 우리 학교 편제표에 겹쳐서 언제 무엇을 들을지 정해요. 노트북LM은 내가 넣은 자료 안에서만 답하니까, 자료를 하나씩 넣으며 진행해요.</p>
+  <div class="meta-row">
+    <span class="chip">대상 <b>1학년</b></span>
+    <span class="chip">시간 <b>60분</b></span>
+    <span class="chip">도구 <b>노트북LM</b></span>
+    <span class="chip">입시 <b>2029학년도</b></span>
+  </div>
+</div></header>
+
+<section id="flow"><div class="wrap">
+  <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 5분</span>
+  <h2 class="sec">자료를 하나씩 넣으며 과목 지도를 완성해요</h2>
+  <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
+  <div class="flowmap">
+    <a class="fstep a1" href="#step1"><span class="fnum">1</span><span class="fmeta"><b>권장과목 문서</b><span class="ft">하나만 넣기</span></span></a>
+    <a class="fstep a1" href="#step2"><span class="fnum">2</span><span class="fmeta"><b>희망 학과</b><span class="ft">핵심·권장 과목</span></span></a>
+    <a class="fstep a2" href="#step3"><span class="fnum">3</span><span class="fmeta"><b>섞이지 않았나</b><span class="ft">소스 없는 AI와 비교</span></span></a>
+    <a class="fstep a2" href="#step4"><span class="fnum">4</span><span class="fmeta"><b>메모 → 소스</b><span class="ft">내 과목 목록</span></span></a>
+    <a class="fstep a3" href="#step5"><span class="fnum">5</span><span class="fmeta"><b>편제표 겹치기</b><span class="ft">학기별 표시</span></span></a>
+    <a class="fstep a3" href="#step6"><span class="fnum">6</span><span class="fmeta"><b>우선순위</b><span class="ft">핵심·선수·권장</span></span></a>
+    <a class="fstep a4" href="#step7"><span class="fnum">7</span><span class="fmeta"><b>놓친 과목</b><span class="ft">학교 밖에서 채우기</span></span></a>
+  </div>
+  <div class="board" aria-label="단계마다 노트북에 들어 있는 소스">
+    <div class="bcol"><span class="bt">STEP 1 – 3</span><div class="src new">대학 권장과목 문서</div><p>이 문서 하나만 넣고 내 학과의 과목을 찾아요</p></div>
+    <div class="bcol"><span class="bt">STEP 4</span><div class="src">대학 권장과목 문서</div><div class="src new">내 과목 목록</div><p>찾은 결과를 메모로 저장해 소스로 바꿔요</p></div>
+    <div class="bcol"><span class="bt">STEP 5 – 7</span><div class="src">내 과목 목록</div><div class="src new">우리 학교 편제표</div><p>겹쳐서 학기별 계획과 우선순위를 정해요</p></div>
+    <div class="bcol"><span class="bt">BONUS</span><div class="src">내 과목 목록</div><div class="src">우리 학교 편제표</div><div class="src new">실제 시간표</div><p>시간표가 나오면 블록이 겹치는지 봐요</p></div>
+  </div>
+  <details class="tip"><summary>강사 메모 · 도입</summary><div class="tip-body">이론은 위 두 줄만 말하고 바로 노트북LM을 열어요. 학교 구글 계정으로 새 노트북을 만들게 해요. 프롬프트 기법 이름은 마지막에 6분만 다뤄요.</div></details>
+</div></section>
+
+<section id="hands"><div class="wrap">
+  <span class="eyebrow">따라하기</span>
+  <h2 class="sec">실습 — 7단계로 내 과목 지도 만들기</h2>
+  <p class="lead">각 단계를 마치면 ✅ 완료를 눌러 체크하세요. 제목을 누르면 접고 펼 수 있어요.</p>
+
+  <div class="stepcard" id="step1">
+    <div class="head"><div class="num">1</div><h3>대학 권장과목 문서만 소스로 넣기<span class="tmin">5분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p><b>편제표는 아직 넣지 않아요.</b> 먼저 이 문서 하나만 넣고, AI가 정말 이 문서 안에서만 답하는지 확인해요. 둘 중 하나를 내려받아 노트북LM에 소스로 추가하세요.</p>
+      <div class="grid grid-2" style="margin-top:14px">
+        <div class="card"><h3>5개 대학 공동 권장과목</h3><p>경희대·고려대·성균관대·연세대·중앙대가 함께 연구한 자연계열 권장과목을 바탕으로 만든 중앙대 2028 공식 안내 PDF예요.</p><a class="btnlink" href="https://admission.cau.ac.kr/files/2026/CAU_2028_subjects.pdf" target="_blank" rel="noopener">PDF 열기</a></div>
+        <div class="card"><h3>대입정보포털 어디가</h3><p>45개 대학의 모집단위별 핵심과목과 권장과목이 있어요. 검색창에 ‘권장과목’을 넣어 2028학년도 자료를 받아요. 엑셀이면 구글 시트로 열거나 PDF로 저장해서 올려요.</p><a class="btnlink ghost" href="https://www.adiga.kr" target="_blank" rel="noopener">어디가 열기</a></div>
+      </div>
+      <div class="warn">이 자료는 <b>2028학년도</b> 기준이에요. 우리는 <b>2029학년도</b> 입시라서 2학년 봄에 희망 대학 입학처에서 꼭 다시 확인해요.</div>
+      <p class="plabel">문서를 제대로 읽었는지 확인</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스가 어떤 자료인지 세 줄로 설명해 줘. 이 소스에 나오는 학과나 계열 이름을 모두 적어 줘.</div>
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body"><ul><li>수업 전에 두 자료를 직접 올려 보세요. 어디가 엑셀이 바로 안 올라가면 PDF로 저장해 나눠 주는 게 빨라요.</li><li>5개 대학 문서는 자연계열 중심이에요. 인문계열 학생은 어디가 자료를 쓰게 해요.</li></ul></div></details>
+    </div>
+  </div>
+
+  <div class="stepcard" id="step2">
+    <div class="head"><div class="num">2</div><h3>내 희망 학과가 원하는 과목 찾기<span class="tmin">7분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p>학과를 정했으면 학과로, 아직 못 정했으면 계열로 찾아요. 결과는 <b>핵심과목·권장과목 목록</b>이에요.</p>
+      <p class="plabel">학과를 정했어요</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
+나의 희망 학과는 (     )야.
+이 학과에 가려면 고등학교에서 들어야 할 핵심과목과 권장과목을 표로 정리해 줘. 칸마다 출처 번호를 붙여 줘.</div>
+      <p class="plabel">아직 못 정했어요</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>나는 아직 희망 학과를 못 정했어. 내가 좋아하는 것과 잘하는 것을 알 수 있게 나에게 질문을 5개만 해 줘.
+내가 답하면 어울리는 계열 2개를 골라 주고, 올려 둔 소스에서 그 계열의 핵심과목과 권장과목을 출처 번호와 함께 찾아 줘. 소스에 없으면 '소스에 없음'이라고 적어 줘.</div>
+    </div>
+  </div>
+
+  <div class="stepcard" id="step3">
+    <div class="head"><div class="num">3</div><h3>다른 자료가 섞이지 않았는지 확인하기<span class="tmin">3분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p>같은 질문을 <b>소스 없는 제미나이 채팅</b>에도 넣어서 두 답을 비교해요.</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>(     )대학 (     )학과에 가려면 고등학교에서 어떤 과목을 들어야 해?</div>
+      <div class="note">어느 쪽에 출처 번호가 있나요? 문서에 없는 대학을 물었을 때 노트북LM은 뭐라고 하나요? 두 답이 다르면 대학 입학처 원본으로 확인해요.</div>
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body">한 학생 화면을 띄워 반 전체가 같이 보면 효과가 커요.</div></details>
+    </div>
+  </div>
+
+  <div class="stepcard" id="step4">
+    <div class="head"><div class="num">4</div><h3>찾은 결과를 메모로 저장해 소스로 바꾸기<span class="tmin">4분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p>2단계 답을 소스로 바꾸면, 이제 AI는 <b>“내 과목 목록”</b>이라는 나만의 자료를 갖게 돼요.</p>
+      <ol class="rules">
+        <li>2단계 답 아래의 ‘메모에 저장’을 눌러요.</li>
+        <li>오른쪽 스튜디오에서 그 메모를 열고 ‘소스로 변환’을 눌러요.</li>
+        <li>왼쪽 소스 목록에서 이름을 ‘내 과목 목록’으로 바꿔요.</li>
+        <li>‘소스에 없음’으로 나온 줄은 지우지 말고 둬요. 입학처에서 직접 확인할 목록이에요.</li>
+      </ol>
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body">메뉴 이름은 노트북LM 화면이 바뀌면 달라질 수 있어요. 수업 전날 학생 계정 화면으로 맞춰 보세요. 멘트: “방금 AI의 답을 다시 AI의 재료로 만든 거예요.”</div></details>
+    </div>
+  </div>
+
+  <div class="stepcard" id="step5">
+    <div class="head"><div class="num">5</div><h3>편제표를 넣고 학기별로 표시하기<span class="tmin">12분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p>이제 우리 학교 <b>교육과정 편제표</b>를 소스로 추가해요. 내 과목 목록과 편제표를 겹쳐서, 어느 학기에 무엇을 들어야 하는지 한눈에 봐요.</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>'내 과목 목록'과 '편제표' 소스만 사용해.
+1) 내 과목 목록의 과목이 편제표에 있는지 하나씩 확인해 줘. 있으면 몇 학년 몇 학기에 열리는지 적고, 없으면 '편제표에 없음'이라고 적어 줘.
+2) 2-1, 2-2, 3-1, 3-2 학기를 열로 하는 표를 만들어 줘. 핵심과목은 ★, 권장과목은 ☆로 표시해 줘.
+3) 칸마다 출처 번호를 붙여 줘.</div>
+      <div class="note">AI가 만든 표에서 한 과목만 골라 편제표 원본과 눈으로 맞춰 봐요. 학기가 틀리면 “이 과목의 학기를 편제표에서 다시 확인해 줘”라고 말해요.</div>
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body">편제표가 이미지로 된 표면 과목 이름을 잘못 읽을 수 있어요. 수업 전에 꼭 올려 보고, 안 되면 과목 목록을 글자로 옮긴 파일을 따로 준비해 주세요.</div></details>
+    </div>
+  </div>
+
+  <div class="stepcard" id="step6">
+    <div class="head"><div class="num">6</div><h3>꼭 들을 과목부터 순서 정하기<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p>들어야 할 과목이 많아도 순서를 정하는 기준은 단순해요.</p>
+      <ol class="rules">
+        <li class="key"><span><b>핵심과목</b>이 가장 먼저예요. 대학이 “꼭” 들으라고 한 과목이에요.</span></li>
+        <li><span><b>선수과목</b>을 앞에 챙겨요. 물리학을 들어야 역학과 에너지를 들을 수 있어요. 앞 과목을 놓치면 뒤 과목까지 막혀요.</span></li>
+        <li><span>그다음이 <b>권장과목</b>이에요.</span></li>
+      </ol>
+      <p class="plabel">우선순위와 1·2·3순위 조합 만들기</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>'내 과목 목록'과 '편제표' 소스만 사용해.
+과목마다 우선순위를 매겨 줘. 핵심과목이 먼저, 그다음 권장과목이야. 다른 과목을 듣기 전에 먼저 들어야 하는 선수과목은 더 앞에 둬.
+과목 옆에 그 순위를 준 이유를 한 줄로 적어 줘.
+그리고 이 순서대로 2학년 1학기에 들을 과목을 1순위, 2순위, 3순위 조합으로 나눠서 표로 보여 줘. 1순위 과목을 못 들으면 2순위로 바로 갈 수 있게.</div>
+      <div class="card" style="margin-top:18px;border:2px solid #aecbfa">
+        <h3>웹앱으로 내 3년 과목 지도 그려 보기</h3>
+        <p>우리 학교 편제표가 그대로 들어 있는 지도예요. 4단계에서 만든 ‘내 과목 목록’을 붙여 넣으면 핵심·권장과목이 지도에 표시되고, 과목을 누르면 묶음 개수·학점·이어 듣는 과목을 자동으로 검사해요. 1·2·3순위 계획도 저장해서 비교할 수 있어요.</p>
+        <a class="btnlink" href="map.html" target="_blank" rel="noopener">3년 과목 지도 열기</a>
+      </div>
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body">“한 번만 열리는 과목은 그 학기를 놓치면 끝”이라는 것도 한 줄 덧붙여 주세요.</div></details>
+    </div>
+  </div>
+
+  <div class="stepcard" id="step7">
+    <div class="head"><div class="num">7</div><h3>우리 학교에 없거나 놓친 과목 채우기<span class="tmin">5분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="m-body">
+      <p>듣고 싶은 과목이 편제표에 없거나, 어쩔 수 없이 선수과목을 놓쳐도 끝이 아니에요.</p>
+      <div class="grid grid-2" style="margin-top:12px">
+        <div class="card"><span class="kn">1</span><h3>경기이음온학교</h3><p>학교에서 열기 어려운 과목을 실시간 쌍방향 원격수업으로 들어요.</p></div>
+        <div class="card"><span class="kn">2</span><h3>공동교육과정</h3><p>듣는 학생이 적은 과목이나 심화 과목을 여러 학교가 함께 열어요.</p></div>
+        <div class="card"><span class="kn">3</span><h3>학교 밖 학점 인정 · 이중학점</h3><p>지역 기관이나 대학이 여는 강좌도 학점으로 인정받을 수 있어요.</p></div>
+        <div class="card"><span class="kn">4</span><h3>온라인 이수</h3><p>출석이 모자라 못 딴 학점은 교육부 온라인 학습 플랫폼에서 다시 채울 수 있어요.</p></div>
+      </div>
+      <div class="note"><b>신청은 학교를 통해서 해요.</b> 2학년 과목 수요조사 때 담임 선생님이나 교육과정 담당 선생님께 말해요. 대학은 학교에 없어서 못 들은 것과 있었는데 안 들은 것을 다르게 봐요.</div>
+      <p class="plabel">편제표에 없는 과목 확인하기</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>'편제표에 없음'으로 나온 과목은 (     )이야. 편제표에서 내용이 가장 가까운 과목을 찾아 주고, 왜 가까운지 한 줄로 설명해 줘. 출처 번호를 붙여 줘.</div>
+      <a class="btnlink" href="https://more.goe.go.kr/hagjeomje/" target="_blank" rel="noopener">경기 고교학점제 지원센터</a>
+      <details class="tip"><summary>강사 확인용 사이트</summary><div class="tip-body"><ul><li><a href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/03/bdfa75f5-7365-4c7d-825d-3424a5928941.pdf" target="_blank" rel="noopener">경기도교육청 2026 고교학점제 학생 안내 PDF</a>: 네 가지 길의 원본. 신청 방법·시기는 여기에도 없음</li><li>경기이음온학교 단독 홈페이지는 못 찾음. 지원센터에서 들어가는 길이 있는지 확인</li><li>위례한빛고 신청 시기와 방법은 천민경 선생님께 확인</li></ul></div></details>
+    </div>
+  </div>
+</div></section>
+
+<section id="names"><div class="wrap">
+  <span class="eyebrow">정리</span><span class="tmin">6분</span>
+  <h2 class="sec">방금 쓴 프롬프트에 이름 붙이기</h2>
+  <p class="lead">새로 배우는 이론은 없어요. 오늘 이미 쓴 프롬프트에 이름만 붙여요.</p>
+  <div class="card">
+    <table class="stack">
+      <thead><tr><th>이름</th><th>오늘 쓴 곳</th><th>한 줄 설명</th></tr></thead>
+      <tbody>
+        <tr><td data-l="이름"><b>근거 제한</b></td><td data-l="오늘 쓴 곳">“소스에 있는 내용만 사용해”</td><td data-l="한 줄 설명">AI가 지어내는 답을 막아요</td></tr>
+        <tr><td data-l="이름"><b>메타 프롬프트</b></td><td data-l="오늘 쓴 곳">2단계 “나에게 질문을 5개만 해 줘”</td><td data-l="한 줄 설명">무엇을 물어야 할지 AI에게 맡겨요</td></tr>
+        <tr><td data-l="이름"><b>ToT (생각의 나무)</b></td><td data-l="오늘 쓴 곳">6단계 1·2·3순위 조합</td><td data-l="한 줄 설명">길을 여러 갈래로 나눠 놓고 따져 봐요</td></tr>
+        <tr><td data-l="이름"><b>레드팀</b></td><td data-l="오늘 쓴 곳">아래 ①</td><td data-l="한 줄 설명">일부러 반대편에 서서 구멍을 찾아요</td></tr>
+        <tr><td data-l="이름"><b>리버스 프롬프팅</b></td><td data-l="오늘 쓴 곳">아래 ②</td><td data-l="한 줄 설명">결과를 보고 그걸 만든 프롬프트를 거꾸로 써요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px">
+    <div><p class="plabel">① 레드팀: 내 계획의 약점 찾기</p><div class="prompt-box"><button class="copy" type="button">복사</button>너는 까다로운 입학사정관이야. 내 1순위 조합과 학기별 계획을 보고 칭찬은 빼고 약점만 2개 찾아 줘. 고칠 방법도 한 줄씩 알려 줘.</div></div>
+    <div><p class="plabel">② 리버스 프롬프팅: 오늘의 프롬프트를 하나로</p><div class="prompt-box"><button class="copy" type="button">복사</button>오늘 내가 만든 학기별 과목 계획표를 한 번에 다시 만들려면 어떤 프롬프트를 쓰면 될까? 역할, 사용할 소스, 조건, 출력 형식을 담아 프롬프트 하나로 써 줘.</div></div>
+  </div>
+</div></section>
+
+<section id="bonus"><div class="wrap">
+  <span class="eyebrow">보너스</span>
+  <h2 class="sec">학교 실제 시간표가 나오면</h2>
+  <p class="lead">오늘 만든 노트북을 지우지 마세요. 실제 시간표가 나오면 소스로 하나 더 넣기만 하면 돼요.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <ol class="rules">
+        <li>학교에서 받은 실제 시간표나 선택과목 블록 안내를 소스로 올려요.</li>
+        <li>오른쪽 프롬프트로 내 1순위 조합이 블록에서 겹치는지 확인해요.</li>
+        <li>겹치면 핵심과목과 선수과목을 남기고, 빠진 과목은 2순위 조합이나 학교 밖 과목으로 채워요.</li>
+        <li>수강신청 전에 결과를 담임 선생님과 한 번 확인해요.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>새로 올린 실제 시간표와 '내 과목 목록', '편제표'만 사용해.
+1) 내 1순위 조합의 과목이 각각 어느 블록에 있는지 적어 줘.
+2) 같은 블록에 두 과목이 걸리면 알려 줘. 우선순위(핵심 → 선수 → 권장)가 낮은 쪽을 2·3순위 조합에서 바꿀 과목으로 제안해 줘.
+3) 마지막으로 요일×교시 표로 내 시간표를 보여 줘.</div>
+      <div class="note"><b>같은 블록 = 하나만.</b> 한 블록 안의 과목은 같은 시간에 열려요. 시간표가 이미지라면 한 과목이라도 원본과 눈으로 맞춰 봐요.</div>
+    </div>
+  </div>
+  <div class="why-box" style="margin-top:34px">
+    <h3>미션 완료!</h3>
+    <p>같은 자료로 모두 다른 과목 지도를 만들었어요. 핵심은 <b>내가 고른 자료 안에서 AI에게 묻고, 원본으로 한 번 더 확인하는 힘</b>이에요.</p>
+    <p>2029학년도 자료가 나오면 권장과목 문서만 바꿔 넣고 같은 프롬프트로 다시 만들어요. 마지막 결정은 AI가 아니라 여러분과 담임 선생님이 해요.</p>
+  </div>
+  <details class="tip"><summary>수업 전 체크</summary><div class="tip-body"><ul><li>학생 학교 계정으로 노트북LM이 열리는지</li><li>권장과목 PDF·어디가 자료·편제표를 직접 올려 보고 과목 이름을 제대로 읽는지</li><li>‘메모에 저장’과 ‘소스로 변환’이 학생 계정에서도 보이는지</li><li>노트북LM이 안 될 때를 대비한 강사 화면 시연 + 모둠 1기기 방식</li><li>천민경 선생님께: 실제 2학년 블록 구성, 공동교육과정·이음온학교 신청 시기, 학생 1인 1기기 여부</li></ul></div></details>
+</div></section>
+
+<footer>위례한빛고등학교 1학년 고교학점제 특강 · 강사 이애진 (FlowDX) · 권장과목 자료는 2028학년도 기준</footer>
+
+<script>
+{
+  const tb=document.getElementById('tbtn');
+  const setT=on=>{document.body.classList.toggle('tm',on);tb.textContent=on?'강사 모드 켜짐':'강사 모드';tb.setAttribute('aria-pressed',on);try{localStorage.setItem('wirye_tm',on?'1':'0')}catch(e){}};
+  let on=location.hash==='#teacher';try{if(localStorage.getItem('wirye_tm')==='1')on=true}catch(e){}
+  setT(on);
+  tb.addEventListener('click',()=>setT(!document.body.classList.contains('tm')));
+  addEventListener('hashchange',()=>{if(location.hash==='#teacher')setT(true)});
+
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.copy');if(!b)return;
+    const box=b.parentElement.cloneNode(true);box.querySelector('button').remove();
+    const t=box.textContent.trim();
+    const ok=()=>{b.textContent='복사됨!';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1200)};
+    const fb=()=>{const r=document.createRange();r.selectNodeContents(b.parentElement);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'};
+    try{navigator.clipboard.writeText(t).then(ok,fb)}catch(err){fb()}
+  });
+
+  const KEY='wirye_done_v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  document.querySelectorAll('.stepcard').forEach(c=>{
+    const id=c.id;if(done[id])c.classList.add('done','collapsed');
+    c.querySelector('.head').addEventListener('click',e=>{if(e.target.closest('.donebtn'))return;c.classList.toggle('collapsed')});
+    c.querySelector('.donebtn').addEventListener('click',()=>{const d=!c.classList.contains('done');c.classList.toggle('done',d);c.classList.toggle('collapsed',d);done[id]=d;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}});
+  });
+  document.querySelectorAll('a[href^="#step"]').forEach(a=>a.addEventListener('click',()=>{const c=document.querySelector(a.getAttribute('href'));if(c)c.classList.remove('collapsed')}));
+}
+</script>
+</body>
+</html>

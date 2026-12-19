@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>위례한빛고 3년 과목 지도</title>
+<meta name="claude:search" content="위례한빛고등학교 2026학년도 입학생 교육과정 편제표로 3년 선택과목을 직접 골라 보는 웹앱입니다. 학기별 학교 지정 과목과 선택 묶음이 지도로 보이고, 과목을 누르면 묶음 개수·학점·이어 듣는 과목을 바로 검사합니다. 노트북LM에서 찾은 핵심·권장과목을 붙여 넣으면 지도에 표시되고, 1·2·3순위 계획을 저장하고 비교하고 복사할 수 있습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  :root{--navy:#243551;--navy-2:#34496b;--blue:#1967d2;--blue-2:#4285f4;--teal:#1e8e3e;--gold:#e8a020;--ink:#2f2a24;--muted:#6f6a63;--line:#e8eaed;--soft:#f8f9fa;--red:#c5221f;}
+  *{box-sizing:border-box;min-width:0;}
+  html{font-size:17px;scroll-behavior:smooth;}
+  body{margin:0;font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff;overflow-x:clip;}
+  button,input,textarea,select{font:inherit;}
+  :focus-visible{outline:3px solid var(--blue-2);outline-offset:2px;}
+  nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;}
+  .nav-in{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .brand{font-weight:600;display:flex;align-items:center;gap:8px;}
+  .brand i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(25,103,210,.25);}
+  .plans{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;}
+  .plans button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#dfe6f1;border-radius:999px;padding:6px 14px;min-height:36px;font-weight:600;font-size:.88rem;cursor:pointer;}
+  .plans button.on{background:linear-gradient(135deg,#4285f4,#9b72cb);border-color:transparent;color:#fff;}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 20px;}
+  header.hero{padding:30px 0 18px;}
+  .hero h1{margin:0 0 6px;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:600;color:var(--navy);letter-spacing:-.03em;line-height:1.2;}
+  .hl{background:linear-gradient(100deg,#4285f4,#9b72cb 40%,#d96570 72%,#f2994a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{margin:0;color:var(--muted);max-width:820px;}
+  .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin:16px 0 8px;}
+  @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr);}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 6px 20px rgba(36,53,81,.06);}
+  .panel h2{margin:0 0 8px;font-size:1rem;color:var(--navy);font-weight:600;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  input[type=text],textarea,select{width:100%;border:1px solid #d4e2ff;border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink);background:#fff;}
+  textarea{min-height:110px;resize:vertical;}
+  .btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;padding:0 16px;min-height:42px;cursor:pointer;font-size:.9rem;}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid #aecbfa;}
+  .btn.sm{min-height:34px;padding:0 12px;font-size:.8rem;}
+  .hint{font-size:.82rem;color:var(--muted);margin:6px 0 0;}
+  .marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .mk{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 6px 4px 12px;font-size:.82rem;font-weight:600;border:1px solid;}
+  .mk.core{background:#e8f0fe;border-color:#1967d2;color:#174ea6;}
+  .mk.rec{background:#fff;border-color:#aecbfa;color:#1967d2;}
+  .mk button{border:0;background:transparent;color:inherit;cursor:pointer;min-width:28px;min-height:28px;border-radius:50%;font-size:.8rem;}
+  .mk button:hover{background:rgba(0,0,0,.06);}
+
+  /* map */
+  .maphead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 10px;}
+  .maphead h2{margin:0;font-size:1.3rem;color:var(--navy);font-weight:600;}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:4px;}
+  .map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+  @media(max-width:1150px){.map{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:640px){.map{grid-template-columns:minmax(0,1fr);}}
+  .sem{background:var(--soft);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;}
+  .semh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
+  .semh b{font-size:1.05rem;color:var(--navy);}
+  .semh span{font-size:.76rem;color:var(--muted);font-weight:600;}
+  .semh span.ok{color:var(--teal);}
+  .fixed{background:#fff;border:1px dashed #dadce0;border-radius:12px;padding:8px 10px;}
+  .fixed .t{font-size:.7rem;font-weight:600;color:#80868b;letter-spacing:.06em;margin-bottom:4px;}
+  .fixed ul{list-style:none;margin:0;padding:0;font-size:.8rem;color:#5f6368;display:grid;gap:1px;}
+  .fixed li{display:flex;justify-content:space-between;gap:6px;}
+  .grp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 2px 8px rgba(36,53,81,.05);}
+  .grp.full{border-color:#81c995;}
+  .grp.short{border-color:#fbbc04;}
+  .grph{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;font-size:.76rem;font-weight:600;color:var(--navy-2);margin-bottom:6px;}
+  .grph>span:first-child{flex:1;}
+  .cnt{flex:none;border-radius:999px;padding:1px 8px;background:#fef7e0;color:#7a4f00;white-space:nowrap;}
+  .grp.full .cnt{background:#e6f4ea;color:var(--teal);}
+  .chips{display:flex;flex-direction:column;gap:5px;}
+  .chip{position:relative;display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:1px solid #dadce0;background:#fff;border-radius:10px;padding:7px 9px;min-height:38px;font-size:.84rem;color:var(--ink);cursor:pointer;line-height:1.3;}
+  .chip:hover{border-color:var(--blue-2);}
+  .chip .nm{flex:1;}
+  .chip.sel{background:linear-gradient(135deg,#4285f4,#7b8ff0);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(25,103,210,.3);}
+  .chip.dim{opacity:.45;}
+  .chip.ai:not(.sel){background:#fffbe6;}
+  .tag{flex:none;font-size:.64rem;font-weight:700;border-radius:999px;padding:1px 7px;}
+  .tag.core{background:#174ea6;color:#fff;}
+  .tag.rec{background:#fff;color:#1967d2;border:1px solid #aecbfa;}
+  .chip.sel .tag.rec{border-color:#fff;}
+  .chip.warn::after{content:"!";position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#f29900;color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;}
+
+  /* checks */
+  .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:22px 0;}
+  @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr);}}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+  .checks li{border-radius:12px;padding:9px 12px;font-size:.86rem;line-height:1.5;}
+  .c-bad{background:#fce8e6;color:#8c1d18;}
+  .c-warn{background:#fef7e0;color:#6b4a00;}
+  .c-info{background:#e8f0fe;color:#174ea6;}
+  .c-ok{background:#e6f4ea;color:#0d652d;}
+  .checks small{display:block;opacity:.8;font-size:.76rem;}
+  .memo{display:grid;gap:8px;max-height:420px;overflow:auto;padding-right:4px;}
+  .memo label{display:grid;gap:3px;font-size:.8rem;font-weight:600;color:var(--navy-2);}
+  .memo input{padding:8px 10px;}
+  table{width:100%;border-collapse:collapse;font-size:.84rem;}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{font-size:.74rem;color:#80868b;}
+  td.on{background:#f3f6fd;}
+  .scroll{overflow-x:auto;}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;}
+  .toast.on{opacity:1;transform:translateX(-50%);}
+  footer{padding:20px 0 50px;font-size:.78rem;color:var(--muted);}
+  .confirm{display:inline-block;font-size:.68rem;font-weight:700;color:#7a4f00;background:#fef7e0;border:1px solid #f9d97b;border-radius:999px;padding:0 7px;margin-left:4px;}
+  @media print{nav,.top,.btn,.lower .memo,footer,.legend{display:none!important;}.sem{break-inside:avoid;}.map{grid-template-columns:repeat(3,1fr);}body{font-size:12px;}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.toast{transition:none;}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <div class="brand"><i></i>위례한빛고 3년 과목 지도</div>
+  <div class="plans" id="plans" role="tablist" aria-label="계획 고르기"></div>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <h1>내 3년 과목 지도를 <span class="hl">직접 그려 봐요</span></h1>
+  <p>2026학년도 입학생 교육과정 편제표 그대로예요. 회색은 학교가 정한 과목, 카드 안 과목은 내가 고르는 과목이에요. 누르면 고르고, 다시 누르면 빼요. 학점과 묶음 개수는 자동으로 검사해요.</p>
+</header>
+
+<div class="top">
+  <section class="panel" aria-labelledby="h-paste">
+    <h2 id="h-paste">① 노트북LM에서 찾은 ‘내 과목 목록’ 붙여넣기</h2>
+    <div class="row" style="margin-bottom:8px"><input type="text" id="major" placeholder="희망 학과나 계열 (예: 기계공학과, 자연계열)"></div>
+    <textarea id="paste" placeholder="노트북LM 답을 그대로 붙여 넣으세요. ‘핵심’이 들어간 줄의 과목은 핵심과목, 나머지는 권장과목으로 표시해요."></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="readBtn" type="button">지도에 표시하기</button><button class="btn ghost" id="clearMk" type="button">표시 지우기</button></div>
+    <p class="hint" id="readMsg">편제표에 있는 과목 이름만 찾아요. 편제표에 없는 과목은 노트북LM 답에서 직접 확인하세요.</p>
+  </section>
+  <section class="panel" aria-labelledby="h-marks">
+    <h2 id="h-marks">② 지도에 표시된 핵심·권장과목</h2>
+    <div class="row"><select id="addSel" aria-label="과목 고르기"></select></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="addCore" type="button">핵심으로 추가</button><button class="btn sm ghost" id="addRec" type="button">권장으로 추가</button></div>
+    <div class="marks" id="marks"></div>
+    <p class="hint">표시된 과목을 누르면 핵심 ↔ 권장이 바뀌고, ✕로 지울 수 있어요.</p>
+  </section>
+</div>
+
+<div class="maphead">
+  <h2 id="planTitle">1순위 계획</h2>
+  <div class="legend">
+    <span><i class="lg" style="background:linear-gradient(135deg,#4285f4,#7b8ff0)"></i>내가 고른 과목</span>
+    <span><i class="tag core">핵심</i>·<i class="tag rec">권장</i> 노트북LM에서 찾은 과목</span>
+    <span><i class="lg" style="background:#fffbe6;border:1px solid #f9d97b"></i>노란 표시(편제표 원본)</span>
+    <span>★ 융합선택(A~E) · ▲ 교양(P/F)</span>
+  </div>
+</div>
+<div class="map" id="map"></div>
+
+<div class="lower">
+  <section class="panel" aria-labelledby="h-check">
+    <h2 id="h-check">③ 자동 검사</h2>
+    <ul class="checks" id="checks"></ul>
+  </section>
+  <section class="panel" aria-labelledby="h-memo">
+    <h2 id="h-memo">④ 왜 골랐나요? <span style="font-weight:400;font-size:.8rem;color:var(--muted)">(핵심·권장과목부터 한 줄씩)</span></h2>
+    <div class="memo" id="memo"></div>
+  </section>
+</div>
+
+<section class="panel" aria-labelledby="h-cmp" style="margin-bottom:16px">
+  <h2 id="h-cmp">⑤ 1·2·3순위 계획 비교</h2>
+  <div class="scroll"><table id="cmp"></table></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="copyBtn" type="button">현재 계획 복사 (노트북LM에 붙이기)</button>
+    <button class="btn ghost" id="dupBtn" type="button">이 계획을 다음 순위로 복사</button>
+    <button class="btn ghost" id="printBtn" type="button">인쇄하기</button>
+    <button class="btn ghost" id="resetBtn" type="button">이 계획 비우기</button>
+  </div>
+  <p class="hint" id="copyMsg"></p>
+</section>
+
+<footer>위례한빛고등학교 2026학년도 입학생 교육과정 편제표 기준 연습용 도구예요. 실제 개설·수강신청은 학교 안내를 따라요. 입력한 내용은 이 기기의 브라우저에만 저장돼요. <span class="confirm">확인 필요</span> 표시는 학교 확인 전 가정이에요.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const SEMS=['1-1','1-2','2-1','2-2','3-1','3-2'];
+const TOTAL={'1-1':30,'1-2':30,'2-1':29,'2-2':29,'3-1':29,'3-2':27};
+const FIX={
+ '1-1':[['공통국어1',4],['공통수학1',4],['공통영어1',3],['한국사1',3],['통합사회1',3],['통합과학1',4],['과학탐구실험1',1],['체육1',2],['음악↔미술',3],['기술·가정↔정보',3]],
+ '1-2':[['공통국어2',4],['공통수학2',4],['공통영어2',3],['한국사2',3],['통합사회2',3],['통합과학2',4],['과학탐구실험2',1],['체육2',2],['미술↔음악',3],['정보↔기술·가정',3]],
+ '2-1':[['문학',4],['대수',4],['영어Ⅰ',4],['스포츠 생활1',2]],
+ '2-2':[['독서와 작문',4],['미적분Ⅰ',4],['영어Ⅱ',4],['스포츠 생활2',2]],
+ '3-1':[['화법과 언어',3],['확률과 통계',3],['영어독해와 작문',3],['스포츠 문화',1]],
+ '3-2':[['독서토론과 글쓰기',3],['실용 통계',3],['심화영어',3],['스포츠 과학',1]]
+};
+const GROUPS=[
+ {id:'21a',sem:'2-1',pick:4,cr:3,label:'탐구·정보',opts:['물리학','화학','생명과학','지구과학','윤리와 사상','한국지리탐구','세계사','법과 사회','인공지능 기초','로봇과 공학세계']},
+ {id:'21b',sem:'2-1',pick:1,cr:3,label:'제2외국어·한문',opts:['일본어','중국어','한문']},
+ {id:'22a',sem:'2-2',pick:4,cr:3,label:'수학·탐구·정보',opts:['기하','역학과 에너지','물질과 에너지','세포와 물질대사','지구시스템 과학','현대사회와 윤리','세계시민과 지리','동아시아 역사기행','정치','데이터 과학','지식재산일반']},
+ {id:'22b',sem:'2-2',pick:1,cr:3,label:'제2외국어·한문',opts:['일본어 회화','중국어 회화','언어생활과 한자']},
+ {id:'31a',sem:'3-1',pick:1,cr:3,label:'국어·수학·영어',opts:['주제탐구독서','미적분Ⅱ','심화영어독해와작문']},
+ {id:'31b',sem:'3-1',pick:3,cr:3,label:'탐구',opts:['전자기와 양자','화학 반응의 세계','생물의 유전','행성우주과학','인문학과 윤리','도시의 미래탐구','한국사 심화 탐구','경제','사회와 문화']},
+ {id:'31c',sem:'3-1',pick:1,cr:2,label:'교양',opts:['▲진로와 직업','▲생태와 환경']},
+ {id:'31d',sem:'3-1',pick:1,cr:3,label:'외국어·정보·기술',opts:['일본 문화','중국 문화','한문고전읽기','소프트웨어와 생활','창의공학설계']},
+ {id:'31e',sem:'3-1',pick:1,cr:2,label:'예술',opts:['음악연주와 창작','미술창작']},
+ {id:'32a',sem:'3-2',pick:1,cr:3,label:'국어·수학·영어',opts:['문학과 영상','인공지능수학','미디어 영어']},
+ {id:'32b',sem:'3-2',pick:4,cr:3,label:'융합·탐구·외국어·정보',opts:['★기후변화와 환경생태','★융합과학탐구','★윤리문제탐구','★여행지리','★역사로 탐구하는 현대세계','★금융과 경제생활','★사회문제 탐구','심화 일본어','관광중국어','▲논술','정보과학','생활과학탐구']},
+ {id:'32c',sem:'3-2',pick:1,cr:2,label:'예술',opts:['음악감상과 비평','미술과 매체']}
+];
+const AI=new Set(['기술·가정↔정보','정보↔기술·가정','인공지능 기초','로봇과 공학세계','데이터 과학','지식재산일반','인공지능수학','소프트웨어와 생활','창의공학설계','정보과학']);
+const CHAINS=[['물리학','역학과 에너지','전자기와 양자'],['화학','물질과 에너지','화학 반응의 세계'],['생명과학','세포와 물질대사','생물의 유전'],['지구과학','지구시스템 과학','행성우주과학'],['일본어','일본어 회화','일본 문화','심화 일본어'],['중국어','중국어 회화','중국 문화','관광중국어'],['한문','언어생활과 한자','한문고전읽기']];
+const OPT2G={};GROUPS.forEach(g=>g.opts.forEach(o=>OPT2G[o]=g));
+const ALLOPT=GROUPS.flatMap(g=>g.opts);
+const bare=s=>s.replace(/^[★▲]/,'');
+const norm=s=>s.replace(/[\s★▲·]/g,'').replace(/Ⅱ|II/g,'2').replace(/Ⅰ|I/g,'1');
+
+const KEY='wirye_map_v1';
+const blank=()=>({plans:[0,1,2].map(i=>({sel:{},memo:{}})),cur:0,marks:{},major:'',paste:''});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.plans&&v.plans.length===3)S=Object.assign(blank(),v);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.plans[S.cur];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+
+const chosen=p=>Object.values(p.sel).flat();
+const semOf=c=>OPT2G[c]?OPT2G[c].sem:null;
+
+function chainIssues(p){
+  const set=new Set(chosen(p)),out=[];
+  CHAINS.forEach(ch=>ch.forEach((c,i)=>{if(i>0&&set.has(c)&&!set.has(ch[i-1]))out.push([c,ch[i-1]])}));
+  return out;
+}
+
+function renderPlans(){
+  $('plans').innerHTML=['1순위','2순위','3순위'].map((n,i)=>`<button type="button" role="tab" aria-selected="${i===S.cur}" class="${i===S.cur?'on':''}" data-p="${i}">${n}</button>`).join('');
+  $('planTitle').textContent=['1순위','2순위','3순위'][S.cur]+' 계획'+(S.major?' · '+S.major:'');
+}
+
+function renderMap(){
+  const p=P(),warnSet=new Set(chainIssues(p).map(x=>x[0]));
+  $('map').innerHTML=SEMS.map(sem=>{
+    const fx=FIX[sem],gs=GROUPS.filter(g=>g.sem===sem);
+    const fixCr=fx.reduce((a,b)=>a+b[1],0);
+    const selCr=gs.reduce((a,g)=>a+(p.sel[g.id]||[]).length*g.cr,0);
+    const need=gs.reduce((a,g)=>a+g.pick*g.cr,0);
+    const cr=fixCr+selCr;
+    return `<div class="sem"><div class="semh"><b>${sem}</b><span class="${cr===TOTAL[sem]?'ok':''}">${cr} / ${TOTAL[sem]}학점</span></div>
+    <div class="fixed"><div class="t">학교 지정 ${fixCr}학점</div><ul>${fx.map(([n,c])=>`<li${AI.has(n)?' style="background:#fffbe6"':''}><span>${esc(n)}</span><span>${c}</span></li>`).join('')}</ul></div>
+    ${gs.map(g=>{const s=p.sel[g.id]||[],full=s.length===g.pick;
+      return `<div class="grp ${full?'full':(s.length?'short':'')}"><div class="grph"><span>${esc(g.label)} · ${g.cr}학점씩</span><span class="cnt">${s.length}/${g.pick}${g.pick>1?' 고르기':' 택1'}</span></div><div class="chips">${
+        g.opts.map(o=>{const on=s.includes(o),m=S.marks[o];
+          return `<button type="button" class="chip${on?' sel':''}${!on&&full&&g.pick>1?' dim':''}${AI.has(o)?' ai':''}${warnSet.has(o)?' warn':''}" data-g="${g.id}" data-o="${esc(o)}" aria-pressed="${on}"><span class="nm">${esc(o)}</span>${m?`<span class="tag ${m}">${m==='core'?'핵심':'권장'}</span>`:''}</button>`}).join('')
+      }</div></div>`}).join('')}
+    ${gs.length?'':`<div class="grp" style="text-align:center;color:#80868b;font-size:.8rem">1학년은 모두 학교 지정</div>`}
+    </div>`;
+  }).join('');
+}
+
+function renderMarks(){
+  const ks=Object.keys(S.marks).sort((a,b)=>ALLOPT.indexOf(a)-ALLOPT.indexOf(b));
+  $('marks').innerHTML=ks.length?ks.map(k=>`<span class="mk ${S.marks[k]}"><span role="button" tabindex="0" data-flip="${esc(k)}" style="cursor:pointer">${S.marks[k]==='core'?'핵심':'권장'} · ${esc(k)} <small style="font-weight:400">(${semOf(k)})</small></span><button type="button" data-del="${esc(k)}" aria-label="${esc(k)} 지우기">✕</button></span>`).join(''):'<span class="hint">아직 없어요. 왼쪽에 붙여 넣거나 위에서 직접 추가하세요.</span>';
+}
+
+function renderChecks(){
+  const p=P(),out=[],set=new Set(chosen(p));
+  GROUPS.forEach(g=>{const n=(p.sel[g.id]||[]).length;if(n<g.pick)out.push(['c-warn',`${g.sem} ${g.label} 묶음: ${g.pick-n}개 더 골라야 해요.`])});
+  Object.entries(S.marks).forEach(([c,m])=>{if(set.has(c))return;const g=OPT2G[c];
+    const other=g.pick===1&&(p.sel[g.id]||[])[0];
+    const where=other?`${g.sem} 택1 묶음이라 지금 고른 「${esc(other)}」 대신 넣어야 해요.`:`${g.sem} ${g.label} 묶음에서 골라요.`;
+    if(m==='core')out.push(['c-bad',`아직 없는 핵심과목: <b>${esc(c)}</b>`,where]);
+    else out.push(['c-info',`아직 없는 권장과목: <b>${esc(c)}</b>`,other?where:`${g.sem} ${g.label} 묶음. 칸이 모자라면 핵심과목을 먼저 넣어요.`]);
+  });
+  chainIssues(p).forEach(([c,prev])=>out.push(['c-warn',`「${esc(c)}」 앞 과목 「${esc(prev)}」이(가) 계획에 없어요.`,`편제표에서 같은 줄에 이어지는 과목이에요. 꼭 먼저 들어야 하는지는 <span class="confirm">확인 필요</span>`]));
+  const s22=p.sel['22a']||[];
+  if(s22.includes('기하')&&s22.length===4)out.push(['c-info','2-2에 기하를 넣어서 탐구 과목은 3개만 들어가요.','이공계라면 기하와 과학 중 무엇이 더 중요한지 대학 자료로 확인해요.']);
+  const ord={'c-bad':0,'c-warn':1,'c-info':2};out.sort((a,b)=>ord[a[0]]-ord[b[0]]||(a[1].includes('묶음:')?1:0)-(b[1].includes('묶음:')?1:0));
+  if(!out.length)out.push(['c-ok','모든 묶음을 다 골랐고, 표시한 핵심·권장과목도 다 들어갔어요.','이제 ④에 고른 이유를 한 줄씩 적어 보세요.']);
+  $('checks').innerHTML=out.map(([c,t,s])=>`<li class="${c}">${t}${s?`<small>${s}</small>`:''}</li>`).join('');
+}
+
+function renderMemo(){
+  const p=P(),list=chosen(p).sort((a,b)=>{const r=x=>S.marks[x]==='core'?0:S.marks[x]==='rec'?1:2;return r(a)-r(b)||ALLOPT.indexOf(a)-ALLOPT.indexOf(b)});
+  $('memo').innerHTML=list.length?list.map(c=>`<label>${esc(c)} <span style="font-weight:400;color:#80868b">${semOf(c)}${S.marks[c]?' · '+(S.marks[c]==='core'?'핵심':'권장'):''}</span><input type="text" data-memo="${esc(c)}" value="${esc(p.memo[c]||'')}" placeholder="왜 이 과목을 골랐나요?"></label>`).join(''):'<p class="hint">지도에서 과목을 고르면 여기에 적을 칸이 생겨요.</p>';
+}
+
+function renderCmp(){
+  const rows=SEMS.slice(2).map(sem=>`<tr><th>${sem}</th>${S.plans.map((p,i)=>`<td class="${i===S.cur?'on':''}">${GROUPS.filter(g=>g.sem===sem).flatMap(g=>p.sel[g.id]||[]).map(esc).join(', ')||'<span style="color:#80868b">—</span>'}</td>`).join('')}</tr>`).join('');
+  const miss=S.plans.map(p=>{const set=new Set(chosen(p));return Object.entries(S.marks).filter(([c,m])=>m==='core'&&!set.has(c)).length});
+  $('cmp').innerHTML=`<thead><tr><th>학기</th><th>1순위</th><th>2순위</th><th>3순위</th></tr></thead><tbody>${rows}<tr><th>빠진 핵심과목</th>${miss.map((n,i)=>`<td class="${i===S.cur?'on':''}"><b style="color:${n?'#c5221f':'#1e8e3e'}">${n}개</b></td>`).join('')}</tr></tbody>`;
+}
+
+function renderSelect(){
+  $('addSel').innerHTML=SEMS.slice(2).map(sem=>`<optgroup label="${sem}">${GROUPS.filter(g=>g.sem===sem).flatMap(g=>g.opts).map(o=>`<option>${esc(o)}</option>`).join('')}</optgroup>`).join('');
+}
+
+function all(){renderPlans();renderMap();renderMarks();renderChecks();renderMemo();renderCmp();save();}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const pb=t.closest('[data-p]');if(pb){S.cur=+pb.dataset.p;all();return;}
+  const ch=t.closest('.chip');if(ch){
+    const g=GROUPS.find(x=>x.id===ch.dataset.g),o=ch.dataset.o,p=P(),s=p.sel[g.id]||(p.sel[g.id]=[]);
+    if(s.includes(o))s.splice(s.indexOf(o),1);
+    else if(s.length>=g.pick){if(g.pick===1){s[0]=o;}else{toast(`이 묶음은 ${g.pick}개까지예요. 하나를 빼고 골라요.`);return;}}
+    else s.push(o);
+    all();return;}
+  const d=t.closest('[data-del]');if(d){delete S.marks[d.dataset.del];all();return;}
+  const f=t.closest('[data-flip]');if(f){const k=f.dataset.flip;S.marks[k]=S.marks[k]==='core'?'rec':'core';all();return;}
+});
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('[data-flip]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.click();}});
+document.addEventListener('input',e=>{const m=e.target.dataset.memo;if(m!==undefined){P().memo[m]=e.target.value;save();}});
+
+$('major').value=S.major;$('paste').value=S.paste;
+$('major').addEventListener('input',e=>{S.major=e.target.value.trim();renderPlans();save();});
+$('paste').addEventListener('input',e=>{S.paste=e.target.value;save();});
+
+$('readBtn').addEventListener('click',()=>{
+  const txt=$('paste').value;if(!txt.trim()){toast('먼저 노트북LM 답을 붙여 넣어 주세요.');return;}
+  const names=[...ALLOPT].sort((a,b)=>norm(b).length-norm(a).length);
+  let ctx='rec',found=0;
+  txt.split(/\n/).forEach(line=>{
+    let L=norm(line);
+    const hasCore=/핵심/.test(line),hasRec=/권장/.test(line);
+    let any=false;
+    names.forEach(n=>{const k=norm(n);if(k&&L.includes(k)){any=true;L=L.split(k).join('#');
+      const m=hasCore?'core':hasRec?'rec':ctx;
+      if(!S.marks[n]||m==='core'){if(!S.marks[n])found++;S.marks[n]=m;}}});
+    if(!any){if(hasCore&&!hasRec)ctx='core';else if(hasRec&&!hasCore)ctx='rec';}
+  });
+  $('readMsg').textContent=found?`편제표 과목 ${found}개를 찾아 지도에 표시했어요. 맞는지 ②에서 확인하세요.`:'편제표에 있는 과목 이름을 찾지 못했어요. ②에서 직접 추가할 수 있어요.';
+  all();
+});
+$('clearMk').addEventListener('click',()=>{S.marks={};all();});
+$('addCore').addEventListener('click',()=>{S.marks[$('addSel').value]='core';all();});
+$('addRec').addEventListener('click',()=>{S.marks[$('addSel').value]='rec';all();});
+
+const planText=()=>{const p=P(),lines=[`[${['1순위','2순위','3순위'][S.cur]} 과목 계획] 희망: ${S.major||'(미정)'}`];
+  SEMS.slice(2).forEach(sem=>{lines.push(`${sem}: `+GROUPS.filter(g=>g.sem===sem).flatMap(g=>p.sel[g.id]||[]).map(c=>c+(S.marks[c]?`(${S.marks[c]==='core'?'핵심':'권장'})`:'')).join(', '))});
+  const ms=chosen(p).filter(c=>p.memo[c]);if(ms.length){lines.push('고른 이유:');ms.forEach(c=>lines.push(`- ${c}: ${p.memo[c]}`));}
+  return lines.join('\n');};
+$('copyBtn').addEventListener('click',()=>{const t=planText();
+  try{navigator.clipboard.writeText(t).then(()=>{$('copyMsg').textContent='복사했어요. 노트북LM 채팅에 붙여 넣고 “이 계획의 약점을 찾아 줘”라고 물어보세요.'},()=>{$('copyMsg').textContent=t;})}catch(e){$('copyMsg').textContent=t;}});
+$('dupBtn').addEventListener('click',()=>{if(S.cur===2){toast('3순위가 마지막이에요.');return;}S.plans[S.cur+1]=JSON.parse(JSON.stringify(P()));S.cur++;all();toast('복사했어요. 이제 바꿔 가며 다른 조합을 만들어 보세요.');});
+$('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){toast('이 화면에서는 인쇄가 막혀 있어요. 복사해서 써 주세요.')}});
+$('resetBtn').addEventListener('click',()=>{S.plans[S.cur]={sel:{},memo:{}};all();toast('이 계획을 비웠어요.');});
+
+renderSelect();all();
+}
+</script>
+</body>
+</html>
