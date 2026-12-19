@@ -236,7 +236,7 @@
   .acg{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px dashed #e3e6ee}.acg b{color:#243551;font-size:.9rem}.acg span{display:flex;flex-wrap:wrap;gap:5px}.acg code{background:#eef3fd;color:#1a4fb8;border-radius:7px;padding:2px 7px;font-weight:700;font-size:.86rem}
   .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
-  .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip.on{background:#f3cf6f;border-color:#e0b13f}
+  .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2.on,.stychip.on{background:#f3cf6f;border-color:#e0b13f}
   .sparkbtn{position:relative;display:inline-block;padding:16px 26px;border-radius:18px;font-weight:900;font-size:1.08rem;color:#fff;text-decoration:none;background:linear-gradient(120deg,#4285f4,#9b72cb,#d96570,#f6b26b,#4285f4);background-size:300% 100%;animation:sparkBg 4s linear infinite,sparkGlow 1.6s ease-in-out infinite;overflow:hidden}
   .sparkbtn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sparkShine 2.2s ease-in-out infinite}
   @keyframes sparkBg{to{background-position:300% 0}}
@@ -392,7 +392,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 <nav><div class="nav-inner">
   <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
   <div class="nav-links" aria-label="단계로 이동">
-    <a href="#home" title="홈 · 사전 세팅 · 오늘의 흐름" style="width:auto;padding:0 10px;white-space:nowrap">홈</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
+    <a href="#home" title="홈 · 사전 세팅 · 오늘의 흐름" style="width:auto;padding:0 10px;white-space:nowrap">홈</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="#gift" title="선물 · 나의 고교 3년 과목 설계 앱" style="width:auto;padding:0 10px;white-space:nowrap;background:linear-gradient(135deg,#f3cf6f,#e9a83a);color:#2a2005">🎁 선물</a>
     <a class="tonly" href="teacher.html" target="_blank" rel="noopener" title="학생 카드 모아 보기" style="width:auto;padding:0 10px;font-size:.72rem;background:linear-gradient(135deg,#f3cf6f,#e9a83a);color:#2a2005">👩‍🏫 학생 카드</a>
     <button class="tbtn qrbtn" type="button" data-qr="site" style="margin-right:6px">📱 QR</button>
     <button class="tbtn" id="tbtn" type="button" aria-pressed="false">강사 모드</button>
@@ -920,38 +920,10 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
 4. 고른 계획을 저장하거나 복사하는 버튼.
 
 과목 이름은 편제표 그대로, 대학 권장과목은 자료집 그대로 써 줘. 같은 대학이라도 학과마다 권장과목이 다르면 합치지 말고 따로 보여 줘.</div></div></div>
-      <div class="note" style="margin-top:1em"><b>다 만들어지면 이렇게 써요.</b> ① 맨 위 내 학과 확인 → ② 학기별로 과목 눌러서 바꾸기(내 권장은 이미 골라져 있어요) → ③ 관심 대학 권장과목에 ✔가 다 붙었는지 보기 → ④ <b>내 계획 복사</b> → <b>3년 과목 지도</b>에 붙여 넣어 규칙 검사</div>
       <div style="margin:16px 0 6px"><a class="sparkbtn" href="https://notebooklm.link.google/QZxvxGtTf5yK" target="_blank" rel="noopener">✨ 만들어지는 동안 · 선생님이 만든 앱 먼저 써 보기 ✨</a></div>
-      <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> ① 묶음 칸 수가 맞나? (2-1 5칸 · 2-2 5칸 · 3-1 7칸 · 3-2 6칸) ② ★(융합)·▲(교양) 표시가 편제표와 같나? ③ 관심 대학 권장과목이 자료집 원본과 같나? ④ <b>같은 대학의 다른 학과가 하나로 합쳐지지 않았나?</b> ⑤ 선생님 앱·내 A앱·내 B앱에서 같은 대학이 다르게 나오면 → 원본 확인!<br>실제 예시에서도 ‘역사로 탐구하는 현대세계’의 ★가 빠지고, 광운대 권장과목 일부가 빠지고, 중앙대 소프트웨어학부와 AI학부가 하나로 합쳐졌어요. <b>AI가 만든 웹앱도 정답이 아니라 초안이에요.</b></div>
-      <details class="optbox" style="margin-top:1em"><summary>＋ 내 대학이 자료집에 없다면 · 대학 자료를 넣어서 다시 만들기</summary>
-      <p style="margin:10px 0 6px">연세대·이화여대처럼 대교협 자료집에 없는 대학이나, 예체능처럼 자료집에 적게 나온 학과는 <b>그 대학 자료를 소스로 더 넣고</b> 다시 만들어요.</p>
-      <ol style="margin:0 0 10px 1.2em;line-height:1.8">
-        <li>대학 입학처에서 <b>2028 권장과목 안내 PDF</b>를 내려받아요. (2단계 ‘내 대학이 자료집에 없다면’의 연세대·이화여대 버튼 참고)</li>
-        <li>노트북 <b>소스 추가 → 파일 업로드</b>로 올리고, 출처에서 <b>체크</b>해요.</li>
-        <li>A·B 프롬프트는 <b>대학이 따로 낸 자료도 알아서 쓰게</b> 되어 있어요. 그대로 다시 만들면 돼요. 잘 안 들어가면 아래 한 줄을 맨 끝에 붙여요. (앱은 만든 뒤에 고칠 수 없어서 새로 만들어야 해요.)</li>
-      </ol>
-      <div class="prompt-box" data-tone="purple"><button class="copy" type="button">복사</button>새로 올린 <input class="blank" type="text" placeholder="예: 연세대" aria-label="추가한 대학" size="10"> 자료도 대학 권장과목 출처로 써 줘. 이 대학은 대교협 자료집이 아니라 새로 올린 파일에서만 찾고, 목표 대학 목록에도 넣어 줘.</div>
-      <p class="hint" style="margin:6px 0 0">예체능 학과는 대학마다 실기·교과 기준이 달라 권장과목이 없는 경우가 많아요. 그럴 땐 ‘권장과목 없음’이 정답일 수 있어요.</p>
-      </details>
-      <div class="card" style="margin-top:1em;border:2px solid #34a853;background:#f2fbf5"><h3 style="margin:0 0 6px">✅ 마지막 확인 2가지 (꼭!)</h3>
-        <p style="margin:0 0 8px">AI가 만든 앱은 <b>초안</b>이에요. 정확한 확인은 선생님이 원본으로 만든 아래 두 도구로 해요.</p>
-        <ol style="margin:0 0 10px 1.2em;line-height:1.8"><li>내 앱의 <b>‘내 계획 복사’</b> → <b>3년 과목 지도</b>에 붙여 넣기 → 묶음 개수·학점·앞 과목이 맞는지 자동 검사</li>
-        <li>내 관심 대학을 <b>권장과목 앱</b>에서 검색 → 앱에 나온 권장과목과 같은지 보기</li></ol>
-        <a class="btnlink" href="map.html" target="_blank" rel="noopener" data-bigurl>🗺️ 3년 과목 지도</a> <a class="btnlink ghost" href="kcue.html" target="_blank" rel="noopener" data-bigurl>🔎 권장과목 앱</a></div>
-      <details class="optbox" style="margin-top:1em"><summary>＋ 틀린 곳을 고치고 싶다면</summary>
-      <p style="margin:10px 0 6px">만들어진 사이트는 직접 고칠 수 없어요. 두 가지 방법이 있어요.</p>
-      <ol style="margin:0 0 0 1.2em;line-height:1.7"><li><b>다시 만들기:</b> 사이트 도구 프롬프트 끝에 고칠 점을 한 줄 더 적어요. 예: “‘역사로 탐구하는 현대세계’는 편제표대로 ★ 융합 선택으로 표시해 줘.”</li>
-      <li><b>제미나이 캔버스로 고치기:</b> 사이트 ⋮ → <b>다운로드</b> → 제미나이에서 파일을 올리고 <b>도구 → Canvas</b> → “이 웹페이지에서 ○○를 □□로 고쳐 줘. 나머지는 바꾸지 마.”</li></ol></details>
-      <details class="tip tonly"><summary>강사 메모 · 시뮬레이터</summary><div class="tip-body"><ul>
-        <li>진행: A·B 만들기 버튼만 먼저 누르게 하고(1분) → 기다리는 동안 선생님 전체 앱을 화면에 띄워 “계열 버튼 → 과목 바꾸기 → 빨간 ‘아직 안 고름’ 찾기”를 같이 해요(4~5분) → 내 앱이 나오면 똑같이(4~5분) → 다른 곳 비교(1~2분).</li><li>하나라도 실패한 학생은 선생님 전체 앱으로 계속하면 돼요. 25명이 동시에 만들면 늦게 나올 수 있어요.</li>
-        <li>프롬프트 첫 줄(희망 학과·관심 대학·권장과목)은 카드와 2단계에서 자동으로 채워져요. 그래서 메모를 못 만든 학생도 자료집·편제표 2개만 체크하면 거의 같은 결과가 나와요. 칸이 비어 있으면 직접 적게 해요.</li>
-        <li>예시(소스 3개)는 묶음 23칸·학점 192가 편제표와 맞았고, 오류는 ★ 하나와 광운대 권장과목 누락이었어요. 마무리 ‘④ 입시 정보’ 오류 예시로 써도 좋아요.</li>
-      </ul></div></details>
       <div style="height:2.4em" aria-hidden="true"></div>
-      <p class="plabel sechead">3. 기다리는 동안 · 인포그래픽 만들기 <span style="color:#d93025;font-weight:800">· 꼭 만들어서 패들렛에 올려요</span></p>
-      <p class="hint" style="margin:6px 0 1em">웹페이지가 만들어지는 동안 <b>인포그래픽</b>을 눌러요. 인포그래픽이 먼저 나와요. 만화·캔버스는 시간이 남으면 해 봐요. 같은 내용이 그림·웹페이지로 바뀌는 걸 보면 “AI로 결과물 모양을 바꾸는 법”이 보여요.</p>
-      <p class="plabel">🅐 인포그래픽 · 상담 때 보여 줄 한 장 요약</p>
-      <p class="hint" style="margin:4px 0 .6em"><b style="color:#d93025">출처는 ‘방금 만든 메모’ 하나만 체크</b>하고 스튜디오 → <b>인포그래픽</b>의 맞춤 설정(연필)에 넣어요. 소스가 하나라 빨리 나와요.</p>
+      <p class="plabel sechead">3. 기다리는 동안 · 인포그래픽 <span style="color:#d93025;font-weight:800">· 꼭 만들어 패들렛에 올려요</span></p>
+      <p class="hint" style="margin:6px 0 .6em"><b style="color:#d93025">메모 하나만 체크</b> → 스튜디오 <b>인포그래픽</b> 맞춤 설정(연필)에 붙여 넣어요.</p>
       <div class="stybox"><b>🎨 디자인 고르기</b> <span class="hint">눌러서 고르거나 칸에 직접 써요</span><div class="stychips"><button type="button" class="stychip" data-s="지하철 노선도처럼, 학기는 역, 과목은 역 이름">🚇 지하철 노선도</button><button type="button" class="stychip" data-s="게임 퀘스트 맵처럼, 학기는 스테이지, 과목은 아이템">🎮 게임 퀘스트 맵</button><button type="button" class="stychip" data-s="우주 여행처럼, 학기는 행성, 과목은 우주선 짐">🚀 우주 여행</button><button type="button" class="stychip" data-s="레트로 신문 1면처럼, 큰 제목과 기사 칸">📰 레트로 신문</button></div></div>
       <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 경희대" aria-label="관심 대학" size="18"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
 <b>디자인: <input class="blank" type="text" data-style="1" placeholder="예: 지하철 노선도처럼" aria-label="디자인 스타일" size="26" data-empty="깔끔한 카드"></b>
@@ -962,15 +934,26 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
 [오른쪽] 메모에 있는 내 권장과목 목록과, 내 계획에 있으면 ✔ (메모에 없는 대학 정보는 넣지 마). 권장이 교과(국어·사회 등)로만 나왔으면, 대학 체크 대신 내가 고른 사회 과목이 어느 줄기(일반사회·역사·윤리·지리)인지 색으로 나눠 2-1부터 3-2까지 이어지게 그려 줘.
 [맨 아래] '최종 결정은 담임·교육과정 선생님과 상담 후'.
 과목 이름은 편제표 그대로 쓰고, 새 과목을 추가하지 마. 글자는 크고 짧게.</div>
-      <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> 인포그래픽은 그림이라 <b>글자가 틀리게 나올 때</b>가 있어요(예: 과목 이름 한 글자 오타). 과목 이름과 학기를 3단계 표와 한 번 맞춰 보고, 틀리면 맞춤 설정에 “○○를 □□로 고쳐 줘”를 붙여 다시 만들어요.</div>
+      
       <div class="card" style="border:2px solid #f3cf6f;background:#fffaf0;margin-top:1em;padding:12px 16px;line-height:1.8">
         <b style="color:#d93025">📌 인포그래픽은 꼭 패들렛에 올려요!</b> (나오는 대로 바로)<br>
         ① 인포그래픽을 <b>캡처</b>(또는 인포그래픽 ⋮ → 다운로드) → ② 패들렛 열기 → <b>내 교시 칸</b>의 ＋ → 사진 올리기 → 제목에 <b>반 · 닉네임</b>(실명 X) → 게시<br>
         <span class="hint">캡처 사진은 갤럭시탭 ‘갤러리 → 스크린샷’, 아이패드 ‘사진’ 앱에 있어요. 선생님이 확인하면 보여요.</span><br>
         <a class="btnlink" href="https://padlet.com/doramge1984/1-s026jaj21yoo2m65l7km" target="_blank" rel="noopener" style="margin-top:6px">📌 패들렛 열기</a>
       </div>
-      <p class="plabel sechead" style="margin-top:2em">4. 웹페이지가 완성되면 · 내 과목 앱 확인</p>
-      <p class="hint" style="margin:6px 0 1em">위 <b>2번</b>의 “다 만들어지면 이렇게 써요 · 다 만들면 확인해요”대로 학기별 과목을 눌러 보고 <b>빨간 ✕ 과목</b>을 확인해요. 마지막 확인 2가지도 꼭!</p>
+
+      <p class="plabel sechead" style="margin-top:2em">만화 <span style="font-weight:600;color:#7b5bd6">· 시간이 남으면</span></p>
+      <p class="hint" style="margin:6px 0 .6em"><b>메모 하나만 체크</b> → 스튜디오 <b>만화</b> 맞춤 설정에 붙여 넣어요.</p>
+      <div class="stybox"><b>🎨 그림체 고르기</b><div class="stychips"><button type="button" class="stychip2" data-s="학원물 웹툰">🏫 학원물 웹툰</button><button type="button" class="stychip2" data-s="판타지 RPG 게임">⚔️ 판타지 RPG</button><button type="button" class="stychip2" data-s="귀여운 동물 캐릭터">🐱 동물 캐릭터</button><button type="button" class="stychip2" data-s="히어로 만화">🦸 히어로 만화</button></div></div>
+      <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 그림체: <input class="blank" type="text" data-style2="1" placeholder="예: 학원물 웹툰" aria-label="그림체" size="14" data-empty="밝은 웹툰"></b>
+체크한 메모만 사용해서 '3년 뒤의 나에게' 4컷 만화를 위 그림체로 만들어 줘. 주인공은 이름 없이 '나'.
+1컷: 1학년 겨울, 과목 목록 앞에서 "뭘 고르지?" 고민하는 나.
+2컷: 메모에 있는 내 권장과목 2개를 고르며 "내 꿈이랑 이어져!" 하는 나.
+3컷: 2·3학년 교실에서 그 과목 수업을 재미있게 듣는 나. 칠판에 학기와 과목 이름(예: 3-1 미적분Ⅱ).
+4컷: 희망 학과 강의실에서 "그때 고른 과목이 도움이 됐어!" 하고 웃는 나.
+과목 이름은 메모 그대로 쓰고 새 과목은 넣지 마. 말풍선은 10자 안팎으로 짧게.</div>
+
+      <p class="plabel sechead" style="margin-top:2em">4. 웹페이지가 완성되면 · 써 보고 공유하기</p>
       <div class="card" style="border:2px solid #f3cf6f;background:#fffaf0;margin:0 0 1.4em;padding:12px 16px;line-height:1.8">
         <b>🙌 내 앱을 써 보고, 패들렛에 자랑해요</b>
         <ol style="margin:6px 0 6px;padding-left:20px">
@@ -982,23 +965,6 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
         <span class="hint">학교 계정은 공유가 막혀 있을 수 있어요. 그때는 앱 화면을 캡처해서 올려요.</span><br>
         <a class="btnlink" href="https://padlet.com/doramge1984/1-s026jaj21yoo2m65l7km" target="_blank" rel="noopener" style="margin-top:6px">📌 패들렛 열기</a>
       </div>
-      <p class="plabel" style="margin-top:1.4em">🅑 시간이 남으면 · 만화 · 나의 과목 선택 이야기 4컷</p>
-      <p class="hint" style="margin:4px 0 .8em">출처 3개를 체크한 채로 스튜디오 → <b>만화</b>의 맞춤 설정에 넣어요.</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
-체크한 소스만 사용해서 '나의 과목 선택 이야기' 4컷 만화를 만들어 줘. 주인공은 이름 없이 '나'.
-1컷: 희망 학과를 정하는 장면.
-2컷: 대학 자료집에서 내 학과의 권장과목을 찾는 장면 (과목 이름 2개).
-3컷: 우리 학교 편제표에서 그 과목을 언제 듣는지 확인하는 장면 (예: 2-1 물리학).
-4컷: '최종 결정은 선생님과 상담하고 내가!'라고 다짐하는 장면.
-과목 이름은 편제표 그대로, 말풍선은 짧게.</div>
-      <p class="plabel" style="margin-top:1.4em">🅒 시간이 남으면 · 제미나이 캔버스 · 코딩 없이 내 로드맵 웹페이지</p>
-      <p class="hint" style="margin:4px 0 .8em">4단계 아래 <b>‘코딩 없이 내 과목 로드맵 웹페이지 만들기’</b>의 프롬프트를 써요. 과목 지도에서 계획을 복사 → 제미나이 → 도구 → <b>Canvas</b> → 붙여 넣기. 결과를 고쳐 달라고 말로 계속 다듬을 수 있어요.</p>
-      <div class="note" style="margin-top:.8em">인포그래픽·만화는 그림이라 <b>한글 글자가 틀리게 나올 때</b>가 많아요. 과목 이름이 틀렸는지 찾는 것도 오늘의 ‘원본 확인’ 연습이에요.</div>
-      <details class="tip tonly"><summary>강사 메모 · 인포그래픽</summary><div class="tip-body"><ul>
-        <li>시뮬레이터와 인포그래픽을 <b>둘 다 누르고 기다리면</b> 생성 시간이 겹쳐서 시간을 아낄 수 있어요.</li>
-        <li>인포그래픽·만화 프롬프트는 아직 직접 만들어 보지 않았어요. 수업 전에 선생님 노트북에서 한 번 만들어 보세요. 한글 글자 오타가 많으면 ‘가로’ 대신 ‘세로’, ‘자세히’ 대신 ‘간단히’로 바꿔 보세요.</li>
-      </ul></div></details>
-
       <details class="optbox" style="margin-top:2.4em"><summary>＋ 시간이 남으면 · 레드팀으로 내 계획 약점 찾기 (수요조사·상담 준비)</summary>
       <ol class="steprow"><li><span>과목 지도 ⑤ <b>‘현재 계획 복사’</b></span></li><li><span>노트북 채팅에 붙여 넣고 <b>레드팀</b> 프롬프트 이어서 넣기</span></li><li><span>AI의 <b>“왜 이 과목?”</b>에 한두 문장으로 답해 보기</span></li></ol>
       <p class="plabel">레드팀: 내 계획의 약점 찾기 <span style="font-weight:600;color:#7b5bd6">· 최종 결정 전 마지막 점검, 선생님과 상담 준비할 때</span></p>
@@ -1026,18 +992,7 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
       </div>
 
       <div style="height:2.4em" aria-hidden="true"></div>
-      <style>.giftcard p,.giftcard b:not([style]){color:#fff!important}</style>
-      <div class="card giftcard" style="padding:20px 22px;background:linear-gradient(150deg,#17213b,#283a6b);color:#fff;border:0;position:relative;overflow:hidden">
-        <span aria-hidden="true" style="position:absolute;right:22px;top:-6px;font-size:52px">🎀</span>
-        <p style="margin:0 0 4px;font-weight:800;font-size:.85rem;opacity:.85">끝까지 함께한 여러분에게</p>
-        <p style="margin:0 0 10px;font-weight:900;font-size:1.45rem;line-height:1.3">🎁 나의 고교 3년 과목 설계 앱</p>
-        <p style="margin:0 0 14px;line-height:1.7;opacity:.92">우리 학교 편제표 + 대교협 자료집 47개 대학 + 연세대·이화여대 + KAIST·사관학교·경찰대 참고 정보.<br>AI가 아니라 <b>원본 자료를 그대로 옮겨</b> 만들었어요. 13개 진로 계열(인문·예체능·전문대 포함)로 바로 시작해요.</p>
-        <a class="sparkbtn" href="gift.html" target="_blank" rel="noopener">🎁 선물 앱 열기 ✨</a> <button type="button" class="qrbtn" data-qr="gift" style="margin-left:8px;background:#fff;color:#17213b;font-weight:900;padding:12px 16px;border-radius:14px;border:0;cursor:pointer">📱 QR 크게 보기</button>
-        <div style="margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px;line-height:1.7">
-          <b style="color:#f3cf6f">구경하고 비교하기 (2분)</b> · 선물 앱에서 내 계열 버튼을 누르고 <b>같은 학과·같은 대학</b>을 넣어 보세요. 4단계에서 <b>내가 노트북으로 만든 앱</b>과 <b>다른 곳 1개</b>를 찾으면 원본(자료집·편제표)으로 누가 맞는지 확인해요.
-        </div>
-        <p style="margin:12px 0 0;font-size:.85rem;opacity:.8">📅 여러분은 2029학년도 입시예요. 2학년 4월쯤 2029 권장과목이 나오면 이 앱으로 다시 맞춰 봐요. 이 앱은 이 태블릿에만 저장되고, 이름은 받지 않아요.</p>
-      </div>
+      <div class="card" style="border:2px solid #f3cf6f;background:#fffaf0;padding:14px 18px;line-height:1.8"><b>🎁 끝까지 함께한 여러분에게 선물이 있어요!</b> 맨 위 메뉴의 <b>🎁 선물</b> 탭을 눌러요. <a class="sparkbtn" href="#gift" style="margin-left:8px;padding:10px 18px;font-size:.95rem">🎁 선물 탭으로 ✨</a></div>
       <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">오늘 쓴 프롬프트에 이름 붙이기</p>
       <div class="card">
@@ -1135,18 +1090,37 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
       </div>
     </div>
   </div>
-  <div class="why-box" style="margin-top:34px">
+  <div class="why-box" data-tab="step4" style="margin-top:34px">
     <h3>미션 완료!</h3>
     <p>같은 자료로 모두 다른 과목 계획을 만들었어요. 핵심은 <b>내가 고른 자료 안에서 AI에게 묻고, 원본으로 한 번 더 확인하는 힘</b>이에요.</p>
     <p>권장과목은 필수 조건이 아니라 대학이 주는 단서예요. 마지막 결정은 AI가 아니라 여러분과 담임 선생님이 해요.</p>
   </div>
-  <details class="tip"><summary>수업 전 체크</summary><div class="tip-body"><ul>
+  <details class="tip tonly" data-tab="home" style="display:block"><summary>수업 전 체크</summary><div class="tip-body"><ul>
     <li>학생 학교 계정으로 제미나이 노트북이 열리는지 (아이패드·갤럭시탭 각각 한 번씩)</li>
     <li>드라이브 폴더 파일이 제미나이 노트북의 Google Drive 선택 창에 보이는지, 안 되면 다운로드로</li>
     <li>선생님 제미나이 노트북 링크가 학생 계정에서 열리고 사본 만들기가 되는지</li>
     <li>제미나이 노트북 답을 복사해 과목 지도에 붙였을 때 과목이 잘 잡히는지</li>
     <li>천민경 선생님께: 실제 2학년 블록 구성, 이어 듣는 과목(선수 관계), 노란 표시의 뜻, 수요조사 일정, 공동교육과정·이음온학교 신청 방법</li>
   </ul></div></details>
+</div></section>
+
+<section id="gift" data-tab="gift"><div class="wrap">
+  <span class="eyebrow">수업 후 선물</span>
+  <h2 class="sec">🎁 나의 고교 3년 과목 설계 앱</h2>
+  <style>.giftcard p,.giftcard b:not([style]){color:#fff!important}</style>
+      <div class="card giftcard" style="padding:20px 22px;background:linear-gradient(150deg,#17213b,#283a6b);color:#fff;border:0;position:relative;overflow:hidden">
+        <span aria-hidden="true" style="position:absolute;right:22px;top:-6px;font-size:52px">🎀</span>
+        <p style="margin:0 0 4px;font-weight:800;font-size:.85rem;opacity:.85">끝까지 함께한 여러분에게</p>
+        <p style="margin:0 0 10px;font-weight:900;font-size:1.45rem;line-height:1.3">🎁 나의 고교 3년 과목 설계 앱</p>
+        <p style="margin:0 0 14px;line-height:1.7;opacity:.92">우리 학교 편제표 + 대교협 자료집 47개 대학 + 연세대·이화여대 + KAIST·사관학교·경찰대 참고 정보.<br>AI가 아니라 <b>원본 자료를 그대로 옮겨</b> 만들었어요. 13개 진로 계열(인문·예체능·전문대 포함)로 바로 시작해요.</p>
+        <a class="sparkbtn" href="gift.html" target="_blank" rel="noopener">🎁 선물 앱 열기 ✨</a> <button type="button" class="qrbtn" data-qr="gift" style="margin-left:8px;background:#fff;color:#17213b;font-weight:900;padding:12px 16px;border-radius:14px;border:0;cursor:pointer">📱 QR 크게 보기</button>
+        <div style="margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px;line-height:1.7">
+          <b style="color:#f3cf6f">구경하고 비교하기 (2분)</b> · 선물 앱에서 내 계열 버튼을 누르고 <b>같은 학과·같은 대학</b>을 넣어 보세요. 4단계에서 <b>내가 노트북으로 만든 앱</b>과 <b>다른 곳 1개</b>를 찾으면 원본(자료집·편제표)으로 누가 맞는지 확인해요.
+        </div>
+        <p style="margin:12px 0 0;font-size:.85rem;opacity:.8">📅 여러분은 2029학년도 입시예요. 2학년 4월쯤 2029 권장과목이 나오면 이 앱으로 다시 맞춰 봐요. 이 앱은 이 태블릿에만 저장되고, 이름은 받지 않아요.</p>
+      </div>
+  <div style="height:1.6em" aria-hidden="true"></div>
+  <div class="deckbox" style="height:min(82vh,900px);aspect-ratio:auto"><iframe src="gift.html" title="나의 고교 3년 과목 설계 앱" style="width:100%;height:100%;border:0"></iframe><a class="deckfs" href="gift.html" target="_blank" rel="noopener">⛶ 크게 보기</a></div>
 </div></section>
 
 <footer>위례한빛고등학교 1학년 고교학점제 특강 · 강사 이애진 (FlowDX) · 권장과목 자료는 2028학년도 기준</footer>
@@ -1349,8 +1323,8 @@ ov.addEventListener('click',function(){ov.style.display='none'});document.addEve
 </script>
 <script>
 (function(){
-  var TABS=['home','step1','step2','step3','step4'];
-  var NAME={home:'홈',step1:'1단계',step2:'2단계',step3:'3단계',step4:'4단계'};
+  var TABS=['home','step1','step2','step3','step4','gift'];
+  var NAME={home:'홈',step1:'1단계',step2:'2단계',step3:'3단계',step4:'4단계',gift:'선물'};
   document.body.classList.add('tabbed');
   // 단계 끝에 이전/다음 버튼
   TABS.forEach(function(tb,i){
@@ -1361,6 +1335,7 @@ ov.addEventListener('click',function(){ov.style.display='none'});document.addEve
     if(i<TABS.length-1)h+='<a class="nx" href="#'+TABS[i+1]+'">'+(tb==='home'?'1단계 시작하기 →':NAME[TABS[i+1]]+'로 →')+'</a>';
     box.innerHTML=h;
     if(tb==='home'){host.querySelector('.wrap').appendChild(box)}
+    else if(tb==='gift'){host.querySelector('.wrap').appendChild(box)}
     else if(tb==='step4'){var b=document.getElementById('bonus');(b?b.querySelector('.wrap'):host).appendChild(box)}
     else host.appendChild(box);
   });
@@ -1447,6 +1422,9 @@ function fb(){var ta=document.createElement('textarea');ta.value=u;document.body
 </script>
 <script>
 (function(){document.addEventListener('click',function(e){var b=e.target.closest('.stychip');if(!b)return;var box=b.closest('.stybox');var inp=document.querySelector('input[data-style]');if(!inp)return;inp.value=b.dataset.s;document.querySelectorAll('.stychip').forEach(function(x){x.classList.toggle('on',x===b)});inp.dispatchEvent(new Event('input',{bubbles:true}));});})();
+</script>
+<script>
+(function(){document.addEventListener('click',function(e){var b=e.target.closest('.stychip2');if(!b)return;var inp=document.querySelector('input[data-style2]');if(!inp)return;inp.value=b.dataset.s;document.querySelectorAll('.stychip2').forEach(function(x){x.classList.toggle('on',x===b)});inp.dispatchEvent(new Event('input',{bubbles:true}));});})();
 </script>
 </body>
 </html>
