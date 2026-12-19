@@ -98,6 +98,8 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
   </section>
 
   <div class="res" id="res">위 5가지를 해 보고 ✓ 또는 ✕를 눌러요.</div>
+  <button type="button" class="b" id="submit" style="display:block;width:100%;margin-top:12px;padding:15px;font-size:1.05rem">📨 선생님께 제출하기</button>
+  <p class="hint" id="subst" style="text-align:center;margin:8px 0 0">반·번호를 고르고 5가지를 다 누른 뒤 제출해요.</p>
   <footer>개인정보는 받지 않아요. 반·번호와 확인 결과만 선생님께 전달돼요. · FlowDX 이애진 선생님</footer>
 </main>
 <div class="toast" id="toast"></div>
@@ -134,6 +136,17 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
     var b=e.target.closest('.yn button');if(b){var k=b.closest('.step').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}draw();sync();if(!cls.value||!num.value)toast('맨 위에서 반·번호를 골라 주세요');return}
     var c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy==='self'?self:c.dataset.copy)}
   });
+
+  document.getElementById('submit').onclick=function(){
+    var st=document.getElementById('subst');
+    if(!cls.value||!num.value){st.textContent='맨 위에서 반·번호를 먼저 골라 주세요.';st.style.color='#d93025';window.scrollTo(0,0);return}
+    var miss=Object.keys(names).filter(function(k){return S[k]!==0&&S[k]!==1});
+    if(miss.length){st.textContent='아직 안 누른 칸: '+miss.map(function(k){return names[k]}).join(', ');st.style.color='#d93025';return}
+    if(!window.WFB){st.textContent='연결 중이에요. 잠시 뒤 다시 눌러 주세요.';return}
+    st.textContent='제출하는 중…';st.style.color='#5f6673';
+    var off=false;WFB.on(function(s){if(off)return;if(s==='saved'){off=true;st.textContent='✅ '+cls.value+'반 '+num.value+'번 제출 완료! 선생님 화면에 보여요.';st.style.color='#12705f'}else if(s==='error'){off=true;st.textContent='제출이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';st.style.color='#d93025'}});
+    sync();
+  };
   cls.onchange=num.onchange=sync;
   window.addEventListener('wfb-ready',sync);
   draw();

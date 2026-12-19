@@ -24,10 +24,10 @@ nav select option{color:#000}
 </style>
 </head>
 <body>
-<nav><b>선생님 화면 · 과목 계획 모아 보기</b><select id="cls"><option value="">전체 반</option></select><button id="csv" type="button">CSV 받기</button><button id="out" type="button" hidden>로그아웃</button></nav>
+<nav><b>선생님 화면 · 과목 계획 모아 보기</b><select id="cls"><option value="">전체 반</option></select><button id="prep" type="button">사전 점검 표</button><button id="csv" type="button">CSV 받기</button><button id="out" type="button" hidden>로그아웃</button></nav>
 <div class="wrap">
   <div id="gate" class="msg"><p>선생님 구글 계정으로 로그인해야 볼 수 있어요.</p><button class="btn" id="login" type="button">Google 계정으로 로그인</button><p id="err" style="color:#c5221f;font-size:.85rem"></p></div>
-  <div id="main" hidden><div class="sum" id="sum"></div><div class="grid" id="list"></div></div>
+  <div id="main" hidden><div class="sum" id="sum"></div><div id="ptab" hidden style="overflow:auto;margin-bottom:14px"></div><div class="grid" id="list"></div></div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -43,7 +43,7 @@ onAuthStateChanged(auth,u=>{
   if(unsub){unsub();unsub=null;}
   if(!u||u.isAnonymous){$('gate').hidden=false;$('main').hidden=true;$('out').hidden=true;return;}
   $('out').hidden=false;
-  unsub=onSnapshot(collection(db,'cards'),snap=>{rows=snap.docs.map(d=>d.data());$('gate').hidden=true;$('main').hidden=false;render();},
+  unsub=onSnapshot(collection(db,'cards'),snap=>{rows=snap.docs.map(d=>d.data());$('gate').hidden=true;$('main').hidden=false;render();renderPrep();},
     e=>{$('gate').hidden=false;$('main').hidden=true;$('err').textContent=u.email+' 계정은 볼 수 있는 권한이 없어요.';});
 });
 function render(){
@@ -57,7 +57,13 @@ function render(){
     ${r.memo?`<p style="color:${/✕/.test(r.memo)?'#c5221f':'#137333'}"><b>${esc(r.memo)}</b></p>`:''}<p>검색 낱말 ${esc(r.kw||'-')}</p><p>권장과목 순위 ${(r.subj||'').split(/\s*\/\s*|[,·]/).filter(x=>x.trim()).map(x=>`<span class="tag">${esc(x.trim())}</span>`).join('')||'-'}</p>
     ${r.plan1?`<details><summary>과목 계획 보기</summary><pre>${esc(r.plan1)}</pre>${r.plan2?`<pre>${esc(r.plan2)}</pre>`:''}${r.plan3?`<pre>${esc(r.plan3)}</pre>`:''}</details>`:''}</div>`).join('')||'<div class="msg">아직 저장된 카드가 없어요.</div>';
 }
-$('cls').onchange=render;
+$('cls').onchange=()=>{render();renderPrep();};
+$('prep').onclick=()=>{const p=$('ptab');p.hidden=!p.hidden;renderPrep();};
+function renderPrep(){const p=$('ptab');if(p.hidden)return;const cur=$('cls').value;const N=['크롬','로그인','제미나이','노트북 사본','스튜디오'];
+  const L=rows.filter(r=>/사전 점검/.test(r.memo||'')&&(!cur||r.cls===cur)).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
+  const cell=(m,n)=>{const x=(m.match(new RegExp(n+'([✓✕-])'))||[])[1]||'-';return `<td style="text-align:center;font-weight:800;color:${x==='✓'?'#137333':x==='✕'?'#c5221f':'#999'}">${x}</td>`};
+  p.innerHTML=`<table style="border-collapse:collapse;background:#fff;border:1px solid #e8eaed;border-radius:12px;min-width:560px;font-size:.9rem"><tr style="background:#f1f3f4"><th style="padding:6px 10px">반</th><th>번호</th>${N.map(n=>`<th style="padding:6px 10px">${n}</th>`).join('')}</tr>${L.map(r=>`<tr style="border-top:1px solid #eee;${/✕/.test(r.memo)?'background:#fdecea':''}"><td style="padding:5px 10px;text-align:center">${esc(r.cls)}</td><td style="text-align:center">${esc(r.num)}</td>${N.map(n=>cell(r.memo,n)).join('')}</tr>`).join('')||'<tr><td colspan="7" style="padding:12px">아직 제출한 학생이 없어요.</td></tr>'}</table>`;}
+
 $('csv').onclick=()=>{const h=['반','번호','닉네임','사전점검','희망','비슷한학과','검색낱말','권장과목순위','1순위계획','2순위계획','3순위계획'];const k=['cls','num','nick','memo','want','near','kw','subj','plan1','plan2','plan3'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t='\ufeff'+[h.join(',')].concat(rows.map(r=>k.map(x=>q(r[x])).join(','))).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='wirye-cards.csv';a.click();};
