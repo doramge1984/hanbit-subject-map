@@ -292,6 +292,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   .grid.vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
   .vsmark{align-self:stretch;display:flex;align-items:flex-start;padding-top:2px;justify-content:center;position:relative;min-width:46px}
   .vsmark::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #d2c6f5}
+  .plus .vsmark span{font-size:1.6rem;background:linear-gradient(135deg,#34a853,#1a73e8)}
   .vsmark span{position:relative;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(123,91,214,.35)}
   @media(max-width:600px){.grid.vs{grid-template-columns:minmax(0,1fr)}.vsmark{min-height:52px}.vsmark::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:2px dashed #d2c6f5}}
   .two-prompts .prompt-box{padding-top:44px}
@@ -337,7 +338,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 <nav><div class="nav-inner">
   <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
   <div class="nav-links" aria-label="단계로 이동">
-    <a href="#setup" title="사전 세팅" style="width:auto;padding:0 10px;white-space:nowrap">준비</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="권장과목 찾기">2</a><a href="#step3" title="언제 들을까 · 우선순위">3</a><a href="#step4" title="수요조사 준비">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
+    <a href="#setup" title="사전 세팅" style="width:auto;padding:0 10px;white-space:nowrap">준비</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
     <button class="tbtn" id="tbtn" type="button" aria-pressed="false">강사 모드</button>
   </div>
 </div></nav>
@@ -349,14 +350,14 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="meta-row">
     <span class="chip">대상 <b>1학년</b></span>
     <span class="chip">시간 <b>45분</b></span>
-    <span class="chip">기법 <b>메타프롬프트 · 근거 제한 · ToT · 레드팀</b></span>
+    <span class="chip">기법 <b>메타프롬프트 · RAG · CoT · 사이트 도구</b></span>
     <span class="chip">입시 <b>2029학년도</b></span>
   </div>
 </div></header>
 
 <section id="flow"><div class="wrap">
   <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 3분</span>
-  <h2 class="sec">4단계로 내 과목 계획을 완성해요</h2>
+  <h2 class="sec">4단계로 내 과목 계획과 앱을 완성해요</h2>
   <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
   <div class="deckbox flowbox">
     <iframe src="flow.html" title="오늘의 흐름" loading="lazy"></iframe>
@@ -393,7 +394,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 
   <div style="height:2.4em" aria-hidden="true"></div>
   <div class="stepcard" id="step1">
-    <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">9분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <div class="deckbox">
         <iframe src="meta.html" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
@@ -599,7 +600,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   </div>
 
   <div class="stepcard" id="step3">
-    <div class="head"><div class="num">3</div><h3>우리 학교 편제표에서 권장과목 확인하기 + 편제표 RAG<span class="tmin">14분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="head"><div class="num">3</div><h3>우리 학교 편제표에서 권장과목 확인하기 + 편제표 RAG<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <p><b>2단계에서 찾은 권장과목, 우리 학교에서는 언제 들을 수 있을까요?</b> 노트북에 편제표를 넣고 묻고, 과목 지도에서 확인한 뒤 1·2·3순위 계획을 짜요.</p>
       
@@ -650,84 +651,6 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </ol>
       <div class="cnrow"><a class="cnews" href="cardview.html#order" data-bigurl="1"><img src="img/cards/order.jpg" alt="경기도교육청 카드뉴스: 학년 구분 없이 수업할 수 있나요? 과목 간 위계가 있는 과목은 위계를 고려해서 수강 신청해야 해요" loading="lazy"><span>공식 안내: “위계가 있는 과목은 위계를 고려해서 수강 신청해요” · 경기도교육청 카드뉴스</span></a></div>
       <div class="note"><b>1·2·3순위 만들기:</b> 기준 세 줄대로 과목 지도에서 <b>1순위</b>를 다 고르고, 지도 ⑤의 ‘이 계획을 다음 순위로 복사’로 <b>2·3순위</b>를 만들어 한두 과목씩 바꿔요. 학점·묶음 개수·빠진 앞 과목은 지도가 자동으로 알려 줘요. 최종 선택은 내가 해요.</div>
-      <div style="height:2.4em" aria-hidden="true"></div>
-      <p class="plabel sechead">④ 내 과목 앱 두 개 만들기 · 나만의 웹앱</p>
-      <p class="hint" style="margin:6px 0 1em">지금까지 쓴 자료(대학 자료집 + 편제표 + 내 3단계 답)로 과목을 눌러 보며 시험하는 <b>내 웹앱 두 개</b>를 만들어요. 코딩은 필요 없어요. <b>A 내 과목 앱</b>은 내 계획이 처음부터 들어 있고, <b>B 전체 앱</b>은 진로 계열을 바꿔 가며 탐색해요.</p>
-      <ol class="steprow" style="grid-template-columns:repeat(4,1fr)"><li><span>메모 저장 + 출처 <b>3개 체크</b></span></li><li><span>사이트 도구에 <b>A·B 프롬프트</b> 넣고 둘 다 만들기</span></li><li><span>기다리는 동안 <b>선생님 앱</b>으로 연습</span></li><li><span>내 앱 열고 <b>빨간 칸</b> 찾기</span></li></ol>
-      <p class="plabel">A · 내 과목 앱 프롬프트</p>
-      <div class="unichips"><p class="uh">관심 대학을 눌러서 넣어요 (다시 누르면 빠져요 · 칸에 직접 써도 돼요) <button type="button" class="uclr">지우기</button></p><div class="urow"><span class="ur">서울</span><button type="button" class="uchip" data-u="가톨릭대">가톨릭대</button><button type="button" class="uchip" data-u="건국대">건국대</button><button type="button" class="uchip" data-u="경희대">경희대</button><button type="button" class="uchip" data-u="고려대">고려대</button><button type="button" class="uchip" data-u="광운대">광운대</button><button type="button" class="uchip" data-u="국민대">국민대</button><button type="button" class="uchip" data-u="덕성여대">덕성여대</button><button type="button" class="uchip" data-u="동국대">동국대</button><button type="button" class="uchip" data-u="서울과기대">서울과기대</button><button type="button" class="uchip" data-u="서울대">서울대</button><button type="button" class="uchip" data-u="서울시립대">서울시립대</button><button type="button" class="uchip" data-u="숭실대">숭실대</button><button type="button" class="uchip" data-u="중앙대">중앙대</button><button type="button" class="uchip" data-u="한국체대">한국체대</button><button type="button" class="uchip" data-u="한양대">한양대</button></div><div class="urow"><span class="ur">인천·경기</span><button type="button" class="uchip" data-u="인하대">인하대</button><button type="button" class="uchip" data-u="경기대">경기대</button><button type="button" class="uchip" data-u="단국대">단국대</button><button type="button" class="uchip" data-u="성결대">성결대</button><button type="button" class="uchip" data-u="아주대">아주대</button><button type="button" class="uchip" data-u="한국항공대">한국항공대</button><button type="button" class="uchip" data-u="한양대(ERICA)">한양대(ERICA)</button><button type="button" class="uchip" data-u="협성대">협성대</button></div><details class="urow2"><summary>그 밖 지역 대학 보기</summary><button type="button" class="uchip" data-u="경성대">경성대</button><button type="button" class="uchip" data-u="동아대">동아대</button><button type="button" class="uchip" data-u="부산대">부산대</button><button type="button" class="uchip" data-u="경북대">경북대</button><button type="button" class="uchip" data-u="영남대">영남대</button><button type="button" class="uchip" data-u="포항공대">포항공대</button><button type="button" class="uchip" data-u="진주교대">진주교대</button><button type="button" class="uchip" data-u="국립한밭대">국립한밭대</button><button type="button" class="uchip" data-u="대전가톨릭대">대전가톨릭대</button><button type="button" class="uchip" data-u="충남대">충남대</button><button type="button" class="uchip" data-u="강원대(춘천)">강원대(춘천)</button><button type="button" class="uchip" data-u="강원대(삼척)">강원대(삼척)</button><button type="button" class="uchip" data-u="한라대">한라대</button><button type="button" class="uchip" data-u="건국대(글로컬)">건국대(글로컬)</button><button type="button" class="uchip" data-u="충북대">충북대</button><button type="button" class="uchip" data-u="단국대(천안)">단국대(천안)</button><button type="button" class="uchip" data-u="한국기술교육대">한국기술교육대</button><button type="button" class="uchip" data-u="광주교대">광주교대</button><button type="button" class="uchip" data-u="전남대">전남대</button><button type="button" class="uchip" data-u="조선대">조선대</button><button type="button" class="uchip" data-u="원광대">원광대</button><button type="button" class="uchip" data-u="전북대">전북대</button><button type="button" class="uchip" data-u="전주대">전주대</button><button type="button" class="uchip" data-u="전남대(여수)">전남대(여수)</button></details><p class="uh2">자료집(대교협 2028)에 있는 47개 대학이에요. 다른 대학은 대학 홈페이지 PDF를 소스로 올려요.</p></div>
-<div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 비슷한 학과: <input class="blank" type="text" data-card="near" data-empty="없음" placeholder="예: 경영" aria-label="비슷한 학과" size="10"> / 관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 국민대, 아주대" aria-label="관심 대학" size="20"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="24"></b>
-체크한 소스만 사용해서, 내가 과목을 눌러 보며 고를 수 있는 '내 과목 시뮬레이터' 웹페이지를 만들어 줘.
-소스마다 쓰는 곳을 지켜 줘.
-- 학기별 과목과 묶음: 위례한빛고 교육과정 편제표에서
-- 대학 권장과목: 대학별 권장과목 자료집(대교협)에서
-- 내가 고른 과목과 학기: 내 메모(3단계 답)에서. 메모가 없으면 위 첫 줄에서
-
-1. 맨 위에 내 희망 학과를 크게 적어 줘.
-2. 2학년 1학기부터 3학년 2학기까지 학기별로 나눠, 우리 학교 편제표의 과목을 버튼으로 보여 줘.
-   - 모두 듣는 과목은 회색으로 (누를 수 없게)
-   - 고르는 과목은 편제표처럼 묶음으로 나누고, '10개 중 4개 고르기'처럼 몇 개 고르는지 적어 줘
-   - 정해진 개수보다 많이 고를 수 없게 해 줘
-   - 위에 적은 내 권장과목은 처음부터 골라 둬
-3. 내 관심 대학의 권장과목을 자료집 그대로 보여 주고, 내가 고른 과목에는 ✔를 붙여 줘.
-4. 맨 아래에 '내 계획 복사' 버튼을 만들어 줘.
-
-지켜 줄 것: 과목 이름은 편제표 그대로 쓰고 새로 만들지 마. 학점 합계나 퍼센트는 만들지 마. '확인 필요'는 소스에 정말 없는 내용에만 붙여 줘. 글씨는 크게, 태블릿에서 보기 좋게.</div>
-      <p class="plabel" style="margin-top:1.2em">B · 전체 앱 프롬프트 (A를 누른 다음 사이트 도구를 한 번 더)</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>체크한 소스만 사용해서, 위례한빛고 학생 누구나 쓸 수 있는 '과목 선택 시뮬레이터'를 만들어 줘.
-소스마다 쓰는 곳을 지켜 줘.
-- 학기별 과목과 묶음: 위례한빛고 교육과정 편제표에서
-- 대학 권장과목: 대학별 권장과목 자료집(대교협)에서
-
-꼭 넣어 줄 기능:
-1. 진로 계열 버튼(예: AI·컴퓨터, 기계·전자, 의약·생명, 경영·사회, 인문·어문)을 누르면 그 계열에 맞는 과목이 한 번에 골라지게.
-2. 2·3학년 학기별로 과목을 눌러 고르고 빼기. 묶음마다 고르는 개수를 지키게.
-3. 자료집의 대학·학과를 검색해서 목표 대학으로 추가하고, 내가 고른 과목과 맞는지 바로 보여 주기.
-4. 고른 계획을 저장하거나 복사하는 버튼.
-
-과목 이름은 편제표 그대로, 대학 권장과목은 자료집 그대로 써 줘. 같은 대학이라도 학과마다 권장과목이 다르면 합치지 말고 따로 보여 줘.</div>
-      <div class="note" style="margin-top:1em"><b>다 만들어지면 이렇게 써요.</b> ① 맨 위 내 학과 확인 → ② 학기별로 과목 눌러서 바꾸기(내 권장은 이미 골라져 있어요) → ③ 관심 대학 권장과목에 ✔가 다 붙었는지 보기 → ④ <b>내 계획 복사</b> → <b>3년 과목 지도</b>에 붙여 넣어 규칙 검사</div>
-      <a class="btnlink ghost" style="margin-top:10px" href="https://notebooklm.link.google/Dyw3VQZyZ4Ek" target="_blank" rel="noopener">기다리는 동안 · 선생님이 만든 전체 앱 열기</a>
-      <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> ① 묶음 칸 수가 맞나? (2-1 5칸 · 2-2 5칸 · 3-1 7칸 · 3-2 6칸) ② ★(융합)·▲(교양) 표시가 편제표와 같나? ③ 관심 대학 권장과목이 자료집 원본과 같나? ④ <b>같은 대학의 다른 학과가 하나로 합쳐지지 않았나?</b> ⑤ 선생님 앱·내 A앱·내 B앱에서 같은 대학이 다르게 나오면 → 원본 확인!<br>실제 예시에서도 ‘역사로 탐구하는 현대세계’의 ★가 빠지고, 광운대 권장과목 일부가 빠지고, 중앙대 소프트웨어학부와 AI학부가 하나로 합쳐졌어요. <b>AI가 만든 웹앱도 정답이 아니라 초안이에요.</b></div>
-      <details class="optbox" style="margin-top:1em"><summary>＋ 틀린 곳을 고치고 싶다면</summary>
-      <p style="margin:10px 0 6px">만들어진 사이트는 직접 고칠 수 없어요. 두 가지 방법이 있어요.</p>
-      <ol style="margin:0 0 0 1.2em;line-height:1.7"><li><b>다시 만들기:</b> 사이트 도구 프롬프트 끝에 고칠 점을 한 줄 더 적어요. 예: “‘역사로 탐구하는 현대세계’는 편제표대로 ★ 융합 선택으로 표시해 줘.”</li>
-      <li><b>제미나이 캔버스로 고치기:</b> 사이트 ⋮ → <b>다운로드</b> → 제미나이에서 파일을 올리고 <b>도구 → Canvas</b> → “이 웹페이지에서 ○○를 □□로 고쳐 줘. 나머지는 바꾸지 마.”</li></ol></details>
-      <details class="tip tonly"><summary>강사 메모 · 시뮬레이터</summary><div class="tip-body"><ul>
-        <li>진행: A·B 만들기 버튼만 먼저 누르게 하고(1분) → 기다리는 동안 선생님 전체 앱을 화면에 띄워 “계열 버튼 → 과목 바꾸기 → 빨간 ‘아직 안 고름’ 찾기”를 같이 해요(4~5분) → 내 앱이 나오면 똑같이(4~5분) → 다른 곳 비교(1~2분).</li><li>하나라도 실패한 학생은 선생님 전체 앱으로 계속하면 돼요. 25명이 동시에 만들면 늦게 나올 수 있어요.</li>
-        <li>프롬프트 첫 줄(희망 학과·관심 대학·권장과목)은 카드와 2단계에서 자동으로 채워져요. 그래서 메모를 못 만든 학생도 자료집·편제표 2개만 체크하면 거의 같은 결과가 나와요. 칸이 비어 있으면 직접 적게 해요.</li>
-        <li>예시(소스 3개)는 묶음 23칸·학점 192가 편제표와 맞았고, 오류는 ★ 하나와 광운대 권장과목 누락이었어요. 마무리 ‘④ 입시 정보’ 오류 예시로 써도 좋아요.</li>
-      </ul></div></details>
-      <div style="height:2.4em" aria-hidden="true"></div>
-      <p class="plabel sechead">⑤ 하나 더 골라 만들기 · 인포그래픽 · 만화 · 캔버스</p>
-      <p class="hint" style="margin:6px 0 1em">앱이 만들어지는 동안, 또는 앱을 다 쓴 뒤에 <b>셋 중 하나</b>를 골라 만들어요. 같은 내용이 그림·만화·웹페이지로 바뀌는 걸 보면 “AI로 결과물 모양을 바꾸는 법”이 보여요. 남은 건 집에서 해 봐요.</p>
-      <p class="plabel">🅐 인포그래픽 · 상담 때 보여 줄 한 장 요약</p>
-      <p class="hint" style="margin:4px 0 .8em">출처 3개를 체크한 채로 스튜디오 → <b>인포그래픽</b>의 맞춤 설정(연필)에 넣어요.</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 경희대" aria-label="관심 대학" size="18"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
-체크한 소스만 사용해서 '나의 고교 과목 계획' 인포그래픽을 한 장으로 만들어 줘.
-[맨 위] 내 희망 학과를 크게.
-[가운데] 2-1 → 2-2 → 3-1 → 3-2 순서의 가로 타임라인. 칸마다 내가 고른 과목만 넣고, 모두 듣는 학교 지정 과목은 빼.
-[화살표] 앞 과목에서 이어지는 과목으로 화살표 (예: 물리학 → 역학과 에너지).
-[오른쪽] 관심 대학마다 핵심·권장 과목과, 내 계획에 있으면 ✔.
-[맨 아래] '최종 결정은 담임·교육과정 선생님과 상담 후'.
-과목 이름은 편제표 그대로 쓰고, 새 과목을 추가하지 마. 글자는 크고 짧게.</div>
-      <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> 인포그래픽은 그림이라 <b>글자가 틀리게 나올 때</b>가 있어요(예: 과목 이름 한 글자 오타). 과목 이름과 학기를 3단계 표와 한 번 맞춰 보고, 틀리면 맞춤 설정에 “○○를 □□로 고쳐 줘”를 붙여 다시 만들어요.</div>
-      <p class="plabel" style="margin-top:1.4em">🅑 만화 · 나의 과목 선택 이야기 4컷</p>
-      <p class="hint" style="margin:4px 0 .8em">출처 3개를 체크한 채로 스튜디오 → <b>만화</b>의 맞춤 설정에 넣어요.</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
-체크한 소스만 사용해서 '나의 과목 선택 이야기' 4컷 만화를 만들어 줘. 주인공은 이름 없이 '나'.
-1컷: 희망 학과를 정하는 장면.
-2컷: 대학 자료집에서 내 학과의 권장과목을 찾는 장면 (과목 이름 2개).
-3컷: 우리 학교 편제표에서 그 과목을 언제 듣는지 확인하는 장면 (예: 2-1 물리학).
-4컷: '최종 결정은 선생님과 상담하고 내가!'라고 다짐하는 장면.
-과목 이름은 편제표 그대로, 말풍선은 짧게.</div>
-      <p class="plabel" style="margin-top:1.4em">🅒 제미나이 캔버스 · 코딩 없이 내 로드맵 웹페이지</p>
-      <p class="hint" style="margin:4px 0 .8em">4단계 아래 <b>‘코딩 없이 내 과목 로드맵 웹페이지 만들기’</b>의 프롬프트를 써요. 과목 지도에서 계획을 복사 → 제미나이 → 도구 → <b>Canvas</b> → 붙여 넣기. 결과를 고쳐 달라고 말로 계속 다듬을 수 있어요.</p>
-      <div class="note" style="margin-top:.8em">인포그래픽·만화는 그림이라 <b>한글 글자가 틀리게 나올 때</b>가 많아요. 과목 이름이 틀렸는지 찾는 것도 오늘의 ‘원본 확인’ 연습이에요.</div>
-      <details class="tip tonly"><summary>강사 메모 · 인포그래픽</summary><div class="tip-body"><ul>
-        <li>시뮬레이터와 인포그래픽을 <b>둘 다 누르고 기다리면</b> 생성 시간이 겹쳐서 시간을 아낄 수 있어요.</li>
-        <li>인포그래픽·만화 프롬프트는 아직 직접 만들어 보지 않았어요. 수업 전에 선생님 노트북에서 한 번 만들어 보세요. 한글 글자 오타가 많으면 ‘가로’ 대신 ‘세로’, ‘자세히’ 대신 ‘간단히’로 바꿔 보세요.</li>
-      </ul></div></details>
       <details class="optbox" style="margin-top:2.4em"><summary>＋ 더 해 볼 기법 · ToT(세 갈래 · 두 과목 비교) · 퓨샷(과목 카드)</summary>
       <p class="hint" style="margin:10px 0 4px">수업에서는 선생님이 하나만 시연하고, 고민이 남은 친구는 자기에게 맞는 걸 골라 해 봐요. 모두 <b>2단계·3단계와 같은 채팅</b>에서 이어서 넣어요.</p>
 
@@ -803,11 +726,89 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   </div>
 
   <div class="stepcard" id="step4">
-    <div class="head"><div class="num">4</div><h3>수요조사 준비 — 레드팀으로 마지막 점검<span class="tmin">4분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="head"><div class="num">4</div><h3>내 과목 앱 만들기 · 사이트 도구<span class="tmin">11분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
-      <div class="cnrow"><a class="cnews" href="cardview.html#when" data-bigurl="1"><img src="img/cards/when.jpg" alt="경기도교육청 카드뉴스: 과목 선택은 언제 하나요? 5~6월 상담, 7~8월 1차, 9~10월 2차, 이후 최종" loading="lazy"><span>과목 선택은 언제? 5~6월 상담 → 7~8월 1차 → 9~10월 2차 → 최종 · 학교마다 일정이 달라요</span></a><p class="cnsrc">경기도교육청 카드뉴스 · 오늘 만든 계획은 이 과목 선택 때 써요</p></div>
+      <p class="lead" style="margin:0 0 1em"><b>1~3단계에서 모은 자료로 나만의 과목 앱을 만들어요.</b> 내 학과(1단계) + 대학 권장과목(2단계) + 우리 학교 편제표(3단계)가 한 화면에서 만나요.</p>
+            <p class="plabel sechead">① 내 과목 앱 두 개 만들기 · 나만의 웹앱</p>
+      <p class="hint" style="margin:6px 0 1em">지금까지 쓴 자료(대학 자료집 + 편제표 + 내 3단계 답)로 과목을 눌러 보며 시험하는 <b>내 웹앱 두 개</b>를 만들어요. 코딩은 필요 없어요. <b>A 내 과목 앱</b>은 내 계획이 처음부터 들어 있고, <b>B 전체 앱</b>은 진로 계열을 바꿔 가며 탐색해요.</p>
+      <ol class="steprow" style="grid-template-columns:repeat(4,1fr)"><li><span>메모 저장 + 출처 <b>3개 체크</b></span></li><li><span>사이트 도구에 <b>A·B 프롬프트</b> 넣고 둘 다 만들기</span></li><li><span>기다리는 동안 <b>선생님 앱</b>으로 연습</span></li><li><span>내 앱 열고 <b>빨간 칸</b> 찾기</span></li></ol>
+      <div class="grid grid-2 two-prompts vs plus"><div><p class="plabel">A · 내 과목 앱 프롬프트</p>
+      <div class="unichips"><p class="uh">관심 대학을 눌러서 넣어요 (다시 누르면 빠져요 · 칸에 직접 써도 돼요) <button type="button" class="uclr">지우기</button></p><div class="urow"><span class="ur">서울</span><button type="button" class="uchip" data-u="가톨릭대">가톨릭대</button><button type="button" class="uchip" data-u="건국대">건국대</button><button type="button" class="uchip" data-u="경희대">경희대</button><button type="button" class="uchip" data-u="고려대">고려대</button><button type="button" class="uchip" data-u="광운대">광운대</button><button type="button" class="uchip" data-u="국민대">국민대</button><button type="button" class="uchip" data-u="덕성여대">덕성여대</button><button type="button" class="uchip" data-u="동국대">동국대</button><button type="button" class="uchip" data-u="서울과기대">서울과기대</button><button type="button" class="uchip" data-u="서울대">서울대</button><button type="button" class="uchip" data-u="서울시립대">서울시립대</button><button type="button" class="uchip" data-u="숭실대">숭실대</button><button type="button" class="uchip" data-u="중앙대">중앙대</button><button type="button" class="uchip" data-u="한국체대">한국체대</button><button type="button" class="uchip" data-u="한양대">한양대</button></div><div class="urow"><span class="ur">인천·경기</span><button type="button" class="uchip" data-u="인하대">인하대</button><button type="button" class="uchip" data-u="경기대">경기대</button><button type="button" class="uchip" data-u="단국대">단국대</button><button type="button" class="uchip" data-u="성결대">성결대</button><button type="button" class="uchip" data-u="아주대">아주대</button><button type="button" class="uchip" data-u="한국항공대">한국항공대</button><button type="button" class="uchip" data-u="한양대(ERICA)">한양대(ERICA)</button><button type="button" class="uchip" data-u="협성대">협성대</button></div><details class="urow2"><summary>그 밖 지역 대학 보기</summary><button type="button" class="uchip" data-u="경성대">경성대</button><button type="button" class="uchip" data-u="동아대">동아대</button><button type="button" class="uchip" data-u="부산대">부산대</button><button type="button" class="uchip" data-u="경북대">경북대</button><button type="button" class="uchip" data-u="영남대">영남대</button><button type="button" class="uchip" data-u="포항공대">포항공대</button><button type="button" class="uchip" data-u="진주교대">진주교대</button><button type="button" class="uchip" data-u="국립한밭대">국립한밭대</button><button type="button" class="uchip" data-u="대전가톨릭대">대전가톨릭대</button><button type="button" class="uchip" data-u="충남대">충남대</button><button type="button" class="uchip" data-u="강원대(춘천)">강원대(춘천)</button><button type="button" class="uchip" data-u="강원대(삼척)">강원대(삼척)</button><button type="button" class="uchip" data-u="한라대">한라대</button><button type="button" class="uchip" data-u="건국대(글로컬)">건국대(글로컬)</button><button type="button" class="uchip" data-u="충북대">충북대</button><button type="button" class="uchip" data-u="단국대(천안)">단국대(천안)</button><button type="button" class="uchip" data-u="한국기술교육대">한국기술교육대</button><button type="button" class="uchip" data-u="광주교대">광주교대</button><button type="button" class="uchip" data-u="전남대">전남대</button><button type="button" class="uchip" data-u="조선대">조선대</button><button type="button" class="uchip" data-u="원광대">원광대</button><button type="button" class="uchip" data-u="전북대">전북대</button><button type="button" class="uchip" data-u="전주대">전주대</button><button type="button" class="uchip" data-u="전남대(여수)">전남대(여수)</button></details><p class="uh2">자료집(대교협 2028)에 있는 47개 대학이에요. 다른 대학은 대학 홈페이지 PDF를 소스로 올려요.</p></div>
+<div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 비슷한 학과: <input class="blank" type="text" data-card="near" data-empty="없음" placeholder="예: 경영" aria-label="비슷한 학과" size="10"> / 관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 국민대, 아주대" aria-label="관심 대학" size="20"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="24"></b>
+체크한 소스만 사용해서, 내가 과목을 눌러 보며 고를 수 있는 '내 과목 시뮬레이터' 웹페이지를 만들어 줘.
+소스마다 쓰는 곳을 지켜 줘.
+- 학기별 과목과 묶음: 위례한빛고 교육과정 편제표에서
+- 대학 권장과목: 대학별 권장과목 자료집(대교협)에서
+- 내가 고른 과목과 학기: 내 메모(3단계 답)에서. 메모가 없으면 위 첫 줄에서
+
+1. 맨 위에 내 희망 학과를 크게 적어 줘.
+2. 2학년 1학기부터 3학년 2학기까지 학기별로 나눠, 우리 학교 편제표의 과목을 버튼으로 보여 줘.
+   - 모두 듣는 과목은 회색으로 (누를 수 없게)
+   - 고르는 과목은 편제표처럼 묶음으로 나누고, '10개 중 4개 고르기'처럼 몇 개 고르는지 적어 줘
+   - 정해진 개수보다 많이 고를 수 없게 해 줘
+   - 위에 적은 내 권장과목은 처음부터 골라 둬
+3. 내 관심 대학의 권장과목을 자료집 그대로 보여 주고, 내가 고른 과목에는 ✔를 붙여 줘.
+4. 맨 아래에 '내 계획 복사' 버튼을 만들어 줘.
+
+지켜 줄 것: 과목 이름은 편제표 그대로 쓰고 새로 만들지 마. 학점 합계나 퍼센트는 만들지 마. '확인 필요'는 소스에 정말 없는 내용에만 붙여 줘. 글씨는 크게, 태블릿에서 보기 좋게.</div></div><div class="vsmark" aria-label="그리고"><span>+</span></div><div><p class="plabel">B · 전체 앱 프롬프트 <span style="font-weight:600;color:#7b5bd6">· 사이트 도구 한 번 더</span></p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>체크한 소스만 사용해서, 위례한빛고 학생 누구나 쓸 수 있는 '과목 선택 시뮬레이터'를 만들어 줘.
+소스마다 쓰는 곳을 지켜 줘.
+- 학기별 과목과 묶음: 위례한빛고 교육과정 편제표에서
+- 대학 권장과목: 대학별 권장과목 자료집(대교협)에서
+
+꼭 넣어 줄 기능:
+1. 진로 계열 버튼(예: AI·컴퓨터, 기계·전자, 의약·생명, 경영·사회, 인문·어문)을 누르면 그 계열에 맞는 과목이 한 번에 골라지게.
+2. 2·3학년 학기별로 과목을 눌러 고르고 빼기. 묶음마다 고르는 개수를 지키게.
+3. 자료집의 대학·학과를 검색해서 목표 대학으로 추가하고, 내가 고른 과목과 맞는지 바로 보여 주기.
+4. 고른 계획을 저장하거나 복사하는 버튼.
+
+과목 이름은 편제표 그대로, 대학 권장과목은 자료집 그대로 써 줘. 같은 대학이라도 학과마다 권장과목이 다르면 합치지 말고 따로 보여 줘.</div></div></div>
+      <div class="note" style="margin-top:1em"><b>다 만들어지면 이렇게 써요.</b> ① 맨 위 내 학과 확인 → ② 학기별로 과목 눌러서 바꾸기(내 권장은 이미 골라져 있어요) → ③ 관심 대학 권장과목에 ✔가 다 붙었는지 보기 → ④ <b>내 계획 복사</b> → <b>3년 과목 지도</b>에 붙여 넣어 규칙 검사</div>
+      <a class="btnlink ghost" style="margin-top:10px" href="https://notebooklm.link.google/Dyw3VQZyZ4Ek" target="_blank" rel="noopener">기다리는 동안 · 선생님이 만든 전체 앱 열기</a>
+      <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> ① 묶음 칸 수가 맞나? (2-1 5칸 · 2-2 5칸 · 3-1 7칸 · 3-2 6칸) ② ★(융합)·▲(교양) 표시가 편제표와 같나? ③ 관심 대학 권장과목이 자료집 원본과 같나? ④ <b>같은 대학의 다른 학과가 하나로 합쳐지지 않았나?</b> ⑤ 선생님 앱·내 A앱·내 B앱에서 같은 대학이 다르게 나오면 → 원본 확인!<br>실제 예시에서도 ‘역사로 탐구하는 현대세계’의 ★가 빠지고, 광운대 권장과목 일부가 빠지고, 중앙대 소프트웨어학부와 AI학부가 하나로 합쳐졌어요. <b>AI가 만든 웹앱도 정답이 아니라 초안이에요.</b></div>
+      <details class="optbox" style="margin-top:1em"><summary>＋ 틀린 곳을 고치고 싶다면</summary>
+      <p style="margin:10px 0 6px">만들어진 사이트는 직접 고칠 수 없어요. 두 가지 방법이 있어요.</p>
+      <ol style="margin:0 0 0 1.2em;line-height:1.7"><li><b>다시 만들기:</b> 사이트 도구 프롬프트 끝에 고칠 점을 한 줄 더 적어요. 예: “‘역사로 탐구하는 현대세계’는 편제표대로 ★ 융합 선택으로 표시해 줘.”</li>
+      <li><b>제미나이 캔버스로 고치기:</b> 사이트 ⋮ → <b>다운로드</b> → 제미나이에서 파일을 올리고 <b>도구 → Canvas</b> → “이 웹페이지에서 ○○를 □□로 고쳐 줘. 나머지는 바꾸지 마.”</li></ol></details>
+      <details class="tip tonly"><summary>강사 메모 · 시뮬레이터</summary><div class="tip-body"><ul>
+        <li>진행: A·B 만들기 버튼만 먼저 누르게 하고(1분) → 기다리는 동안 선생님 전체 앱을 화면에 띄워 “계열 버튼 → 과목 바꾸기 → 빨간 ‘아직 안 고름’ 찾기”를 같이 해요(4~5분) → 내 앱이 나오면 똑같이(4~5분) → 다른 곳 비교(1~2분).</li><li>하나라도 실패한 학생은 선생님 전체 앱으로 계속하면 돼요. 25명이 동시에 만들면 늦게 나올 수 있어요.</li>
+        <li>프롬프트 첫 줄(희망 학과·관심 대학·권장과목)은 카드와 2단계에서 자동으로 채워져요. 그래서 메모를 못 만든 학생도 자료집·편제표 2개만 체크하면 거의 같은 결과가 나와요. 칸이 비어 있으면 직접 적게 해요.</li>
+        <li>예시(소스 3개)는 묶음 23칸·학점 192가 편제표와 맞았고, 오류는 ★ 하나와 광운대 권장과목 누락이었어요. 마무리 ‘④ 입시 정보’ 오류 예시로 써도 좋아요.</li>
+      </ul></div></details>
+      <div style="height:2.4em" aria-hidden="true"></div>
+      <p class="plabel sechead">② 하나 더 골라 만들기 · 인포그래픽 · 만화 · 캔버스</p>
+      <p class="hint" style="margin:6px 0 1em">앱이 만들어지는 동안, 또는 앱을 다 쓴 뒤에 <b>셋 중 하나</b>를 골라 만들어요. 같은 내용이 그림·만화·웹페이지로 바뀌는 걸 보면 “AI로 결과물 모양을 바꾸는 법”이 보여요. 남은 건 집에서 해 봐요.</p>
+      <p class="plabel">🅐 인포그래픽 · 상담 때 보여 줄 한 장 요약</p>
+      <p class="hint" style="margin:4px 0 .8em">출처 3개를 체크한 채로 스튜디오 → <b>인포그래픽</b>의 맞춤 설정(연필)에 넣어요.</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 경희대" aria-label="관심 대학" size="18"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
+체크한 소스만 사용해서 '나의 고교 과목 계획' 인포그래픽을 한 장으로 만들어 줘.
+[맨 위] 내 희망 학과를 크게.
+[가운데] 2-1 → 2-2 → 3-1 → 3-2 순서의 가로 타임라인. 칸마다 내가 고른 과목만 넣고, 모두 듣는 학교 지정 과목은 빼.
+[화살표] 앞 과목에서 이어지는 과목으로 화살표 (예: 물리학 → 역학과 에너지).
+[오른쪽] 관심 대학마다 핵심·권장 과목과, 내 계획에 있으면 ✔.
+[맨 아래] '최종 결정은 담임·교육과정 선생님과 상담 후'.
+과목 이름은 편제표 그대로 쓰고, 새 과목을 추가하지 마. 글자는 크고 짧게.</div>
+      <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> 인포그래픽은 그림이라 <b>글자가 틀리게 나올 때</b>가 있어요(예: 과목 이름 한 글자 오타). 과목 이름과 학기를 3단계 표와 한 번 맞춰 보고, 틀리면 맞춤 설정에 “○○를 □□로 고쳐 줘”를 붙여 다시 만들어요.</div>
+      <p class="plabel" style="margin-top:1.4em">🅑 만화 · 나의 과목 선택 이야기 4컷</p>
+      <p class="hint" style="margin:4px 0 .8em">출처 3개를 체크한 채로 스튜디오 → <b>만화</b>의 맞춤 설정에 넣어요.</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
+체크한 소스만 사용해서 '나의 과목 선택 이야기' 4컷 만화를 만들어 줘. 주인공은 이름 없이 '나'.
+1컷: 희망 학과를 정하는 장면.
+2컷: 대학 자료집에서 내 학과의 권장과목을 찾는 장면 (과목 이름 2개).
+3컷: 우리 학교 편제표에서 그 과목을 언제 듣는지 확인하는 장면 (예: 2-1 물리학).
+4컷: '최종 결정은 선생님과 상담하고 내가!'라고 다짐하는 장면.
+과목 이름은 편제표 그대로, 말풍선은 짧게.</div>
+      <p class="plabel" style="margin-top:1.4em">🅒 제미나이 캔버스 · 코딩 없이 내 로드맵 웹페이지</p>
+      <p class="hint" style="margin:4px 0 .8em">4단계 아래 <b>‘코딩 없이 내 과목 로드맵 웹페이지 만들기’</b>의 프롬프트를 써요. 과목 지도에서 계획을 복사 → 제미나이 → 도구 → <b>Canvas</b> → 붙여 넣기. 결과를 고쳐 달라고 말로 계속 다듬을 수 있어요.</p>
+      <div class="note" style="margin-top:.8em">인포그래픽·만화는 그림이라 <b>한글 글자가 틀리게 나올 때</b>가 많아요. 과목 이름이 틀렸는지 찾는 것도 오늘의 ‘원본 확인’ 연습이에요.</div>
+      <details class="tip tonly"><summary>강사 메모 · 인포그래픽</summary><div class="tip-body"><ul>
+        <li>시뮬레이터와 인포그래픽을 <b>둘 다 누르고 기다리면</b> 생성 시간이 겹쳐서 시간을 아낄 수 있어요.</li>
+        <li>인포그래픽·만화 프롬프트는 아직 직접 만들어 보지 않았어요. 수업 전에 선생님 노트북에서 한 번 만들어 보세요. 한글 글자 오타가 많으면 ‘가로’ 대신 ‘세로’, ‘자세히’ 대신 ‘간단히’로 바꿔 보세요.</li>
+      </ul></div></details>
+
+      <details class="optbox" style="margin-top:2.4em"><summary>＋ 시간이 남으면 · 레드팀으로 내 계획 약점 찾기 (수요조사·상담 준비)</summary>
       <ol class="steprow"><li><span>과목 지도 ⑤ <b>‘현재 계획 복사’</b></span></li><li><span>노트북 채팅에 붙여 넣고 <b>레드팀</b> 프롬프트 이어서 넣기</span></li><li><span>AI의 <b>“왜 이 과목?”</b>에 한두 문장으로 답해 보기</span></li></ol>
-      <p class="plabel sechead">레드팀: 내 계획의 약점 찾기 <span style="font-weight:600;color:#7b5bd6">· 최종 결정 전 마지막 점검, 선생님과 상담 준비할 때</span></p>
+      <p class="plabel">레드팀: 내 계획의 약점 찾기 <span style="font-weight:600;color:#7b5bd6">· 최종 결정 전 마지막 점검, 선생님과 상담 준비할 때</span></p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>너는 까다로운 대학 입학사정관이야. 칭찬은 빼고, 위에 붙여 넣은 내 1순위 계획(학교 지정 과목 포함)을 위 2단계 표 답과 비교해서 '전공 연계성', '앞 과목 순서', '도전성' 관점으로 약점 2개를 찾고 고칠 방법을 한 줄씩 알려 줘. 마지막에 “왜 이 과목을 골랐어?”라고 물어볼 만한 과목 하나를 골라 나에게 질문해 줘.</div>
       <div class="exshot" style="margin-top:1em"><div class="exh">실제로 이렇게 나와요 <span>· 컴퓨터공학 희망인데 사회 과목 위주로 짠 계획 (40초)</span></div>
         <p class="exnote" style="margin-top:0"><b>약점 1 · 전공 연계성·도전성:</b> 광운대·국민대가 함께 권장한 기하(2-2)와 미적분Ⅱ(3-1)가 모두 빠졌어요. → 2-2 사회 과목 하나 대신 기하, 3-1 주제탐구독서 대신 미적분Ⅱ.<br>
@@ -816,6 +817,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <p class="exnote">👉 이 질문에 답하는 말이 <b>수요조사서와 담임 상담에서 쓸 내 근거</b>가 돼요. 답이 막히면 계획을 다시 보는 신호예요.</p></div>
       <div class="note" style="margin-top:1em">오늘 만든 노트북과 지도 계획은 지우지 말고 두세요. <b>2학년 과목 수요조사 때 그대로 꺼내 써요.</b></div>
 
+      </details>
+      <div style="height:2.4em" aria-hidden="true"></div>
+      <div class="cnrow"><a class="cnews" href="cardview.html#when" data-bigurl="1"><img src="img/cards/when.jpg" alt="경기도교육청 카드뉴스: 과목 선택은 언제 하나요? 5~6월 상담, 7~8월 1차, 9~10월 2차, 이후 최종" loading="lazy"><span>과목 선택은 언제? 5~6월 상담 → 7~8월 1차 → 9~10월 2차 → 최종 · 학교마다 일정이 달라요</span></a><p class="cnsrc">경기도교육청 카드뉴스 · 오늘 만든 계획은 이 과목 선택 때 써요</p></div>
       <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">마무리 · AI의 추천은 ‘정답’이 아니라 ‘선택지’</p>
       <div class="card" style="padding:14px 16px">
@@ -838,7 +842,8 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
             <tr><td data-l="이름"><b>근거 제한 (RAG)</b></td><td data-l="오늘 쓴 곳">2단계 “소스에 있는 내용만 사용해”</td><td data-l="한 줄 설명">모른다고 말할 권리 + 자료라는 울타리. 지어내는 답을 막아요</td></tr>
             <tr><td data-l="이름"><b>여러 자료 RAG</b></td><td data-l="오늘 쓴 곳">3단계 “편제표 소스와 위 2단계 표 답만 사용해”</td><td data-l="한 줄 설명">대학 자료(무엇을) + 우리 학교 편제표(언제)를 이어서 답해요</td></tr>
             <tr><td data-l="이름"><b>CoT (생각의 사슬)</b></td><td data-l="오늘 쓴 곳">3단계 “1) 2) 3) 순서로 정리해 줘”</td><td data-l="한 줄 설명">생각할 단계를 내가 정해 주면 원하는 모양의 답이 나와요</td></tr>
-            <tr><td data-l="이름"><b>레드팀</b></td><td data-l="오늘 쓴 곳">4단계 “칭찬은 빼고 약점만”</td><td data-l="한 줄 설명">일부러 까다로운 사람이 되어 내 계획의 구멍을 찾아요</td></tr>
+            <tr><td data-l="이름"><b>여러 자료로 만들기</b></td><td data-l="오늘 쓴 곳">4단계 내 과목 앱 · 인포그래픽 · 만화</td><td data-l="한 줄 설명">소스마다 쓰는 곳을 정해 주고, 대화 대신 앱·그림·만화로 결과물 모양을 바꿔요</td></tr>
+            <tr><td data-l="이름"><b>레드팀</b></td><td data-l="오늘 쓴 곳">4단계 시간이 남으면 “칭찬은 빼고 약점만”</td><td data-l="한 줄 설명">일부러 까다로운 사람이 되어 내 계획의 구멍을 찾아요</td></tr>
             <tr><td data-l="이름"><b>ToT (생각의 나무)</b></td><td data-l="오늘 쓴 곳">더 해 볼 기법 “세 갈래로 / 두 과목 비교”</td><td data-l="한 줄 설명">정답이 하나가 아닐 때 길을 나눠 놓고 비교해요</td></tr>
             <tr><td data-l="이름"><b>퓨샷</b></td><td data-l="오늘 쓴 곳">더 해 볼 기법 “[예시] 양식대로”</td><td data-l="한 줄 설명">설명 대신 예시 하나로 원하는 형식을 맞춰요</td></tr>
             <tr><td data-l="이름"><b>리버스 프롬프팅</b></td><td data-l="오늘 쓴 곳">집에서 해 볼 과제</td><td data-l="한 줄 설명">되고 싶은 모습을 먼저 정하고 거꾸로 설계해요</td></tr>
@@ -862,8 +867,8 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </details>
 
       <details class="tip"><summary>강사 메모</summary><div class="tip-body"><ul>
-        <li>4단계는 4분: 레드팀 3분(복사·붙여넣기·답 40초 + 질문에 말로 답하기) + 마무리·이름 붙이기 1분. 이유를 따로 적는 활동은 레드팀의 “왜 이 과목?” 질문으로 대신해요.</li>
-        <li>레드팀 관점 3가지(전공 연계성·앞 과목 순서·도전성)는 3단계 기준 세 줄(핵심 → 앞 과목 → 권장)과 같아요. “3단계에서 세운 기준으로 AI가 공격해요.”</li>
+        <li>4단계는 11분: A·B 앱 만들기 버튼(1분) → 기다리는 동안 선생님 전체 앱 연습(4~5분) → 내 앱 빨간 칸 찾기(4~5분) → 비교(1분). 마무리·이름 붙이기 3분. 레드팀은 시간이 남을 때만.</li>
+        <li>앱 결과에서 틀린 곳(★ 빠짐, 광운대 누락, 중앙대 학과 합쳐짐)은 마무리 4가지 오류의 ④ 입시 정보 예시로 바로 이어 써요.</li>
         <li>마무리 표의 ③은 12/19 실험에서 3-2 정보과학(12과목 중 4개 칸)을 예술 묶음과 섞어 답한 실제 사례예요.</li>
         <li>2029학년도 자료가 나오면 권장과목 문서만 바꿔 넣고 같은 프롬프트로 다시 만들 수 있다고 안내해 주세요.</li>
         <li><b>학교에 낸 교안 슬라이드에서 고칠 것</b>: 생명과학Ⅱ·물리학Ⅱ·지구과학Ⅱ·‘미적분’은 2015 개정 이름(→ 세포와 물질대사·생물의 유전 / 역학과 에너지·전자기와 양자 / 지구시스템 과학 / 미적분Ⅰ·Ⅱ), 컴퓨터 구조는 편제표에 없음, 확률과 통계는 3-1 학교 지정, ‘수능 연계성’은 2028 통합형 수능이라 선택 과목과 무관, ‘등급 확보 쉬운 과목’ 전략은 수업 메시지와 충돌, AI로 세특 주제·탐구 키워드 받기는 대학이 부작용으로 보는 부분, 레드팀 ‘반대자 관점’ 칸 문장 두 번 반복, ‘고1·고2·고3 수강’은 2·3학년으로, ‘어디가 포털’은 ‘대입정보포털 어디가(adiga.kr)’로.</li>

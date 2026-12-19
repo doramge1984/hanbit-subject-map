@@ -415,7 +415,7 @@
       <button class="node" type="button" data-i="0"><span class="bub"><span class="ic">🧭</span><span class="ck">✓</span></span><span class="lb">학과·계열 정하기<small>메타프롬프트</small></span></button>
       <button class="node" type="button" data-i="1"><span class="bub"><span class="ic">🔎</span><span class="ck">✓</span></span><span class="lb">학과 권장과목 찾기<small>노트북 · RAG</small></span></button>
       <button class="node" type="button" data-i="2"><span class="bub"><span class="ic">🗺️</span><span class="ck">✓</span></span><span class="lb">편제표에서 확인<small>편제표 RAG · 과목 지도</small></span></button>
-      <button class="node" type="button" data-i="3"><span class="bub"><span class="ic">✅</span><span class="ck">✓</span></span><span class="lb">수요조사 준비<small>레드팀 점검</small></span></button>
+      <button class="node" type="button" data-i="3"><span class="bub"><span class="ic">✅</span><span class="ck">✓</span></span><span class="lb">내 과목 앱 만들기<small>사이트 도구</small></span></button>
     </div>
     </div>
     <div class="frame">
@@ -430,14 +430,14 @@
             <figure><div class="im"><img src="img/flow-1.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">1</span><figcaption>학과 정하기</figcaption></figure>
             <figure><div class="im"><img src="img/flow-2.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">2</span><figcaption>권장과목 확인</figcaption></figure>
             <figure><div class="im"><img src="img/flow-3.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">3</span><figcaption>언제·우선순위</figcaption></figure>
-            <figure><div class="im"><img src="img/flow-5.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">4</span><figcaption>레드팀 점검</figcaption></figure>
+            <figure><div class="im"><img src="img/flow-4app.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">4</span><figcaption>내 과목 앱</figcaption></figure>
             </div>
         </div>
       </div></div>
       <div class="shot" data-s="0"><img src="img/flow-1.jpg" alt="메타프롬프트로 제미나이가 나를 인터뷰하는 화면"></div>
       <div class="shot" data-s="1"><img src="img/flow-2.jpg" alt="권장과목 앱에서 학과 이름으로 대학별 핵심·권장과목을 찾은 화면"></div>
       <div class="shot" data-s="2"><img src="img/flow-3.jpg" alt="위례한빛고 3년 과목 지도에서 과목을 고른 화면"></div>
-      <div class="shot" data-s="3"><img src="img/flow-5.jpg" alt="4단계 레드팀 점검 프롬프트 화면"></div>
+      <div class="shot" data-s="3"><img src="img/flow-4app.jpg" alt="4단계 내 과목 시뮬레이터 앱 화면"></div>
       </div>
 
     <div class="info" id="info">
@@ -455,7 +455,7 @@
       <figure><div class="tb"><img src="img/flow-1.jpg" alt=""></div><figcaption>한 줄 카드<small>희망 학과 · 계열</small></figcaption></figure>
       <figure><div class="tb"><img src="img/flow-2.jpg" alt=""></div><figcaption>학과 권장과목<small>출처 확인</small></figcaption></figure>
       <figure><div class="tb"><img src="img/flow-3.jpg" alt=""></div><figcaption>1·2·3순위 계획<small>편제표 · 과목 지도</small></figcaption></figure>
-      <figure><div class="tb"><img src="img/flow-5.jpg" alt=""></div><figcaption>약점 점검<small>“왜 이 과목?”</small></figcaption></figure>
+      <figure><div class="tb"><img src="img/flow-4app.jpg" alt=""></div><figcaption>내 과목 앱<small>나만의 웹앱</small></figcaption></figure>
     </div>
   </div>
   </div>
@@ -484,11 +484,11 @@
       desc:'제미나이 노트북에 대교협 자료집을 넣고 물으면, AI가 <b>자료 안에서만</b> 찾아 답해요(RAG). 대학별 핵심·권장과목을 표로 받고, <b>출처 번호와 원본으로</b> 확인한 뒤 내 권장과목 1·2·3순위를 적어요.',
       tools:['제미나이 노트북','RAG','대교협 자료집'], badge:'실제 화면' },
     { no:'STEP 3', title:'우리 학교 편제표에서 권장과목 확인하기',
-      desc:'AI는 우리 학교 편제표를 몰라요. 그래서 <b>편제표를 넣고</b> 내 과목이 <b>몇 학기, 어느 묶음</b>에 열리는지 1) 2) 3) 단계로 묻고(여러 자료 RAG + CoT), <b>3년 과목 지도</b>에서 확인하며 핵심 → 앞 과목 → 권장 순서로 1·2·3순위를 짜요.',
+      desc:'AI는 우리 학교 편제표를 몰라요. 그래서 <b>편제표를 넣고</b> 내 과목이 <b>몇 학기, 어느 묶음</b>에 열리는지 1) 2) 3) 단계로 묻고(여러 자료 RAG + CoT), <b>3년 과목 지도</b>에서 확인해요.',
       tools:['편제표 RAG','CoT','3년 과목 지도'], badge:'실제 화면' },
-    { no:'STEP 4', title:'레드팀으로 마지막 점검',
-      desc:'AI에게 까다로운 입학사정관이 되어 <b>내 계획의 약점</b>을 찾게 해요. “왜 이 과목을 골랐어?”라는 질문에 답하면 2학년 <b>수요조사</b>에 낼 근거가 생겨요.',
-      tools:['레드팀','제미나이 노트북'], badge:'실제 화면' }
+    { no:'STEP 4', title:'내 과목 앱 만들기',
+      desc:'1~3단계에서 모은 <b>내 학과 + 대학 권장과목 + 우리 학교 편제표</b>로 <b>나만의 과목 앱</b>을 만들어요. 과목을 눌러 바꾸면 대학 권장과목에 맞는지 바로 보여요. 인포그래픽·만화로도 바꿔 봐요.',
+      tools:['사이트 도구','여러 자료 RAG','인포그래픽·만화'], badge:'실제 화면' }
   ];
 
   var stage=document.getElementById('stage'), nodesWrap=document.getElementById('nodes'),
