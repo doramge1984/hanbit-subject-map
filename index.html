@@ -114,6 +114,9 @@
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
   .exlinks a b{display:inline-block;background:#7b5bd6;color:#fff;border-radius:999px;padding:0 9px;margin-right:6px;font-size:.76rem}
   .exlinks a:hover{text-decoration:underline}
+  .appsplit .card{display:flex;flex-direction:column}
+  .appsplit .card p{flex:1}
+  .appsplit .btnlink{align-self:flex-start;margin-right:0}
   .btnlink.alt{background:#fff;color:#1967d2;border:1.5px solid #1967d2;box-shadow:none}
   .btnlink{display:inline-flex;align-items:center;min-height:44px;margin:10px 10px 4px 0;background:#1967d2;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:0 22px;border-radius:14px;box-shadow:0 4px 14px rgba(60,64,67,.16);}
   .btnlink.ghost{background:#fff;color:#1967d2;border:1px solid #aecbfa;box-shadow:none;}
@@ -278,11 +281,10 @@
       </div>
       <div style="height:4.2em" aria-hidden="true"></div>
       <p class="plabel">② 권장과목 앱에서 확인</p>
-      <ol class="rules">
-        <li class="key"><span><b>학과별 모아 보기</b>에서 AI가 고른 학과를 눌러요. 막대 위쪽 <b>과목 3개</b>를 적어요.</span></li>
-        <li><span>가고 싶은 학과가 목록에 없으면(예: 간호, 반도체, 미디어) AI가 알려 준 <b>검색 낱말</b>로 <b>학과 이름으로 찾기</b>에서 찾아요. 여러 대학에 자주 나온 과목 3개를 적어요.</span></li>
-      </ol>
-      <a class="btnlink" href="kcue.html#maj" target="_blank" rel="noopener" data-bigurl>🔎 학과별 모아 보기</a><a class="btnlink alt" href="kcue.html#srch" target="_blank" rel="noopener" data-bigurl>🔎 학과 이름으로 찾기</a>
+      <div class="grid grid-2 appsplit">
+        <div class="card"><span class="kn">1</span><h3>목록에 있는 학과라면</h3><p><b>학과별 모아 보기</b>에서 AI가 고른 학과를 눌러요. 막대 위쪽 <b>과목 3개</b>를 적어요.</p><a class="btnlink" href="kcue.html#maj" target="_blank" rel="noopener" data-bigurl>🔎 학과별 모아 보기</a></div>
+        <div class="card"><span class="kn">2</span><h3>목록에 없는 학과라면</h3><p>AI가 알려 준 <b>검색 낱말</b>(예: 간호, 반도체, 미디어)로 찾아요. 여러 대학에 자주 나온 <b>과목 3개</b>를 적어요.</p><a class="btnlink alt" href="kcue.html#srch" target="_blank" rel="noopener" data-bigurl>🔎 학과 이름으로 찾기</a></div>
+      </div>
       <div style="height:4.2em" aria-hidden="true"></div>
       <p class="plabel">③ 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
       <div class="card ocard" id="ocard">
