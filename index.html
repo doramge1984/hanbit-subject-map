@@ -191,6 +191,16 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 
 .pv-how{background:#f8f9fa;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:.84rem;color:#3c4043}
 .pv-how>b{color:#243551}
+.pv-tree{display:inline-flex;flex-direction:column;align-items:center;margin:6px 0 2px;font-size:.82rem}
+.pv-tree .r{background:#137333;color:#fff;border-radius:8px;padding:3px 12px;font-weight:800;position:relative;margin-bottom:12px}
+.pv-tree .r::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:7px;background:#137333}
+.pv-tree .br{display:flex;gap:10px;border-top:1.5px solid #137333;padding-top:6px}
+.pv-tree .k,.pv-tree .g{border-radius:8px;padding:4px 10px;font-weight:800;text-align:center;line-height:1.35}
+.pv-tree .k{background:#e6f4ea;color:#137333;border:1.5px solid #137333}
+.pv-tree .g{background:#fff;color:#137333;border:1.5px dashed #137333}
+.pv-tree small{display:block;font-weight:500;font-size:.72rem;color:#3c4043}
+.pv-ways{margin:4px 0 0;padding-left:1.1em;font-size:.86em}
+.pv-ways li{margin:2px 0}
 .pv-how-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:6px}
 .pv-how ul{margin:4px 0 0;padding-left:1.1em}
 .pv-how li{margin:2px 0;line-height:1.5}
@@ -371,9 +381,15 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
                 <li>이름 옆 <b>*</b> → 일반선택을 먼저 듣고 진로에 맞게 이어 들으라는 대학</li>
               </ul></div>
               <div><span class="pv-tag" style="background:#e6f4ea;color:#137333">2부 · 대학별 표</span><ul>
-                <li>대학명 → 학과 → <b>핵심과목</b> → <b>권장과목</b> → 비고 순서</li>
-                <li>핵심과목 = 꼭 들으면 좋은 과목 (필수적 이수 권장)</li>
-                <li>권장과목 = 되도록 들으면 좋은 과목 (가급적 이수 권장)</li>
+                <li>대학명 → 학과 → <b>반영과목</b>(핵심과목 · 권장과목) → 비고 순서</li>
+                <li><b>반영과목 = 핵심과목 + 권장과목</b>
+                  <div class="pv-tree"><span class="r">반영과목</span><span class="br"><span class="k">핵심과목<small>꼭 들으면 좋은 과목<br>(필수적 이수 권장)</small></span><span class="g">권장과목<small>되도록 들으면 좋은 과목<br>(가급적 이수 권장)</small></span></span></div></li>
+                <li>대학마다 쓰는 방식이 달라요.
+                  <ul class="pv-ways">
+                    <li><b>두 칸을 나눠 씀</b> — 예: 경희대 컴퓨터공학과 (핵심: 대수·미적분Ⅰ·확률과 통계·미적분Ⅱ·기하 / 권장: 인공지능 수학)</li>
+                    <li><b>한 칸으로 합쳐 씀</b> — 예: 가톨릭대. 핵심·권장 <b>구분이 없어요</b>. 앱에는 ‘핵심·권장 구분 없음’으로 나와요.</li>
+                    <li><b>권장 칸만 씀</b> — 예: 고려대. 핵심 칸이 비어 있어요. 핵심과목을 따로 정하지 않은 거예요.</li>
+                  </ul></li>
               </ul></div>
             </div>
           </div>
