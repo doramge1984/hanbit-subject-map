@@ -299,7 +299,8 @@ function rTracks(){$('tracks').innerHTML=TR.map((t,i)=>`<button type="button" cl
  gd.innerHTML=`<h3>${t.ic} ${t.n} · 이렇게 시작했어요</h3><p>${t.g}</p>${t.k.length?`<div class="chips"><span class="hint" style="align-self:center">대학 찾아보기:</span>${t.k.map(k=>`<button type="button" class="qk" data-q="${k}">${k}</button>`).join('')}</div>`:''}`}
 function applyTrack(id){const t=TR.find(x=>x.id===id);if(!t)return;const sel={};const L=(t.p['21b']||DEF['21b'])[0];const LM={'일본어':['일본어 회화','일본 문화'],'중국어':['중국어 회화','중국 문화'],'한문':['언어생활과 한자','한문고전읽기']}[L];GROUPS.forEach(g=>{const want=(t.p[g.id]||(g.id==='22b'?[LM[0]]:g.id==='31d'?[LM[1]]:DEF[g.id])||[]);sel[g.id]=want.filter(w=>g.opts.map(bare).includes(w)).slice(0,g.pick)});S.sel=sel;S.trk=id;if(!S.dream)S.dream='';save();renderAll();toast(`${t.n} 출발점을 채웠어요. 2번에서 바꿔 보세요!`);}
 // semesters
-function marks(){const m={};S.tg.forEach(i=>{const rec=R[i];if(!rec)return;rec.s.forEach(x=>{const o=ourName(x);if(o.t==='opt'){const c=isCore(rec,x);m[o.n]=(m[o.n]==='k'||c)?'k':'r'}})});return m}
+function marks(){const m={};S.tg.forEach(i=>{const rec=R[i];if(!rec)return;rec.s.forEach(x=>{const o=ourName(x);if(o.t==='opt'){const c=isCore(rec,x);m[o.n]=(m[o.n]==='k'||c)?'k':'r'}});(rec.g||[]).forEach(([w,k])=>{(KY[k]||[]).forEach(o=>{m[o]=(m[o]==='k'||w==='k')?'k':'r'})})});return m}
+const semOf=o=>OPT[o]?OPT[o].sem:'';
 function chainWarn(){const set=new Set(chosen()),w={};CHAINS.forEach(ch=>ch.forEach((c,i)=>{if(i>0&&set.has(c)&&!ch.slice(0,i).some(p=>set.has(p)))w[c]=ch[i-1]}));return w}
 function credits(sem){let c=FIX[sem].reduce((a,[,v])=>a+v,0);GROUPS.filter(g=>g.sem===sem).forEach(g=>c+=(S.sel[g.id]||[]).length*g.cr);return c}
 function rSems(){const mk=marks(),cw=chainWarn();
@@ -332,10 +333,10 @@ function rTargets(){const box=$('tcards');if(!S.tg.length){box.innerHTML='<div c
    return `<div class="ln"><span class="tag ${c}">${l}</span><span><span class="lk">${lab} ${esc(it.o.n||it.x)}</span>${where}</span></div>`}).join('');
   const kyRow=k=>{if(k.all)return `<div class="ln"><span class="tag fx">균형</span><span><span class="lk">전 과목</span> · 한쪽으로 몰지 말고 <b>모든 교과를 고르게</b> 들어요 (4번 ‘교과 균형’ 막대 확인)</span></div>`;
    const lab=k.w==='k'?'핵심':'권장';const nf=k.fix?k.fix.split('·').length:0;
-   if(k.got.length){return `<div class="ln"><span class="tag ok">✓ 채움</span><span><span class="lk">${lab} ${k.k}</span> · 내가 고른 ${k.got.length}과목: ${k.got.join(', ')}${k.fix?` <span class="hint">+ 모두 듣는 과목</span>`:''}</span></div>`}
+   if(k.got.length){return `<div class="ln"><span class="tag ok">✓ 채움</span><span><span class="lk">${lab} ${k.k}</span> · 내가 고른 ${k.got.length}과목: ${k.got.map(o=>`<b>${o}</b>(${semOf(o)})`).join(', ')}${k.fix?` <span class="hint">+ 모두 듣는 과목</span>`:''}</span></div>`}
    if(k.fix){return `<div class="ln"><span class="tag fx">✓ 모두 들음</span><span><span class="lk">${lab} ${k.k}</span> · 우리 학교 모두 듣는 과목(${k.fix})으로 이미 채워져요${k.list.length?` <span class="hint">· 더 듣고 싶다면: ${k.list.join(', ')}</span>`:''}</span></div>`}
-   return `<div class="ln"><span class="tag no">✕ 아직</span><span><span class="lk">${lab} ${k.k}</span> · 아직 고른 과목이 없어요 → 이 중에서 골라 보세요: ${k.list.map(o=>`<button type="button" class="go" data-put="${esc(o)}">${esc(o)}</button>`).join(', ')}</span></div>`};
-  const ky=a.kys.length?`<div class="kyo"><b>📘 이 학과는 과목 이름 대신 ‘교과’로 권장해요</b> <span class="hint">(예: “국어 교과를 잘 공부해 오세요”)</span><div class="lines" style="margin-top:6px">${a.kys.map(kyRow).join('')}</div></div>`:'';
+   return `<div class="ln"><span class="tag no">✕ 아직</span><span><span class="lk">${lab} ${k.k}</span> · 아직 고른 과목이 없어요 → 이 중에서 골라 보세요: ${k.list.map(o=>`<button type="button" class="go" data-put="${esc(o)}">${esc(o)}</button>(${semOf(o)})`).join(', ')}</span></div>`};
+  const ky=a.kys.length?`<div class="kyo"><b>📘 이 학과는 과목 이름 대신 ‘교과’로 권장해요</b> <span class="hint">(예: “국어 교과를 잘 공부해 오세요”) · 왼쪽 과목표에서 이 교과 과목에 점이 찍혀요</span><div class="lines" style="margin-top:6px">${a.kys.map(kyRow).join('')}</div></div>`:'';
   const cond=a.cond?`<div class="ln"><span class="tag ${a.cond.got.length>=a.cond.need?'ok':'no'}">${a.cond.got.length>=a.cond.need?'✓ 충족':'✕ 부족'}</span><span><span class="lk">과학 진로선택 ${a.cond.need}과목 이상</span> · 지금 ${a.cond.got.length}개${a.cond.got.length?' ('+a.cond.got.join(', ')+')':''}</span></div>`:'';
   const head=none?'권장과목을 따로 정하지 않았어요 → 진로와 적성에 맞게 자유롭게 골라요.':a.miss?`더 챙길 과목 ${a.miss}개`:'지금 계획으로 모두 채웠어요!';
   return `<div class="card tc ${cls}"><div class="th"><div class="t"><div class="u">${esc(r.u)} <span class="src">${/^\d+$/.test(r.p)?'대교협 자료집 p.'+r.p:'대학 PDF'}</span></div><div class="d">${esc(r.c?r.c+' · ':'')}${esc(r.d)}</div></div><button type="button" class="x" data-del="${i}">빼기</button></div>
