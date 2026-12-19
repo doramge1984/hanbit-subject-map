@@ -1209,11 +1209,12 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   else if(chrome){ st.innerHTML='<span class="ok">✅ 지금 크롬으로 보고 있어요. 그대로 진행하면 돼요.</span>'; }
   document.getElementById('cb-inst').href=STORE;
   ['cb-open','cc-open'].forEach(function(id){ var a=document.getElementById(id); if(a) a.addEventListener('click',function(e){ e.preventDefault(); if(chrome){ alert('이미 크롬으로 보고 있어요.'); return; } go(location.href.split('#')[0]); }); });
-  var HOST=/^https:\/\/(gemini\.google\.com|notebook\.google\.com|notebooklm\.google\.com|notebooklm\.link\.google|drive\.google\.com|docs\.google\.com)\//;
+  var HOST=/^https:\/\/(gemini\.google\.com|notebook\.google\.com|notebooklm\.google\.com|notebooklm\.link\.google|drive\.google\.com|docs\.google\.com)(\/|\?|#|$)/;
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
     var h=a.getAttribute('href'); if(!HOST.test(h)) return;
-    if(chrome||(!ios&&!android)) return;
+    if(android){ e.preventDefault(); location.href=toChrome(h); return; }  /* 안드로이드: 크롬 안에서도 제미나이·노트북 앱 대신 크롬 탭으로 */
+    if(chrome||!ios) return;
     e.preventDefault(); go(h);
   },true);
 })();
