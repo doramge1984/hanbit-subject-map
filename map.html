@@ -123,9 +123,9 @@
 
 <div class="top">
   <section class="panel" aria-labelledby="h-paste">
-    <h2 id="h-paste">① 제미나이 노트북에서 찾은 ‘내 과목 목록’ 붙여넣기</h2>
+    <h2 id="h-paste">① 내 권장과목 <span style="font-weight:500;font-size:.85em;color:#5f6368">· 2단계 1·2·3순위가 자동으로 들어와요</span></h2>
     <div class="row" style="margin-bottom:8px"><input type="text" id="major" placeholder="희망 학과나 계열 (예: 기계공학과, 자연계열)"></div>
-    <textarea id="paste" placeholder="제미나이 노트북 답을 그대로 붙여 넣으세요. ‘핵심’이 들어간 줄의 과목은 핵심과목, 나머지는 권장과목으로 표시해요."></textarea>
+    <textarea id="paste" placeholder="2단계에서 적은 권장과목이 자동으로 들어와요. 노트북 답을 붙여 넣어도 돼요. ‘핵심’이 들어간 줄의 과목은 핵심과목으로 표시해요."></textarea>
     <div class="row" style="margin-top:8px"><button class="btn" id="readBtn" type="button">지도에 표시하기</button><button class="btn ghost" id="clearMk" type="button">표시 지우기</button></div>
     <p class="hint" id="readMsg">편제표에 있는 과목 이름만 찾아요. 편제표에 없는 과목은 제미나이 노트북 답에서 직접 확인하세요.</p>
   </section>
@@ -347,7 +347,7 @@ renderSelect();all();
 }
 </script>
 <script>
-(function(){function go(){try{const c=JSON.parse(localStorage.getItem('wirye_card_v1')||'{}');const el=document.getElementById('major');if(el&&!el.value&&c.want){el.value=c.want;el.dispatchEvent(new Event('input',{bubbles:true}));}}catch(e){}
+(function(){function go(){try{const c=JSON.parse(localStorage.getItem('wirye_card_v1')||'{}');const el=document.getElementById('major');if(el&&!el.value&&c.want){el.value=c.want;el.dispatchEvent(new Event('input',{bubbles:true}));}const pa=document.getElementById('paste');if(pa&&!pa.value.trim()&&c.subj){pa.value='2단계에서 정한 내 권장과목\n'+c.subj.replace(/ \/ /g,'\n');var mk=document.getElementById('marks');if(!mk||/아직 없어요/.test(mk.textContent)){document.getElementById('readBtn').click();}}}catch(e){}
  const m=(()=>{try{return JSON.parse(localStorage.getItem('wirye_me')||'{}')}catch(e){return {}}})();const b=document.querySelector('.brand');if(b&&m.cls&&m.num){const t=document.createElement('span');t.style.cssText='font-size:.75rem;opacity:.8;margin-left:6px';t.textContent=m.cls+'반 '+m.num+'번 '+(m.nick||'')+' · 자동 저장';b.appendChild(t);}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
