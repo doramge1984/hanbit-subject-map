@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>선생님 화면 · 위례한빛고 과목 계획 모아 보기</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--navy:#243551;--blue:#1967d2;--line:#e8eaed;--muted:#6f6a63}
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;color:#2f2a24;background:#f8f9fa}
+nav{background:var(--navy);color:#fff;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav b{margin-right:auto}nav button,nav select{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+nav select option{color:#000}
+.wrap{max-width:1300px;margin:0 auto;padding:18px 20px 60px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.sum span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.c h3{margin:0 0 6px;font-size:1rem;color:var(--navy)}.c h3 small{color:var(--muted);font-weight:500}
+.c p{margin:4px 0;font-size:.86rem;line-height:1.5}.c b{color:#174ea6}
+.c details{margin-top:6px;font-size:.8rem}.c pre{white-space:pre-wrap;font-family:inherit;background:#f8f9fa;border-radius:8px;padding:8px;margin:6px 0 0}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.tag{display:inline-block;background:#e8f0fe;color:#174ea6;border-radius:999px;padding:2px 9px;font-size:.75rem;margin:2px 3px 0 0}
+</style>
+</head>
+<body>
+<nav><b>선생님 화면 · 과목 계획 모아 보기</b><select id="cls"><option value="">전체 반</option></select><button id="csv" type="button">CSV 받기</button><button id="out" type="button" hidden>로그아웃</button></nav>
+<div class="wrap">
+  <div id="gate" class="msg"><p>선생님 구글 계정으로 로그인해야 볼 수 있어요.</p><button class="btn" id="login" type="button">Google 계정으로 로그인</button><p id="err" style="color:#c5221f;font-size:.85rem"></p></div>
+  <div id="main" hidden><div class="sum" id="sum"></div><div class="grid" id="list"></div></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyALYOUWO0I9s60z7cLZ-cFnpHgavYsFLvU",authDomain:"wirye-hanbit-subject.firebaseapp.com",projectId:"wirye-hanbit-subject",storageBucket:"wirye-hanbit-subject.firebasestorage.app",messagingSenderId:"762671459168",appId:"1:762671459168:web:2e5c8c47de387a4ebdcc05"});
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let rows=[],unsub=null;
+$('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('err').textContent='로그인하지 못했어요: '+e.code);
+$('out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+  if(unsub){unsub();unsub=null;}
+  if(!u||u.isAnonymous){$('gate').hidden=false;$('main').hidden=true;$('out').hidden=true;return;}
+  $('out').hidden=false;
+  unsub=onSnapshot(collection(db,'cards'),snap=>{rows=snap.docs.map(d=>d.data());$('gate').hidden=true;$('main').hidden=false;render();},
+    e=>{$('gate').hidden=false;$('main').hidden=true;$('err').textContent=u.email+' 계정은 볼 수 있는 권한이 없어요.';});
+});
+function render(){
+  const cs=[...new Set(rows.map(r=>r.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+  const sel=$('cls'),cur=sel.value;sel.innerHTML='<option value="">전체 반</option>'+cs.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+  const L=rows.filter(r=>!cur||r.cls===cur).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
+  const want={};L.forEach(r=>{const w=(r.want||'').trim();if(w)want[w]=(want[w]||0)+1;});
+  $('sum').innerHTML=`<span>학생 <b>${L.length}</b>명</span><span>카드 작성 <b>${L.filter(r=>r.want).length}</b>명</span><span>계획 저장 <b>${L.filter(r=>r.plan1).length}</b>명</span>`+Object.entries(want).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>`<span>${esc(k)} ${v}</span>`).join('');
+  $('list').innerHTML=L.map(r=>`<div class="c"><h3>${esc(r.cls)}반 ${esc(r.num)}번 <small>${esc(r.nick)}</small></h3>
+    <p>희망 <b>${esc(r.want||'-')}</b> · 비슷한 학과 ${esc(r.near||'-')}</p>
+    <p>검색 낱말 ${esc(r.kw||'-')}</p><p>많이 권장된 과목 ${(r.subj||'').split(/[,·]/).filter(x=>x.trim()).map(x=>`<span class="tag">${esc(x.trim())}</span>`).join('')||'-'}</p>
+    ${r.plan1?`<details><summary>과목 계획 보기</summary><pre>${esc(r.plan1)}</pre>${r.plan2?`<pre>${esc(r.plan2)}</pre>`:''}${r.plan3?`<pre>${esc(r.plan3)}</pre>`:''}</details>`:''}</div>`).join('')||'<div class="msg">아직 저장된 카드가 없어요.</div>';
+}
+$('cls').onchange=render;
+$('csv').onclick=()=>{const h=['반','번호','닉네임','희망','비슷한학과','검색낱말','권장과목3','1순위계획','2순위계획','3순위계획'];const k=['cls','num','nick','want','near','kw','subj','plan1','plan2','plan3'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t='\ufeff'+[h.join(',')].concat(rows.map(r=>k.map(x=>q(r[x])).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='wirye-cards.csv';a.click();};
+</script>
+</body>
+</html>

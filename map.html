@@ -213,7 +213,9 @@ const KEY='wirye_map_v1';
 const blank=()=>({plans:[0,1,2].map(i=>({sel:{},memo:{}})),cur:0,marks:{},major:'',paste:''});
 let S=blank();
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.plans&&v.plans.length===3)S=Object.assign(blank(),v);}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let fbT=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(fbT);fbT=setTimeout(()=>{if(!window.WFB)return;try{const keep=S.cur,o={major:S.major||''};[0,1,2].forEach(i=>{S.cur=i;o['plan'+(i+1)]=planText();});S.cur=keep;WFB.save(o);}catch(e){}},1500);};
 const P=()=>S.plans[S.cur];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -344,5 +346,11 @@ $('resetBtn').addEventListener('click',()=>{S.plans[S.cur]={sel:{},memo:{}};all(
 renderSelect();all();
 }
 </script>
+<script>
+(function(){function go(){try{const c=JSON.parse(localStorage.getItem('wirye_card_v1')||'{}');const el=document.getElementById('major');if(el&&!el.value&&c.want){el.value=c.want;el.dispatchEvent(new Event('input',{bubbles:true}));}}catch(e){}
+ const m=(()=>{try{return JSON.parse(localStorage.getItem('wirye_me')||'{}')}catch(e){return {}}})();const b=document.querySelector('.brand');if(b&&m.cls&&m.num){const t=document.createElement('span');t.style.cssText='font-size:.75rem;opacity:.8;margin-left:6px';t.textContent=m.cls+'반 '+m.num+'번 '+(m.nick||'')+' · 자동 저장';b.appendChild(t);}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
+<script type="module" src="fbsync.js"></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['doramge1984@gmail.com', 'ai@flowdx.kr'];
+    }
+    function okStr(d, k, n) {
+      return !(k in d) || (d[k] is string && d[k].size() <= n);
+    }
+    match /cards/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['cls','num','nick','want','near','kw','subj','major','plan1','plan2','plan3','memo','updatedAt'])
+        && okStr(request.resource.data, 'cls', 10) && okStr(request.resource.data, 'num', 4)
+        && okStr(request.resource.data, 'nick', 20)
+        && okStr(request.resource.data, 'want', 1500) && okStr(request.resource.data, 'near', 1500)
+        && okStr(request.resource.data, 'kw', 1500) && okStr(request.resource.data, 'subj', 1500)
+        && okStr(request.resource.data, 'major', 1500) && okStr(request.resource.data, 'memo', 1500)
+        && okStr(request.resource.data, 'plan1', 1500) && okStr(request.resource.data, 'plan2', 1500)
+        && okStr(request.resource.data, 'plan3', 1500);
+      allow delete: if isTeacher();
+    }
+  }
+}
