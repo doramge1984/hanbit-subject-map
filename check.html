@@ -43,6 +43,8 @@ code{background:#eef3fd;color:#1a4fb8;border-radius:6px;padding:1px 6px;font-siz
 footer{margin-top:26px;font-size:.82rem;color:#5f6673}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#243551;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
+.acct button.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+.step.no .acct button[data-a="none"].on{background:var(--no)!important;border-color:var(--no)!important}
 </style>
 </head>
 <body>
@@ -68,7 +70,7 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
     <div class="sh"><span class="num">2</span><h2>크롬에서 구글 계정 로그인</h2></div>
     <p>크롬 오른쪽 위 동그란 프로필을 눌러 <b>학교 구글 계정</b>(없으면 내 구글 계정)으로 로그인해요.</p>
     <div class="btns"><a class="b" href="https://accounts.google.com/" target="_blank" rel="noopener">구글 로그인 열기</a></div>
-    <div class="yn"><button type="button" data-v="1">✓ 로그인했어요</button><button type="button" data-v="0">✕ 안 돼요</button></div>
+    <p style="margin:10px 0 0;font-weight:800">어떤 계정으로 로그인했나요?</p><div class="yn acct"><button type="button" data-a="school">🏫 학교 계정</button><button type="button" data-a="personal">🙋 내 개인 계정</button><button type="button" data-a="none">✕ 로그인 안 돼요</button></div>
     <div class="help">계정이 없거나 비밀번호를 모르면 괜찮아요. <b>수업 때 선생님 계정을 빌려줘요.</b> 3~5번은 건너뛰어도 돼요.</div>
   </section>
 
@@ -83,11 +85,11 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
 
   <section class="step" data-k="nb">
     <div class="sh"><span class="num">4</span><h2>제미나이 노트북 · 선생님 노트북 사본 만들기</h2></div>
-    <p>선생님 노트북을 열고 오른쪽 위 <b>‘사본 만들기’(복사)</b>를 눌러요. 수업 날 이 사본으로 바로 시작해요.</p>
+    <p>선생님 노트북을 열고 오른쪽 위 <b>📋 복사</b> 버튼(‘노트북 만들기’ 옆)을 눌러요. 내 노트북이 하나 생겨요. 수업 날 이 사본으로 바로 시작해요.</p>
     <div class="btns"><a class="b" href="https://notebook.google.com/notebook/01a81e0f-61ad-42ba-b28d-81954df236c7" target="_blank" rel="noopener">선생님 노트북 열기</a><button type="button" class="b g" data-copy="https://notebook.google.com/notebook/01a81e0f-61ad-42ba-b28d-81954df236c7">주소 복사</button></div>
     <p class="hint">왼쪽 출처에 <b>편제표 · 자료집 · 연세대 · 이화여대</b> 4개가 보이면 맞아요. 사본 이름 앞에 <b>반-번호</b>를 붙여 두면 찾기 쉬워요.</p>
     <div class="yn"><button type="button" data-v="1">✓ 사본 만들었어요</button><button type="button" data-v="0">✕ 안 돼요</button></div>
-    <div class="help">“액세스 요청”이 뜨거나 사본 만들기가 없으면 화면을 캡처해서 담임 선생님께 알려 주세요.</div>
+    <div class="help">“액세스 요청”이 뜨거나 📋 복사 버튼이 없으면 화면을 캡처해서 담임 선생님께 알려 주세요.</div>
   </section>
 
   <section class="step" data-k="studio">
@@ -119,7 +121,7 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
   var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
   function copy(s){function ok(){toast('복사했어요 ✓')}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb();function fb(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}}
   var names={chrome:'크롬',login:'로그인',gem:'제미나이',nb:'노트북 사본',studio:'스튜디오'};
-  function summary(){return Object.keys(names).map(function(k){return names[k]+(S[k]===1?'✓':S[k]===0?'✕':'-')}).join(' ')}
+  function summary(){return Object.keys(names).map(function(k){var s=names[k]+(S[k]===1?'✓':S[k]===0?'✕':'-');if(k==='login'&&S.acct&&S.acct!=='none')s+='('+(S.acct==='school'?'학교':'개인')+')';return s}).join(' ')}
   function sync(){
     if(!window.WFB||!cls.value||!num.value)return;
     var m=WFB.me();m.cls=cls.value;m.num=num.value;try{localStorage.setItem('wirye_me',JSON.stringify(m))}catch(e){}
@@ -127,12 +129,14 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
   }
   function draw(){
     var n=0,no=[];document.querySelectorAll('.step').forEach(function(s){var v=S[s.dataset.k];s.classList.toggle('ok',v===1);s.classList.toggle('no',v===0);if(v===1)n++;if(v===0)no.push(names[s.dataset.k])});
+    document.querySelectorAll('.acct button').forEach(function(x){x.classList.toggle('on',x.dataset.a===S.acct)});
     var r=document.getElementById('res');
     if(n===5){r.className='res ok';r.innerHTML='🎉 준비 완료! 12/29 수업 때 만나요.<small>이 화면을 캡처해 두면 좋아요.</small>'}
     else if(no.length){r.className='res no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+'<small>괜찮아요! 담임 선생님께 알려 주세요. 수업 때 선생님 계정을 빌려줄 수 있어요.</small>'}
     else{r.className='res';r.innerHTML='위 5가지를 해 보고 ✓ 또는 ✕를 눌러요.'}
   }
   document.addEventListener('click',function(e){
+    var ab=e.target.closest('.acct button');if(ab){var a=ab.dataset.a;S.acct=a;S.login=a==='none'?0:1;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}draw();sync();if(!cls.value||!num.value)toast('맨 위에서 반·번호를 골라 주세요');return}
     var b=e.target.closest('.yn button');if(b){var k=b.closest('.step').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}draw();sync();if(!cls.value||!num.value)toast('맨 위에서 반·번호를 골라 주세요');return}
     var c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy==='self'?self:c.dataset.copy)}
   });
