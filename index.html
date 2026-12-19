@@ -374,17 +374,6 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   </div>
 </div></header>
 
-<section id="flow" data-tab="home"><div class="wrap">
-  <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 3분</span>
-  <h2 class="sec">4단계로 내 과목 계획과 앱을 완성해요</h2>
-  <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
-  <div class="deckbox flowbox">
-    <iframe src="flow.html" title="오늘의 흐름" loading="lazy"></iframe>
-    <a class="deckfs" href="flow.html" target="_blank" rel="noopener" data-big>⛶ 크게 보기</a>
-  </div>
-  <details class="tip"><summary>강사 메모 · 도입</summary><div class="tip-body">위 두 줄만 말하고 바로 시작해요. 제미나이 노트북은 크롬 등 브라우저로 notebook.google.com에 들어가게 해요(앱은 메모 기능이 빠져 있을 수 있어요). AI는 자료를 읽고 찾는 일, 과목 지도는 규칙(학점·묶음·순서)을 따지는 일을 한다는 점을 짚어 주세요.</div></details>
-</div></section>
-
 <section id="setup" data-tab="home"><div class="wrap">
   <span class="eyebrow">사전 세팅</span><span class="tmin">수업 전</span>
   <h2 class="sec">시작 전에 · 크롬과 구글 계정 준비</h2>
@@ -405,6 +394,18 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <p class="hint" style="margin-top:8px">수업이 끝나면 크롬 프로필에서 <b>로그아웃</b>해요. 빌린 계정에는 이름·점수 같은 개인정보를 적지 않아요.</p></div>
   </div>
 </div></section>
+
+<section id="flow" data-tab="home"><div class="wrap">
+  <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 3분</span>
+  <h2 class="sec">4단계로 내 과목 계획과 앱을 완성해요</h2>
+  <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
+  <div class="deckbox flowbox">
+    <iframe src="flow.html" title="오늘의 흐름" loading="lazy"></iframe>
+    <a class="deckfs" href="flow.html" target="_blank" rel="noopener" data-big>⛶ 크게 보기</a>
+  </div>
+  <details class="tip"><summary>강사 메모 · 도입</summary><div class="tip-body">위 두 줄만 말하고 바로 시작해요. 제미나이 노트북은 크롬 등 브라우저로 notebook.google.com에 들어가게 해요(앱은 메모 기능이 빠져 있을 수 있어요). AI는 자료를 읽고 찾는 일, 과목 지도는 규칙(학점·묶음·순서)을 따지는 일을 한다는 점을 짚어 주세요.</div></details>
+</div></section>
+
 
 <section id="hands"><div class="wrap">
   <div class="hands-top"><span class="eyebrow">따라하기</span>
@@ -1235,7 +1236,7 @@ ov.addEventListener('click',function(){ov.style.display='none'});document.addEve
   document.body.classList.add('tabbed');
   // 단계 끝에 이전/다음 버튼
   TABS.forEach(function(tb,i){
-    var host=tb==='home'?document.getElementById('setup'):document.getElementById(tb);
+    var host=tb==='home'?document.getElementById('flow'):document.getElementById(tb);
     if(!host)return;
     var box=document.createElement('div');box.className='tabnext'+(tb==='home'?' wrap':'');box.setAttribute('data-tab',tb);
     var h='';if(i>0)h+='<a href="#'+TABS[i-1]+'">← '+NAME[TABS[i-1]]+'</a>';
