@@ -386,9 +386,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       
       <p class="plabel">내 학과 권장과목 찾기 <span style="font-weight:600;color:#7b5bd6">· RAG: 자료 안에서만 찾게 하기</span></p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
-1단계 카드: (1단계 ‘카드 복사’로 붙여 넣기)
+희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 비슷한 학과: <input class="blank" type="text" data-card="near" placeholder="예: 경영" aria-label="비슷한 학과" size="10" data-empty="없음">
 관심 있는 대학: <input class="blank" type="text" placeholder="없으면 비워 둬요" aria-label="관심 있는 대학" size="16" data-empty="없음">
-소스에서 서울·경기·인천 대학 중 내 희망 학과가 실린 대학 3곳을 찾아 줘. 관심 있는 대학을 적었으면 그 대학을 먼저 넣어 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 대학별로 학과 이름·핵심과목·권장과목을 표 하나로 정리하고, 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 표 아래에 여러 대학이 함께 권장한 과목을 따로 모아 줘. 칸마다 출처 번호를 붙여 줘.</div>
+소스에서 서울·경기·인천 대학 중 내 희망 학과(없으면 비슷한 학과)가 실린 대학 3곳을 찾아 줘. 관심 있는 대학을 적었으면 그 대학을 먼저 넣어 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 대학별로 학과 이름·핵심과목·권장과목을 표 하나로 정리하고, 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 표 아래에 여러 대학이 함께 권장한 과목을 따로 모아 줘. 칸마다 출처 번호를 붙여 줘.</div>
       <details class="optbox" style="margin-top:12px"><summary>＋ 시간이 남으면 · 프롬프트 더 해 보기</summary>
       <p class="plabel">AI가 자료를 제대로 읽었는지 먼저 확인</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스가 어떤 자료인지 세 줄로 설명해 줘. 몇 개 대학이 실려 있는지, 권장과목을 정하지 않은 대학은 어디인지도 적어 줘.</div>
@@ -620,28 +620,27 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   function hook(){
     WFB.on(function(s){ st.textContent={saving:'저장하는 중…',saved:'선생님 화면에 저장했어요 ✓',needme:'반과 번호를 먼저 적어 주세요.',error:'인터넷 저장이 안 됐어요. 이 태블릿에는 남아 있어요.'}[s]||''; });
     var m=me(); st.textContent=(m.cls&&m.num)?'이어서 쓰면 자동으로 저장돼요.':'반·번호를 먼저 적어 주세요.';
-    if(!data.want&&!data.subj){ WFB.load().then(function(d){ if(!d) return; ['want','near','kw','subj'].forEach(function(k){ if(d[k]) data[k]=d[k]; }); var mm=me(); ['cls','num','nick'].forEach(function(k){ if(d[k]&&!mm[k]) mm[k]=d[k]; }); try{localStorage.setItem('wirye_me',JSON.stringify(mm));}catch(e){} keep(); fill(); }); }
+    if(!data.want&&!data.subj){ WFB.load().then(function(d){ if(!d) return; ['want','near','kw','subj'].forEach(function(k){ if(d[k]) data[k]=d[k]; }); var mm=me(); ['cls','num','nick'].forEach(function(k){ if(d[k]&&!mm[k]) mm[k]=d[k]; }); try{localStorage.setItem('wirye_me',JSON.stringify(mm));}catch(e){} keep(); fill(); if(window.wiryeSync) wiryeSync(false); }); }
   }
   if(window.WFB) hook(); else window.addEventListener('wfb-ready',hook);
   function txt(){ var g=function(k){return (data[k]||'').trim()||'(      )';}; return '희망: '+g('want')+' / 비슷한 학과: '+g('near')+' / 검색 낱말: '+g('kw'); }
   window.wiryeCard=txt;
   var DEMO={sci:{want:'컴퓨터공학',near:'경영',kw:'데이터, 소프트웨어'},hum:{want:'경영',near:'시각디자인',kw:'지속가능, 마케팅'},nur:{want:'간호',near:'의예, 생명과학',kw:'간호, 보건'}};
-  document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ var v=DEMO[b.dataset.demo]; if(!v) return; ins.forEach(function(i){ var k=i.dataset.k; if(k in v){ i.value=v[k]; data[k]=v[k]; } }); keep(); st.textContent='시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요.'; }); });
-  var dc=document.getElementById('democlear'); if(dc) dc.addEventListener('click',function(){ ins.forEach(function(i){ i.value=''; data[i.dataset.k]=''; }); keep(); st.textContent='카드를 비웠어요.'; });
+  document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ var v=DEMO[b.dataset.demo]; if(!v) return; ins.forEach(function(i){ var k=i.dataset.k; if(k in v){ i.value=v[k]; data[k]=v[k]; } }); keep(); if(window.wiryeSync) wiryeSync(true); st.textContent='시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요.'; }); });
+  var dc=document.getElementById('democlear'); if(dc) dc.addEventListener('click',function(){ ins.forEach(function(i){ i.value=''; data[i.dataset.k]=''; }); keep(); if(window.wiryeSync) wiryeSync(true); st.textContent='카드를 비웠어요.'; });
   function copy(t,okMsg,btn){
     function ok(){ if(btn){btn.textContent='복사됨!'; setTimeout(function(){btn.textContent=btn.dataset.l;},1400);} st.textContent=okMsg; }
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){st.textContent='복사가 안 되면 길게 눌러 직접 복사해요.';}document.body.removeChild(ta);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
   }
-  document.getElementById('ocopy').addEventListener('click',function(){ copy(txt(),'복사했어요 ✓ 2단계 ② 프롬프트에 붙여 넣어요.'); });
-  // 2단계: 내 카드 넣어서 복사
-  document.querySelectorAll('.prompt-box').forEach(function(pb){
-    if(pb.textContent.indexOf('1단계 카드:')<0) return;
-    var b=document.createElement('button'); b.type='button'; b.className='copy mycard'; b.textContent='내 카드 넣어 복사'; b.dataset.l=b.textContent;
-    b.style.cssText='right:82px;background:#7b4fcf';
-    pb.appendChild(b);
-    b.addEventListener('click',function(e){ e.stopPropagation(); var c=pclone(pb); var t=c.textContent.trim().replace(/1단계 카드:[^\n]*/,'1단계 카드: '+txt().replace('\n',' / ')); copy(t,'내 카드를 넣어 복사했어요 ✓',b); });
-  });
+  document.getElementById('ocopy').addEventListener('click',function(){ copy(txt(),'복사했어요 ✓'); });
+  // 2단계: 카드의 희망·비슷한 학과를 프롬프트 칸에 자동으로 채움(학생이 고칠 수 있음)
+  var cf=document.querySelectorAll('input[data-card]');
+  function sync(force){ cf.forEach(function(x){ var v=(data[x.dataset.card]||'').trim(); if(force||!x.dataset.touched){ x.value=v; } }); }
+  cf.forEach(function(x){ x.addEventListener('input',function(){ x.dataset.touched='1'; }); });
+  sync(true);
+  ins.forEach(function(i){ i.addEventListener('input',function(){ sync(false); }); });
+  window.wiryeSync=sync;
 })();
 </script>
 <script type="module" src="fbsync.js"></script>
