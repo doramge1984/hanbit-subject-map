@@ -220,6 +220,10 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   .deckfs{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:#1967d2;font-weight:700;font-size:.8rem;border-radius:999px;padding:6px 12px;text-decoration:none;z-index:2}
   .flowbox{aspect-ratio:16/9.6;background:#fff;border:1px solid #e8eaed}
   @media(max-width:900px){.flowbox{aspect-ratio:4/5}}
+  .demorow{flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:8px 10px;border:1px dashed #b39ddb;border-radius:12px;background:#f6f3fd}
+  .demorow span{font-size:.78rem;font-weight:800;color:#7b5bd6;margin-right:4px}
+  .demorow button{border:0;border-radius:999px;padding:6px 12px;font:600 .8rem/1 inherit;background:#7b5bd6;color:#fff;cursor:pointer}
+  .demorow button.dc{background:#fff;color:#7b5bd6;border:1px solid #b39ddb}
   .tonly{display:none}
   .tboard{display:none !important}
   body.tm .tboard{display:grid !important}
@@ -301,6 +305,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <div style="height:4.2em" aria-hidden="true"></div>
       <p class="plabel">② 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
 
+      <div class="tonly demorow"><span>강사 시연 · 예시 카드 넣기</span><button type="button" data-demo="sci">이과 · 컴퓨터공학</button><button type="button" data-demo="hum">문과 · 경영</button><button type="button" data-demo="nur">간호</button><button type="button" id="democlear" class="dc">비우기</button></div>
       <div class="card ocard" id="ocard">
         <div class="ofields me">
           <label>반<input data-me="cls" inputmode="numeric" placeholder="예: 3"></label>
@@ -311,7 +316,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="ofields">
           <label>희망 학과<input data-k="want" placeholder="예: 컴퓨터공학"></label>
           <label>비슷한 학과<input data-k="near" placeholder="예: 수학교육"></label>
-          <label>검색 낱말 <span style="font-weight:500;color:#80868b">(선택)</span><input data-k="kw" placeholder="예: 소프트웨어, 데이터"></label>
+          <label>검색 낱말<input data-k="kw" placeholder="(선택) 예: 소프트웨어, 데이터"></label>
         </div>
         <div class="obar"><button type="button" class="btnlink" id="ocopy" style="margin:0">카드 복사</button><span class="hint" id="ostat">반·번호를 먼저 적어 주세요.</span></div>
       </div>
@@ -620,6 +625,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   if(window.WFB) hook(); else window.addEventListener('wfb-ready',hook);
   function txt(){ var g=function(k){return (data[k]||'').trim()||'(      )';}; return '희망: '+g('want')+' / 비슷한 학과: '+g('near')+' / 검색 낱말: '+g('kw'); }
   window.wiryeCard=txt;
+  var DEMO={sci:{want:'컴퓨터공학',near:'경영',kw:'데이터, 소프트웨어'},hum:{want:'경영',near:'시각디자인',kw:'지속가능, 마케팅'},nur:{want:'간호',near:'의예, 생명과학',kw:'간호, 보건'}};
+  document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ var v=DEMO[b.dataset.demo]; if(!v) return; ins.forEach(function(i){ var k=i.dataset.k; if(k in v){ i.value=v[k]; data[k]=v[k]; } }); keep(); st.textContent='시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요.'; }); });
+  var dc=document.getElementById('democlear'); if(dc) dc.addEventListener('click',function(){ ins.forEach(function(i){ i.value=''; data[i.dataset.k]=''; }); keep(); st.textContent='카드를 비웠어요.'; });
   function copy(t,okMsg,btn){
     function ok(){ if(btn){btn.textContent='복사됨!'; setTimeout(function(){btn.textContent=btn.dataset.l;},1400);} st.textContent=okMsg; }
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){st.textContent='복사가 안 되면 길게 눌러 직접 복사해요.';}document.body.removeChild(ta);}
