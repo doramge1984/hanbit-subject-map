@@ -84,6 +84,7 @@ input[type=search]{width:100%;border:1px solid #d4e2ff;border-radius:12px;paddin
 .rh b{color:var(--navy);font-size:.98rem}
 .rh span{font-size:.78rem;color:var(--muted)}
 .dep{font-weight:700;font-size:.9rem;margin:4px 0 8px;line-height:1.5}
+.dep2{font-size:.8rem;color:#80868b;line-height:1.5;margin:-2px 0 8px;padding:6px 9px;background:#f6f7f9;border-radius:8px}.dep2 span{font-size:.75rem}
 .dep mark{background:#fde293;border-radius:3px;padding:0 1px}
 .kr{display:grid;gap:5px;font-size:.86rem}
 .kr>div{display:flex;gap:8px;align-items:flex-start}
@@ -226,13 +227,18 @@ document.getElementById('q').addEventListener('input',renderRegs);
 // 2부 데이터
 const P2=D.p2;
 const KEYQ=['만화','게임','간호','컴퓨터','AI','데이터','반도체','기계','건축','경영','경제','심리','미디어','교육','의예','약학','생명','화학','디자인','체육'];
+function depH(d,qs){qs=(qs||[]).filter(Boolean);if(!qs.length)return `<div class="dep">${hi(d,qs)}</div>`;
+  const parts=d.split(/,\s*/);const low=q=>q.toLowerCase().replace(/\s/g,'');
+  const m=parts.filter(p=>qs.some(q=>low(p).includes(low(q)))),rest=parts.filter(p=>!m.includes(p));
+  if(!m.length||!rest.length)return `<div class="dep">${hi(d,qs)}</div>`;
+  return `<div class="dep">${hi(m.join(', '),qs)}</div><div class="dep2">같은 칸에 함께 묶인 학과 ${rest.length}개: ${esc(rest.join(', '))}<br><span>이 학과들도 권장과목이 같아요.</span></div>`;}
 function hi(s,qs){let o=esc(s);qs.forEach(q=>{if(!q)return;const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');o=o.replace(re,m=>'<mark>'+m+'</mark>');});return o;}
 function rcard(o,qs,showU=true){
   const none=!o.k&&!o.r;
   const kr=none?`<div><span class="lab n">정하지 않음</span><span class="tx">따로 정한 과목이 없어요. 진로와 적성에 따라 골라요.</span></div>`:
     o.m==='both'?`<div><span class="lab b">핵심·권장 구분 없음</span><span class="tx">${esc(o.k)}</span></div>`:
     `${o.k?`<div><span class="lab k">핵심</span><span class="tx">${esc(o.k)}</span></div>`:''}${o.r?`<div><span class="lab r">권장</span><span class="tx">${esc(o.r)}</span></div>`:''}`;
-  return `<div class="rc"><div class="rh">${showU?`<b>${esc(o.u)}</b>`:''}<span>${esc(o.c||'')}</span></div><div class="dep">${hi(o.d,qs)}</div><div class="kr">${kr}</div>${o.n?`<p class="nt">${esc(o.n)}</p>`:''}<div class="lk"><button type="button" data-p="${o.p}" data-t="${esc(o.u)} · 원본">원본 ${o.p-6}쪽 보기</button></div></div>`;
+  return `<div class="rc"><div class="rh">${showU?`<b>${esc(o.u)}</b>`:''}<span>${esc(o.c||'')}</span></div>${depH(o.d,qs)}<div class="kr">${kr}</div>${o.n?`<p class="nt">${esc(o.n)}</p>`:''}<div class="lk"><button type="button" data-p="${o.p}" data-t="${esc(o.u)} · 원본">원본 ${o.p-6}쪽 보기</button></div></div>`;
 }
 let sLimit=40;
 function renderSearch(){
@@ -251,7 +257,7 @@ function renderSearch(){
   let synUsed=null;
   if(!res.length&&dT.length===1&&SYN[dT[0].toLowerCase()]){const al=SYN[dT[0].toLowerCase()];synUsed=al;res=P2.filter(o=>uOK(o)&&al.some(a=>hay(o).includes(a)));dT.splice(0,1,...al);}
   const nu=new Set(res.map(o=>o.u)).size;
-  box.innerHTML=`<div class="panel"><div class="sumh"><h2>“${esc(raw)}” 찾은 결과</h2><span>${nu}개 대학 · ${res.length}개 모집단위</span></div>
+  box.innerHTML=`<div class="panel"><div class="sumh"><h2>“${esc(raw)}” 찾은 결과</h2><span>${nu}개 대학 · 표 ${res.length}칸</span></div>
   ${synUsed?`<div class="note" style="margin-top:10px">자료집에는 ‘${esc(raw)}’라는 이름의 학과가 없어요. 비슷한 말(${synUsed.map(esc).join(', ')})로 찾은 결과예요. 이 자료집에 없는 학과는 대부분 권장과목을 따로 정하지 않았다는 뜻이라, 그 대학 입학처에서 직접 확인해요.</div>`:''}
   <div class="warnline">PDF 표를 자동으로 옮긴 자료라 칸이 잘못 나뉜 곳이 있을 수 있어요. 중요한 결정 전에는 ‘원본 보기’와 대학 입학처로 꼭 확인해요.</div>
   ${res.length?`<div class="rgrid">${res.slice(0,sLimit).map(o=>rcard(o,dT)).join('')}</div>${res.length>sLimit?`<button type="button" class="more" id="smore">더 보기 (${res.length-sLimit}개 남음)</button>`:''}`:'<p class="sub">찾은 학과가 없어요. 더 짧은 낱말로 찾아보거나 비슷한 말(예: 정보, 소프트웨어)로 바꿔 봐요.</p>'}</div>`;
