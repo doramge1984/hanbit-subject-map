@@ -236,6 +236,7 @@
   .acg{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px dashed #e3e6ee}.acg b{color:#243551;font-size:.9rem}.acg span{display:flex;flex-wrap:wrap;gap:5px}.acg code{background:#eef3fd;color:#1a4fb8;border-radius:7px;padding:2px 7px;font-weight:700;font-size:.86rem}
   .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
+  .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip.on{background:#f3cf6f;border-color:#e0b13f}
   .acsel{display:flex;gap:10px;flex-wrap:wrap}.acsel label{display:flex;align-items:center;gap:8px;font-weight:800;color:#243551;background:#f1f3f8;border-radius:12px;padding:8px 12px}.acsel select{font:inherit;font-size:1.05rem;font-weight:800;border:1.5px solid #c9d7f5;border-radius:10px;padding:6px 10px;background:#fff;color:#1a4fb8}
   .acb{border:1.5px solid #c9d7f5;background:#eef3fd;color:#1a4fb8;border-radius:10px;padding:7px 11px;font-weight:800;font-size:.95rem;cursor:pointer}
   .acb.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
@@ -944,13 +945,15 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
       <p class="plabel sechead">3. 기다리는 동안 · 인포그래픽 만들기</p>
       <p class="hint" style="margin:6px 0 1em">웹페이지가 만들어지는 동안 <b>인포그래픽</b>을 눌러요. 인포그래픽이 먼저 나와요. 만화·캔버스는 시간이 남으면 해 봐요. 같은 내용이 그림·웹페이지로 바뀌는 걸 보면 “AI로 결과물 모양을 바꾸는 법”이 보여요.</p>
       <p class="plabel">🅐 인포그래픽 · 상담 때 보여 줄 한 장 요약</p>
-      <p class="hint" style="margin:4px 0 .8em">출처 3개를 체크한 채로 스튜디오 → <b>인포그래픽</b>의 맞춤 설정(연필)에 넣어요.</p>
+      <p class="hint" style="margin:4px 0 .6em"><b style="color:#d93025">출처는 ‘방금 만든 메모’ 하나만 체크</b>하고 스튜디오 → <b>인포그래픽</b>의 맞춤 설정(연필)에 넣어요. 소스가 하나라 빨리 나와요.</p>
+      <div class="stybox"><b>🎨 디자인 고르기</b> <span class="hint">눌러서 고르거나 칸에 직접 써요</span><div class="stychips"><button type="button" class="stychip" data-s="지하철 노선도처럼, 학기는 역, 과목은 역 이름">🚇 지하철 노선도</button><button type="button" class="stychip" data-s="게임 퀘스트 맵처럼, 학기는 스테이지, 과목은 아이템">🎮 게임 퀘스트 맵</button><button type="button" class="stychip" data-s="우주 여행처럼, 학기는 행성, 과목은 우주선 짐">🚀 우주 여행</button><button type="button" class="stychip" data-s="레트로 신문 1면처럼, 큰 제목과 기사 칸">📰 레트로 신문</button></div></div>
       <div class="prompt-box"><button class="copy" type="button">복사</button><b>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 경희대" aria-label="관심 대학" size="18"> / 내 권장과목: <input class="blank" type="text" data-rankall="1" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22"></b>
-체크한 소스만 사용해서 '나의 고교 과목 계획' 인포그래픽을 한 장으로 만들어 줘.
+<b>디자인: <input class="blank" type="text" data-style="1" placeholder="예: 지하철 노선도처럼" aria-label="디자인 스타일" size="26" data-empty="깔끔한 카드"></b>
+체크한 메모만 사용해서 '나의 고교 과목 계획' 인포그래픽을 한 장으로, 위 디자인 느낌으로 만들어 줘. 디자인이 바뀌어도 아래 내용과 순서는 지켜 줘.
 [맨 위] 내 희망 학과를 크게.
 [가운데] 2-1 → 2-2 → 3-1 → 3-2 순서의 가로 타임라인. 칸마다 내가 고른 과목만 넣고, 모두 듣는 학교 지정 과목은 빼.
 [화살표] 앞 과목에서 이어지는 과목으로 화살표 (예: 물리학 → 역학과 에너지).
-[오른쪽] 관심 대학마다 핵심·권장 과목과, 내 계획에 있으면 ✔. 권장이 교과(국어·사회 등)로만 나왔으면, 대학 체크 대신 내가 고른 사회 과목이 어느 줄기(일반사회·역사·윤리·지리)인지 색으로 나눠 2-1부터 3-2까지 이어지게 그려 줘.
+[오른쪽] 메모에 있는 내 권장과목 목록과, 내 계획에 있으면 ✔ (메모에 없는 대학 정보는 넣지 마). 권장이 교과(국어·사회 등)로만 나왔으면, 대학 체크 대신 내가 고른 사회 과목이 어느 줄기(일반사회·역사·윤리·지리)인지 색으로 나눠 2-1부터 3-2까지 이어지게 그려 줘.
 [맨 아래] '최종 결정은 담임·교육과정 선생님과 상담 후'.
 과목 이름은 편제표 그대로 쓰고, 새 과목을 추가하지 마. 글자는 크고 짧게.</div>
       <div class="note" style="margin-top:1em"><b>다 만들면 확인해요.</b> 인포그래픽은 그림이라 <b>글자가 틀리게 나올 때</b>가 있어요(예: 과목 이름 한 글자 오타). 과목 이름과 학기를 3단계 표와 한 번 맞춰 보고, 틀리면 맞춤 설정에 “○○를 □□로 고쳐 줘”를 붙여 다시 만들어요.</div>
@@ -1418,6 +1421,9 @@ try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v){bs.value=v[0];ns.val
 (function(){var b=document.getElementById('src4copy');if(!b)return;b.onclick=function(){var u=b.dataset.urls;function ok(){b.textContent='✓ 2개 복사했어요'}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb();
 function fb(){var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}}})();
+</script>
+<script>
+(function(){document.addEventListener('click',function(e){var b=e.target.closest('.stychip');if(!b)return;var box=b.closest('.stybox');var inp=document.querySelector('input[data-style]');if(!inp)return;inp.value=b.dataset.s;document.querySelectorAll('.stychip').forEach(function(x){x.classList.toggle('on',x===b)});inp.dispatchEvent(new Event('input',{bubbles:true}));});})();
 </script>
 </body>
 </html>
