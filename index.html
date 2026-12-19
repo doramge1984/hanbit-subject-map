@@ -103,6 +103,9 @@
   .note{background:#f8f9fa;border-left:4px solid #4285f4;border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px;font-size:.92rem;color:var(--navy-2);}
   .warn{background:#fff1f0;border-left:4px solid #e05555;border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px;font-size:.92rem;color:#7a2020;}
   .plabel{margin:18px 0 6px;font-weight:600;font-size:.88rem;color:var(--navy);}
+  .plabel.sechead{margin:2.2em 0 12px;padding:10px 0 0 14px;font-size:1.12rem;font-weight:800;color:#1f2a44;position:relative;border-top:1px solid #e6e8ef}
+  .plabel.sechead::before{content:"";position:absolute;left:0;top:12px;bottom:2px;width:5px;border-radius:4px;background:linear-gradient(180deg,#4285f4,#9b72cb)}
+  .plabel.sechead span{font-size:.86rem}
   .prompt-box{background:#fff;border:1px solid #d4e2ff;border-radius:14px;padding:16px 92px 16px 18px;font-size:.9rem;color:var(--ink);line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;position:relative;margin:6px 0;}
   .prompt-box input.blank{font:inherit;color:#d93025;font-weight:700;border:0;border-bottom:2px solid #d93025;background:#fff4f2;border-radius:6px 6px 0 0;padding:2px 8px;margin:0 2px;max-width:100%;outline:none}
   .prompt-box input.blank:focus{background:#ffe7e3}
@@ -362,7 +365,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
           </div></div>
       </div>
       <div style="height:4.2em" aria-hidden="true"></div>
-      <p class="plabel">② 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
+      <p class="plabel sechead">② 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
 
       <div class="tonly demorow"><span>강사 시연 · 예시 카드 넣기</span><button type="button" data-demo="sci">이과 · 컴퓨터공학</button><button type="button" data-demo="hum">문과 · 경영</button><button type="button" data-demo="nur">간호</button><button type="button" id="democlear" class="dc">비우기</button></div>
       <div class="card ocard" id="ocard">
@@ -445,7 +448,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         </div>
       </details>
       
-      <p class="plabel">내 학과 권장과목 찾기 <span style="font-weight:600;color:#7b5bd6">· RAG: 자료 안에서만 찾게 하기</span></p>
+      <p class="plabel sechead">내 학과 권장과목 찾기 <span style="font-weight:600;color:#7b5bd6">· RAG: 자료 안에서만 찾게 하기</span></p>
       <div class="grid grid-2 two-prompts"><div><p class="plabel">학과만 정했어요 <span style="font-weight:600;color:#7b5bd6">· AI가 대학 찾기</span></p><div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 비슷한 학과: <input class="blank" type="text" data-card="near" placeholder="예: 경영" aria-label="비슷한 학과" size="10" data-empty="없음">
 소스에서 <input class="blank" type="text" value="서울·경기·인천" aria-label="지역" size="10" data-empty="전국"> 대학 중 내 희망 학과(없으면 비슷한 학과)가 실린 대학을 모두 찾아 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 몇 곳인지 먼저 알려 주고, 아래 두 표로만 답해 줘. 표 밖 설명은 두 줄 이하로 해 줘.
@@ -461,7 +464,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <p class="exnote"><b style="color:#d93025">빨간 상자만 보면 돼요.</b> 표1은 대학별 <b>핵심과목·권장과목</b>, 표2는 많이 권장된 <b>과목</b> 순서예요. <b>표2</b>에서 많이 나온 과목이 내 학과의 ‘공통 권장과목’이에요. 대수·미적분Ⅰ·확률과 통계는 우리 학교에서 모두 듣는 과목이라, <b>내가 골라야 할 건 기하·미적분Ⅱ</b> 같은 과목이에요. ‘확인 필요’ 칸은 원본으로 확인해요.</p>
       </div>
       <div style="height:3.2em" aria-hidden="true"></div>
-      <p class="plabel">내 권장과목 1·2·3순위 적기 <span style="font-weight:600;color:#7b5bd6">· 3단계 과목 지도로 이어져요</span></p>
+      <p class="plabel sechead">내 권장과목 1·2·3순위 적기 <span style="font-weight:600;color:#7b5bd6">· 3단계 과목 지도로 이어져요</span></p>
       <div class="card rankcard">
         <div class="tonly demorow"><span>강사 시연 · 예시 순위 넣기</span><button type="button" data-rdemo="sci">이과 · 컴퓨터공학</button><button type="button" data-rdemo="hum">문과 · 경영</button><button type="button" data-rdemo="nur">간호</button><button type="button" data-rdemo="clr" class="dc">비우기</button></div>
         <p class="hint" style="margin:0 0 8px">표2에서 많이 나온 과목 중 <b>우리 학교에서 내가 골라야 하는 과목</b>만 적어요. 아래 회색 과목은 <b>모두 듣는 과목</b>이라 빼요.</p>
@@ -530,13 +533,13 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <a class="btnlink" href="map.html" target="_blank" rel="noopener" data-bigurl>🗺️ 3년 과목 지도 열기</a>
       <a class="btnlink ghost" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 원본 PDF</a>
       <div style="height:2.4em" aria-hidden="true"></div>
-      <p class="plabel">무엇부터 고를까? 기준은 세 줄</p>
+      <p class="plabel sechead">무엇부터 고를까? 기준은 세 줄</p>
       <ol class="rules">
         <li class="key"><span><b>핵심과목</b>(대학이 꼭 들으라고 한 과목)이 가장 먼저예요.</span></li>
         <li><span><b>앞 과목(기초 과목)</b>을 챙겨요. 예: 역학과 에너지를 들으려면 2-1 물리학을 먼저 들어요. 신청이 막히진 않지만, 건너뛰면 수업이 어렵고 대학이 볼 때 흐름이 끊겨 보여요.</span></li>
         <li><span>그다음이 <b>권장과목</b>이에요.</span></li>
       </ol>
-      <p class="plabel">ToT(생각의 나무): 길을 세 갈래로 나눠 보기 <span style="font-weight:600;color:#7b5bd6">· 선생님 시연 → 시간 되면 같이 해 봐요</span></p>
+      <p class="plabel sechead">ToT(생각의 나무): 길을 세 갈래로 나눠 보기 <span style="font-weight:600;color:#7b5bd6">· 선생님 시연 → 시간 되면 같이 해 봐요</span></p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>위 2단계 표 답만 사용해. 2학년 과목을 고르는 길을 세 갈래로 나눠 줘. 대수, 미적분Ⅰ, 확률과 통계처럼 우리 학교가 모두에게 정해 둔 과목은 빼고, 내가 고르는 과목만 다뤄 줘.
 
 갈래 A: 대학이 정한 <b>핵심과목</b>을 가장 먼저
@@ -561,7 +564,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <p class="hint" style="margin:6px 0 0">12/19 실험(40초): 기하·물리학·정보는 정확했고, 3학년 묶음 두 개는 AI가 ‘확인 필요’라고 표시했어요. ‘확인 필요’는 과목 지도에서 확인해요.</p>
       </details>
       <div style="height:2.4em" aria-hidden="true"></div>
-      <p class="plabel">듣고 싶은데 우리 학교에 없거나 놓쳤다면</p>
+      <p class="plabel sechead">듣고 싶은데 우리 학교에 없거나 놓쳤다면</p>
       <div class="grid grid-2" style="margin-top:6px">
         <div class="card"><span class="kn">1</span><h3>경기이음온학교</h3><p>학교에서 열기 어려운 과목을 실시간 원격수업으로 들어요.</p></div>
         <div class="card"><span class="kn">2</span><h3>공동교육과정</h3><p>듣는 학생이 적은 과목이나 심화 과목을 여러 학교가 함께 열어요.</p></div>
@@ -587,9 +590,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <li><span>⑤의 <b>‘현재 계획 복사’</b>를 누르고, 제미나이 노트북 채팅에 붙여 넣은 뒤 아래 프롬프트를 이어서 넣어요.</span></li>
         <li><span>오늘 만든 노트북과 지도 계획을 지우지 말고 두세요. <b>2학년 과목 수요조사 때 그대로 꺼내 써요.</b></span></li>
       </ol>
-      <p class="plabel">레드팀: 내 계획의 약점 찾기</p>
+      <p class="plabel sechead">레드팀: 내 계획의 약점 찾기</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>너는 까다로운 입학사정관이야. 위에 붙여 넣은 내 1순위 계획(학교 지정 과목 포함)을 위 2단계 표 답과 비교해서, 칭찬은 빼고 약점만 2개 찾아 줘. 고칠 방법도 한 줄씩 알려 줘.</div>
-      <p class="plabel">오늘 쓴 프롬프트에 이름 붙이기</p>
+      <p class="plabel sechead">오늘 쓴 프롬프트에 이름 붙이기</p>
       <div class="card">
         <table class="stack">
           <thead><tr><th>이름</th><th>오늘 쓴 곳</th><th>한 줄 설명</th></tr></thead>
@@ -602,7 +605,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
           </tbody>
         </table>
       </div>
-      <p class="plabel">집에서 해 볼 과제 — 리버스 프롬프팅</p>
+      <p class="plabel sechead">집에서 해 볼 과제 — 리버스 프롬프팅</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>오늘 내가 만든 과목 계획을 한 번에 다시 만들려면 어떤 프롬프트를 쓰면 될까? 역할, 사용할 소스, 조건, 출력 형식을 담아 프롬프트 하나로 써 줘.</div>
       <details class="tip"><summary>강사 메모</summary><div class="tip-body">이름 붙이기는 표를 띄워 1분 안에 짧게. 리버스 프롬프트는 과제로 넘겨요. 2029학년도 자료가 나오면 권장과목 문서만 바꿔 넣고 이 프롬프트로 다시 만들 수 있다고 안내해 주세요.</div></details>
     </div>
