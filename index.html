@@ -153,6 +153,7 @@
   .fixbox .fxg span.m{background:#dadce0;color:#3c4043;font-weight:700}
   .fixbox .fxt{margin:8px 0 0;font-size:.82rem;color:#5f6368;line-height:1.55}
   @media(max-width:700px){.fixbox .fxg{grid-template-columns:1fr}}
+  button.btnlink{border:0;cursor:pointer;font:inherit}
   .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
   .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
@@ -409,7 +410,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <ol class="steprow"><li><span><b>노트북</b> 열기</span></li><li><span><b>프롬프트</b> 골라 붙여 넣기</span></li><li><span><b>출처 번호</b>로 원본 확인</span></li></ol>
       <div class="grid grid-2" style="margin-top:14px">
         <div class="card" style="border:2px solid #aecbfa"><h3>① 선생님 노트북 열기 <span style="font-size:.75rem;color:#1a73e8">먼저 이것</span></h3><p>자료집을 미리 넣어 둔 노트북이에요. 열리면 오른쪽 위 메뉴에서 <b>사본 만들기</b>를 눌러 내 노트북으로 만들고, 이름 앞에 내 이름을 붙여요. 사본을 만들 수 없으면 그대로 채팅창에 질문해도 돼요.</p><a class="btnlink" href="https://notebook.google.com/notebook/85034c55-2f1f-4149-a22c-32abd78f3c87" target="_blank" rel="noopener">제미나이 노트북 열기</a></div>
-        <div class="card"><h3>② 안 열리면 직접 만들기</h3><p>제미나이 노트북에서 <b>새 노트북</b>을 만들고 <b>소스 추가 → Google Drive</b>에서 자료집을 골라요. 드라이브에서 안 보이면 ‘자료집 받기’로 내려받아 <b>파일 업로드</b>로 올려요. 아이패드는 ‘파일’ 앱 → 다운로드, 갤럭시탭은 ‘내 파일’ → Download 폴더에 있어요.</p><div class="btnrow3"><a class="btnlink" href="https://notebook.google.com" target="_blank" rel="noopener">새 노트북 만들기</a><a class="btnlink ghost" href="https://drive.google.com/file/d/1CQUUy02oMsvwY2cD0Ommmv566p7CvdJF/view" target="_blank" rel="noopener">드라이브에서 보기</a><a class="btnlink ghost" href="kcue-2028-subjects.pdf" target="_blank" rel="noopener" download>자료집 받기</a></div></div>
+        <div class="card"><h3>② 안 열리면 직접 만들기</h3><p>제미나이 노트북에서 <b>새 노트북</b>을 만들고 <b>소스 추가 → Google Drive</b>를 누르고, 맨 위 검색창에 <b>‘자료집 링크 복사’로 복사한 링크를 붙여 넣어요.</b> 안 되면 ‘자료집 받기’로 내려받아 <b>파일 업로드</b>로 올려요. 아이패드는 ‘파일’ 앱 → 다운로드, 갤럭시탭은 ‘내 파일’ → Download 폴더에 있어요.</p><div class="btnrow3"><a class="btnlink" href="https://notebook.google.com" target="_blank" rel="noopener">새 노트북 만들기</a><button type="button" class="btnlink ghost linkcopy" data-link="https://drive.google.com/file/d/1CQUUy02oMsvwY2cD0Ommmv566p7CvdJF/view">자료집 링크 복사</button><a class="btnlink ghost" href="kcue-2028-subjects.pdf" target="_blank" rel="noopener" download>자료집 받기</a></div></div>
       </div>
       <div class="warn">자료집은 <b>2028학년도</b> 기준이에요. 우리(<b>2029학년도</b>) 자료가 나오기 전까지는 <b>50개 대학이 함께 낸 가장 최신 공식 자료</b>라 과목을 고르는 기준으로 참고할 만해요. 2학년 봄에 희망 대학 입학처에서 꼭 다시 확인해요. 연세대·이화여대처럼 자료집에 없는 대학과 <b>전문대</b>는 그 대학 입학처 안내를 봐요.</div>
       <details class="pv" id="pdfview" style="margin:4.5em 0">
@@ -548,7 +549,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
             <details class="optbox" style="margin-top:14px"><summary>＋ 시간이 남으면 · 제미나이 노트북으로 편제표 확인하기 (여러 자료 RAG)</summary>
         <div class="grid grid-2" style="gap:12px;margin:10px 0 12px">
           <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">선생님 노트북 사본이면</h3><p style="margin:0;font-size:.88rem">왼쪽 출처에 <b>편제표가 이미 들어 있어요.</b> 바로 아래 프롬프트를 넣어요.</p></div>
-          <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">직접 만든 노트북이면</h3><p style="margin:0 0 8px;font-size:.88rem"><b>소스 추가 → Google Drive</b>에서 ‘1_위례한빛고 2026 교육과정 편제표’를 골라요. 드라이브에서 안 보이면 ‘편제표 받기’로 내려받아 <b>파일 업로드</b>로 올려요. (30초쯤 걸려요)</p><div class="btnrow3"><a class="btnlink ghost" href="https://drive.google.com/file/d/1N03Ox2uHy6uiz6nl_XME5zP_CA8T-EVJ/view" target="_blank" rel="noopener">드라이브에서 보기</a><a class="btnlink" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 받기 (PDF)</a></div></div>
+          <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">직접 만든 노트북이면</h3><p style="margin:0 0 8px;font-size:.88rem"><b>소스 추가 → Google Drive</b>를 누르고, 맨 위 검색창에 <b>‘편제표 링크 복사’로 복사한 링크를 붙여 넣어요.</b> 안 되면 ‘편제표 받기’로 내려받아 <b>파일 업로드</b>로 올려요. (30초쯤 걸려요)</p><div class="btnrow3"><button type="button" class="btnlink ghost linkcopy" data-link="https://drive.google.com/file/d/1N03Ox2uHy6uiz6nl_XME5zP_CA8T-EVJ/view">편제표 링크 복사</button><a class="btnlink" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 받기 (PDF)</a></div></div>
         </div>
         <p class="hint" style="margin:0 0 6px">자료집과 편제표, 자료가 두 개가 되면 AI가 둘을 함께 봐요.</p>
         <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스만 사용해.
@@ -813,5 +814,6 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   });
 })();
 </script>
+<script>document.querySelectorAll('.linkcopy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.link,l=b.textContent;function ok(){b.textContent='복사했어요 ✓';setTimeout(function(){b.textContent=l;},1600);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){prompt('링크를 복사해요',t);});}else{prompt('링크를 복사해요',t);}});});</script>
 </body>
 </html>
