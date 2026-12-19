@@ -334,7 +334,7 @@ $('addCore').addEventListener('click',()=>{S.marks[$('addSel').value]='core';all
 $('addRec').addEventListener('click',()=>{S.marks[$('addSel').value]='rec';all();});
 
 const planText=()=>{const p=P(),lines=[`[${['1순위','2순위','3순위'][S.cur]} 과목 계획] 희망: ${S.major||'(미정)'}`];
-  SEMS.slice(2).forEach(sem=>{lines.push(`${sem}: `+GROUPS.filter(g=>g.sem===sem).flatMap(g=>p.sel[g.id]||[]).map(c=>c+(S.marks[c]?`(${S.marks[c]==='core'?'핵심':'권장'})`:'')).join(', '))});
+  SEMS.slice(2).forEach(sem=>{lines.push(`${sem} 학교 지정: `+(FIX[sem]||[]).map(x=>x[0]).join(', '));lines.push(`${sem} 내가 고른 과목: `+GROUPS.filter(g=>g.sem===sem).flatMap(g=>p.sel[g.id]||[]).map(c=>c+(S.marks[c]?`(${S.marks[c]==='core'?'핵심':'권장'})`:'')).join(', '))});
   const ms=chosen(p).filter(c=>p.memo[c]);if(ms.length){lines.push('고른 이유:');ms.forEach(c=>lines.push(`- ${c}: ${p.memo[c]}`));}
   return lines.join('\n');};
 $('copyBtn').addEventListener('click',()=>{const t=planText();
