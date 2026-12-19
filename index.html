@@ -526,7 +526,11 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <div class="note"><b>1·2·3순위 만들기:</b> 세 갈래를 떠올리며 과목 지도에서 <b>1순위</b>를 다 고르고, 지도 ⑤의 ‘이 계획을 다음 순위로 복사’로 <b>2·3순위</b>를 만들어 한두 과목씩 바꿔요. 프롬프트를 해 봤다면 AI가 고른 갈래를 1순위로 삼아도 돼요. 최종 선택은 내가 해요. 학점·묶음 개수·빠진 앞 과목은 지도가 자동으로 알려 줘요.</div>
       <details class="tip"><summary>강사 메모 · ToT 시연</summary>강사 화면에서 미리 만든 2단계 표 답(예: 기계공학)으로 한 번 돌려 보여 줘요(1~2분). 짚을 말: “한 번에 정답을 묻지 않고, 길을 여러 갈래로 펼쳐 놓고 비교하게 하는 게 ToT예요. 고르는 건 나예요.” 학생은 지도 작업을 먼저 하고, 2분 이상 남을 때만 프롬프트를 해 봐요. 시연 때 짚을 점: AI는 우리 학교 편제표를 몰라서, 학교가 모두에게 정해 둔 과목(대수·미적분Ⅰ)까지 “먼저 고를 과목”으로 넣기도 해요. 그래서 프롬프트에 빼라고 적었고, 최종 확인은 과목 지도가 해요. (12/19 실험: 노트북 답 약 40초)</details>
             <details class="optbox" style="margin-top:14px"><summary>＋ 시간이 남으면 · 제미나이 노트북으로 편제표 확인하기 (여러 자료 RAG)</summary>
-        <p class="hint" style="margin:8px 0 6px">노트북에 <b>소스 추가 → Google Drive</b>로 ‘1_위례한빛고 2026 교육과정 편제표.pdf’를 더하고 물어요. 자료가 두 개가 되면 AI가 둘을 함께 봐요.</p>
+        <div class="grid grid-2" style="gap:12px;margin:10px 0 12px">
+          <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">선생님 노트북 사본이면</h3><p style="margin:0;font-size:.88rem">왼쪽 출처에 <b>편제표가 이미 들어 있어요.</b> 바로 아래 프롬프트를 넣어요.</p></div>
+          <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">직접 만든 노트북이면</h3><p style="margin:0 0 8px;font-size:.88rem">① 편제표 받기 → ② 노트북 <b>소스 추가 → 파일 업로드</b>로 올려요. (30초쯤 걸려요)</p><a class="btnlink" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 받기 (PDF)</a></div>
+        </div>
+        <p class="hint" style="margin:0 0 6px">자료집과 편제표, 자료가 두 개가 되면 AI가 둘을 함께 봐요.</p>
         <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스만 사용해.
 내 권장과목: <input class="blank" type="text" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22" data-rankall="1">
 과목마다 우리 학교에서 몇 학년 몇 학기에 열리는지, 학교가 모두에게 정한 과목인지 내가 고르는 과목인지 확인해 줘. 내가 고르는 과목이면 같은 묶음에서 몇 개 중 몇 개를 고르는지와 같은 묶음의 다른 과목도 적어 줘. 편제표에 없는 과목은 '편제표에 없음'이라고 적어 줘.
