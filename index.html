@@ -159,6 +159,14 @@
 .pv-stage{background:#f1f3f4;border-radius:10px;overflow:auto;max-height:78vh;text-align:center;position:relative;-webkit-overflow-scrolling:touch}
 .pv-stage canvas{display:block;margin:0 auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .pv-msg{padding:30px;color:#5f6368;font-size:.85rem}
+
+.pv-how{background:#f8f9fa;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:.84rem;color:#3c4043}
+.pv-how>b{color:#243551}
+.pv-how-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:6px}
+.pv-how ul{margin:4px 0 0;padding-left:1.1em}
+.pv-how li{margin:2px 0;line-height:1.5}
+.pv-tag{display:inline-block;background:#e8f0fe;color:#1a56c4;border-radius:6px;padding:1px 8px;font-size:.75rem;font-weight:700}
+@media(max-width:700px){.pv-how-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -222,6 +230,22 @@
       <details class="pv" id="pdfview" style="margin-top:14px">
         <summary>📄 원본 자료집 같이 보기 <span style="font-weight:400;color:#5f6368;font-size:.85rem">· 다운로드 없이 여기서 바로 넘겨 봐요</span></summary>
         <div class="pv-body">
+          <div class="pv-how">
+            <b>표 읽는 법</b>
+            <div class="pv-how-grid">
+              <div><span class="pv-tag">1부 · 학과별 표</span><ul>
+                <li>가로줄 하나 = 대학 하나</li>
+                <li>칸에 <b>대학 이름</b> → 그 과목을 권장 · <b>–</b> → 권장 안 함</li>
+                <li>이름이 <b>여러 칸에 걸쳐</b> 한 번 → 과목을 콕 집지 않고 그 교과 전체를 권장</li>
+                <li>이름 옆 <b>*</b> → 일반선택을 먼저 듣고 진로에 맞게 이어 들으라는 대학</li>
+              </ul></div>
+              <div><span class="pv-tag">2부 · 대학별 표</span><ul>
+                <li>대학명 → 학과 → <b>핵심과목</b> → <b>권장과목</b> → 비고 순서</li>
+                <li>핵심과목 = 꼭 들으면 좋은 과목 (필수적 이수 권장)</li>
+                <li>권장과목 = 되도록 들으면 좋은 과목 (가급적 이수 권장)</li>
+              </ul></div>
+            </div>
+          </div>
           <div class="pv-chips"><button type="button" class="pv-chip" data-p="3">안내</button><button type="button" class="pv-chip" data-p="5">목차</button><button type="button" class="pv-chip" data-p="9">영어영문</button><button type="button" class="pv-chip" data-p="12">경영</button><button type="button" class="pv-chip" data-p="14">심리</button><button type="button" class="pv-chip" data-p="16">수학교육</button><button type="button" class="pv-chip" data-p="17">생명과학</button><button type="button" class="pv-chip" data-p="18">물리</button><button type="button" class="pv-chip" data-p="19">화학</button><button type="button" class="pv-chip" data-p="21">기계</button><button type="button" class="pv-chip" data-p="23">컴퓨터</button><button type="button" class="pv-chip" data-p="25">약학</button><button type="button" class="pv-chip" data-p="26">의예</button><button type="button" class="pv-chip" data-p="31">2부 서울</button><button type="button" class="pv-chip" data-p="33">경희대</button><button type="button" class="pv-chip" data-p="36">고려대</button><button type="button" class="pv-chip" data-p="48">서울대</button><button type="button" class="pv-chip" data-p="56">중앙대</button><button type="button" class="pv-chip" data-p="58">한양대</button><button type="button" class="pv-chip" data-p="59">인하대</button><button type="button" class="pv-chip" data-p="73">부산대</button></div>
           <div class="pv-bar"><button type="button" data-d="-1">◀ 이전</button><span><input type="number" min="1" max="127" value="3" aria-label="쪽"> / <b class="pv-n">127</b>쪽</span><button type="button" data-d="1">다음 ▶</button><button type="button" class="pv-zoom">확대</button></div>
           <div class="pv-stage"><canvas></canvas><p class="pv-msg">불러오는 중…</p></div>
@@ -252,6 +276,13 @@
       <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
 나의 희망 학과(또는 계열)는 (     )야. 관심 있는 대학은 (     )야.
 이 학과에 대해 대학들이 권장하는 과목을 대학별로 표로 정리해 줘. 여러 대학이 공통으로 꼽은 과목은 따로 모아 줘. 대학이 '핵심과목'과 '권장과목'을 나눠 두었다면 그 구분도 적어 줘. 칸마다 출처 번호를 붙여 줘.</div>
+      <p class="plabel">②-1 표가 어려우면 쉬운 말로 풀어 달라고 하기</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>소스의 1부에 있는 (     ) 학과 표를 고등학교 1학년이 이해할 수 있게 쉬운 말로 풀어 줘.
+1. 이 표에 실린 대학이 몇 곳인지 세어 줘.
+2. 과목별로 그 과목을 권장한 대학이 몇 곳인지 많은 순서로 정리해 줘.
+3. 대학 이름이 여러 칸에 걸쳐 적힌 경우는 '교과 전체 권장'으로 따로 표시해 줘.
+문장마다 출처 번호를 붙여 줘.</div>
+      <div class="note"><b>출처 번호를 꼭 눌러 봐요.</b> 한 칸이 여러 칸에 걸친 표는 AI도 잘못 읽을 수 있어요. 숫자 하나를 골라 출처 번호를 누르고, 1단계 ‘원본 자료집 같이 보기’의 같은 쪽과 맞는지 확인해요.</div>
       <div class="note"><b>함께 보기 — 다른 자료가 섞이지 않았나:</b> 선생님이 같은 질문을 소스 없는 제미나이 채팅에 넣어 비교해 보여 줄 거예요. 어느 쪽에 출처 번호가 있는지, 문서에 없는 대학을 물으면 제미나이 노트북이 뭐라고 하는지 봐요.</div>
       <p class="plabel">③ 결과를 ‘내 과목 목록’ 소스로 저장</p>
       <ol class="rules">
