@@ -234,6 +234,14 @@
   .tfaq{margin-top:10px;font-size:.9rem}.tfaq summary{cursor:pointer;font-weight:800;color:#1967d2}.tfaq ul{margin:6px 0 0;padding-left:18px;line-height:1.7}
   
   .acg{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px dashed #e3e6ee}.acg b{color:#243551;font-size:.9rem}.acg span{display:flex;flex-wrap:wrap;gap:5px}.acg code{background:#eef3fd;color:#1a4fb8;border-radius:7px;padding:2px 7px;font-weight:700;font-size:.86rem}
+  .acb{border:1.5px solid #c9d7f5;background:#eef3fd;color:#1a4fb8;border-radius:10px;padding:7px 11px;font-weight:800;font-size:.95rem;cursor:pointer}
+  .acb.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
+  .acpick{margin-top:12px;background:#fffaf0;border:2px solid #f3cf6f;border-radius:16px;padding:14px 16px}
+  .acmine{margin:0 0 10px;font-size:1rem}.acmine b{font-size:1.35rem;color:#1a4fb8;margin-left:6px}
+  .acsteps{display:flex;flex-direction:column;gap:8px}.acsteps>div{display:flex;align-items:center;gap:10px}
+  .acsteps span{flex:none;width:26px;height:26px;border-radius:8px;background:#243551;color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem}
+  .acsteps button,.acsteps a{border:0;background:#1a73e8;color:#fff;font-weight:900;padding:10px 16px;border-radius:12px;text-decoration:none;font-size:.95rem;cursor:pointer}
+  .acsteps p{margin:0;line-height:1.5}.aclink{border:0;background:none;color:#1967d2;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
   /* 탭 */
   body.tabbed [data-tab]:not(.tab-on){display:none!important}
   body.tabbed .hands-top{display:none}
@@ -416,8 +424,17 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <li><b>사이트 도구·만화만 안 보여요</b> → 크롬·앱을 업데이트하고 새로고침해요. 그래도 없으면 짝꿍 화면으로 같이 하거나 ③으로 가요.</li>
     </ul></details></div>
   <div class="card" id="loanacct"><h3>③ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
-    <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 내 <b>반·번호</b>에 맞는 계정으로 로그인해요. <b>비밀번호는 선생님이 칠판이나 종이로 알려 줘요.</b> (이 페이지에는 적지 않아요.)</p>
-    <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px">아이디 뒤에 <b>@aaj.kr</b>을 붙여요. 예: <code>aa101@aaj.kr</code> · <b>내 교시 줄</b>에서 선생님이 알려 준 번호 하나를 써요.</p><div class="acg"><b>1교시</b><span><code>aa101</code> <code>aa102</code> <code>aa103</code> <code>aa104</code> <code>aa105</code> <code>aa106</code> <code>aa107</code> <code>aa108</code> <code>aa109</code> <code>aa110</code> <code>aa111</code> <code>aa112</code></span></div><div class="acg"><b>3교시</b><span><code>aa113</code> <code>aa114</code> <code>aa115</code> <code>aa116</code> <code>aa117</code> <code>aa118</code> <code>aa119</code> <code>aa120</code> <code>aa121</code> <code>aa122</code> <code>aa123</code> <code>aa124</code> <code>aa125</code></span></div><div class="acg"><b>6교시</b><span><code>aa126</code> <code>aa127</code> <code>aa128</code> <code>aa129</code> <code>aa130</code> <code>aa131</code> <code>aa132</code> <code>aa133</code> <code>aa134</code> <code>aa135</code> <code>aa136</code> <code>aa137</code></span></div><div class="acg"><b>7교시</b><span><code>aa138</code> <code>aa139</code> <code>aa140</code> <code>aa141</code> <code>aa142</code> <code>aa143</code> <code>aa144</code> <code>aa145</code> <code>aa146</code> <code>aa147</code> <code>aa148</code> <code>aa149</code> <code>aa150</code></span></div></div>
+    <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 선생님 계정으로 로그인해요. <b>비밀번호는 선생님이 칠판이나 종이로 알려 줘요.</b> (이 페이지에는 적지 않아요.)</p>
+    <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px"><b>내 교시 줄</b>에서 선생님이 알려 준 번호를 <b>눌러요</b>. 아이디가 복사되고, 로그인하는 방법이 나와요.</p><div class="acg"><b>1교시</b><span><button type="button" class="acb" data-id="aa101">aa101</button><button type="button" class="acb" data-id="aa102">aa102</button><button type="button" class="acb" data-id="aa103">aa103</button><button type="button" class="acb" data-id="aa104">aa104</button><button type="button" class="acb" data-id="aa105">aa105</button><button type="button" class="acb" data-id="aa106">aa106</button><button type="button" class="acb" data-id="aa107">aa107</button><button type="button" class="acb" data-id="aa108">aa108</button><button type="button" class="acb" data-id="aa109">aa109</button><button type="button" class="acb" data-id="aa110">aa110</button><button type="button" class="acb" data-id="aa111">aa111</button><button type="button" class="acb" data-id="aa112">aa112</button></span></div><div class="acg"><b>3교시</b><span><button type="button" class="acb" data-id="aa113">aa113</button><button type="button" class="acb" data-id="aa114">aa114</button><button type="button" class="acb" data-id="aa115">aa115</button><button type="button" class="acb" data-id="aa116">aa116</button><button type="button" class="acb" data-id="aa117">aa117</button><button type="button" class="acb" data-id="aa118">aa118</button><button type="button" class="acb" data-id="aa119">aa119</button><button type="button" class="acb" data-id="aa120">aa120</button><button type="button" class="acb" data-id="aa121">aa121</button><button type="button" class="acb" data-id="aa122">aa122</button><button type="button" class="acb" data-id="aa123">aa123</button><button type="button" class="acb" data-id="aa124">aa124</button><button type="button" class="acb" data-id="aa125">aa125</button></span></div><div class="acg"><b>6교시</b><span><button type="button" class="acb" data-id="aa126">aa126</button><button type="button" class="acb" data-id="aa127">aa127</button><button type="button" class="acb" data-id="aa128">aa128</button><button type="button" class="acb" data-id="aa129">aa129</button><button type="button" class="acb" data-id="aa130">aa130</button><button type="button" class="acb" data-id="aa131">aa131</button><button type="button" class="acb" data-id="aa132">aa132</button><button type="button" class="acb" data-id="aa133">aa133</button><button type="button" class="acb" data-id="aa134">aa134</button><button type="button" class="acb" data-id="aa135">aa135</button><button type="button" class="acb" data-id="aa136">aa136</button><button type="button" class="acb" data-id="aa137">aa137</button></span></div><div class="acg"><b>7교시</b><span><button type="button" class="acb" data-id="aa138">aa138</button><button type="button" class="acb" data-id="aa139">aa139</button><button type="button" class="acb" data-id="aa140">aa140</button><button type="button" class="acb" data-id="aa141">aa141</button><button type="button" class="acb" data-id="aa142">aa142</button><button type="button" class="acb" data-id="aa143">aa143</button><button type="button" class="acb" data-id="aa144">aa144</button><button type="button" class="acb" data-id="aa145">aa145</button><button type="button" class="acb" data-id="aa146">aa146</button><button type="button" class="acb" data-id="aa147">aa147</button><button type="button" class="acb" data-id="aa148">aa148</button><button type="button" class="acb" data-id="aa149">aa149</button><button type="button" class="acb" data-id="aa150">aa150</button></span></div>
+      <div id="acpick" class="acpick" hidden>
+        <p class="acmine">내가 빌린 계정 <b id="acid"></b></p>
+        <div class="acsteps">
+          <div><span>1</span><button type="button" id="accopy">아이디 복사</button></div>
+          <div><span>2</span><a id="aclogin" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 로그인 열기</a></div>
+          <div><span>3</span><p>아이디 칸을 꾹 눌러 <b>붙여넣기</b> → 비밀번호는 <b>칠판</b>을 보고 입력해요</p></div>
+        </div>
+        <p class="hint" style="margin:8px 0 0">로그인되면 ②로 돌아가 다시 확인해요. <button type="button" id="acclear" class="aclink">다른 번호 고르기</button></p>
+      </div></div>
     <p class="hint" style="margin-top:8px">수업이 끝나면 크롬 프로필에서 <b>로그아웃</b>해요. 빌린 계정에는 이름·점수 같은 개인정보를 적지 않아요.</p></div>
   </div>
 </div></section>
@@ -1333,6 +1350,17 @@ document.getElementById('andcopy').onclick=function(){if(navigator.clipboard&&na
 document.getElementById('andgo').onclick=function(){window.open(u,'_blank');ov.style.display='none'};
 document.getElementById('andx').onclick=function(){ov.style.display='none'};
 ov.addEventListener('click',function(e){if(e.target===ov)ov.style.display='none'});})();
+</script>
+<script>
+(function(){var K='wirye_loan',box=document.getElementById('acpick');if(!box)return;
+function pick(id){document.querySelectorAll('.acb').forEach(function(b){b.classList.toggle('on',b.dataset.id===id)});
+ if(!id){box.hidden=true;return}box.hidden=false;document.getElementById('acid').textContent=id+'@aaj.kr';document.getElementById('accopy').textContent='아이디 복사'}
+function copy(s,btn){function ok(){btn.textContent='✓ 복사했어요'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb();
+ function fb(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}}
+document.addEventListener('click',function(e){var b=e.target.closest('.acb');if(b){try{localStorage.setItem(K,b.dataset.id)}catch(x){}pick(b.dataset.id);copy(b.dataset.id+'@aaj.kr',document.getElementById('accopy'));box.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+document.getElementById('accopy').onclick=function(){copy(document.getElementById('acid').textContent,this)};
+document.getElementById('acclear').onclick=function(){try{localStorage.removeItem(K)}catch(x){}pick('')};
+var v=null;try{v=localStorage.getItem(K)}catch(x){}pick(v);})();
 </script>
 </body>
 </html>
