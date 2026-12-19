@@ -302,6 +302,13 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   .demorow span{font-size:.78rem;font-weight:800;color:#7b5bd6;margin-right:4px}
   .demorow button{border:0;border-radius:999px;padding:6px 12px;font:600 .8rem/1 inherit;background:#7b5bd6;color:#fff;cursor:pointer}
   .demorow button.dc{background:#fff;color:#7b5bd6;border:1px solid #b39ddb}
+  #chromebar{display:none;position:sticky;top:0;z-index:60;background:#fff4e5;border-bottom:2px solid #f9ab00;padding:10px 16px;font-size:.92rem;line-height:1.5;text-align:center}
+  #chromebar.on{display:block}
+  #chromebar a{display:inline-block;margin:4px 4px 0;padding:6px 14px;border-radius:999px;background:#1a73e8;color:#fff;font-weight:700;text-decoration:none}
+  #chromebar a.g{background:#fff;color:#1a73e8;border:1px solid #1a73e8}
+  .chromecard{border:2px solid #f9ab00 !important;background:#fffaf0 !important}
+  .chromecard .cbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chromecard .ok{color:#188038;font-weight:800}
   .tonly{display:none}
   .tboard{display:none !important}
   body.tm .tboard{display:grid !important}
@@ -309,6 +316,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 </style>
 </head>
 <body>
+<div id="chromebar"><b>⚠️ 지금 크롬이 아닌 브라우저예요.</b> 제미나이·노트북이 잘 되려면 <b>크롬</b>으로 열어 주세요.<br><a id="cb-open" href="#">크롬으로 이 웹교안 열기</a><a class="g" id="cb-inst" href="#" target="_blank" rel="noopener">크롬 설치하기</a></div>
 <nav><div class="nav-inner">
   <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
   <div class="nav-links" aria-label="단계로 이동">
@@ -344,6 +352,12 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <span class="eyebrow">따라하기</span>
   <h2 class="sec">실습 — 4단계</h2>
   <p class="lead">각 단계를 마치면 ✅ 완료를 눌러요. 제목을 누르면 접고 펼 수 있어요.</p>
+  <div class="card chromecard" id="chromecard"><h3>🟡 시작 전에 · 크롬으로 열었나요?</h3>
+    <p>오늘 실습(제미나이, 제미나이 노트북, 구글 드라이브)은 모두 <b>크롬</b>에서 해요. 다른 앱이나 브라우저에서 열면 로그인이 풀리거나, 드라이브 ‘최근 문서’가 안 보일 수 있어요.</p>
+    <p id="cc-state" style="margin-top:6px"></p>
+    <div class="cbtns"><a class="btnlink" href="https://apps.apple.com/kr/app/google-chrome/id535886823" target="_blank" rel="noopener">아이패드 · 크롬 설치</a><a class="btnlink" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">갤럭시탭 · 크롬 설치</a><a class="btnlink ghost" id="cc-open" href="#">크롬으로 이 웹교안 열기</a></div>
+    <p class="hint" style="margin-top:8px">크롬을 설치했으면 크롬에서 <b>학교 구글 계정</b>으로 로그인해요. 이 웹교안의 제미나이·노트북·드라이브 버튼은 <b>자동으로 크롬에서</b> 열려요.</p></div>
+  <div style="height:1.4em" aria-hidden="true"></div>
 
   <div class="stepcard" id="step1">
     <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">9분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
@@ -996,6 +1010,39 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   document.querySelectorAll('.uclr').forEach(function(b){ b.addEventListener('click',function(){ uset(''); }); });
   cf.forEach(function(x){ if(x.dataset.card==='univ') x.addEventListener('input',umark); });
   umark();
+})();
+</script>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var android=/Android/.test(ua);
+  var chrome=/CriOS/.test(ua)||(/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|Edg\/|OPR|Whale|NAVER|KAKAOTALK|; wv\)|Version\/[\d.]+ Chrome/.test(ua));
+  var STORE=ios?'https://apps.apple.com/kr/app/google-chrome/id535886823':'https://play.google.com/store/apps/details?id=com.android.chrome';
+  function toChrome(url){
+    var u=url.replace(/^https?:\/\//,'');
+    if(ios) return 'googlechromes://'+u;
+    if(android) return 'intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(STORE)+';end';
+    return url;
+  }
+  function go(url){
+    if(chrome||(!ios&&!android)){ window.open(url,'_blank','noopener'); return; }
+    var t=Date.now(); location.href=toChrome(url);
+    if(ios) setTimeout(function(){ if(document.visibilityState==='visible'&&Date.now()-t<2500){ if(confirm('크롬이 없는 것 같아요. 앱 스토어에서 크롬을 설치할까요?')) location.href=STORE; } },1600);
+  }
+  window.wiryeChrome=go;
+  var bar=document.getElementById('chromebar'), st=document.getElementById('cc-state');
+  if(!chrome&&(ios||android)){ bar.classList.add('on'); st.innerHTML='<b style="color:#d93025">지금은 크롬이 아니에요.</b> 아래 버튼으로 크롬을 설치하거나 크롬으로 다시 열어요.'; }
+  else if(chrome){ st.innerHTML='<span class="ok">✅ 지금 크롬으로 보고 있어요. 그대로 진행하면 돼요.</span>'; }
+  document.getElementById('cb-inst').href=STORE;
+  ['cb-open','cc-open'].forEach(function(id){ var a=document.getElementById(id); if(a) a.addEventListener('click',function(e){ e.preventDefault(); if(chrome){ alert('이미 크롬으로 보고 있어요.'); return; } go(location.href.split('#')[0]); }); });
+  var HOST=/^https:\/\/(gemini\.google\.com|notebook\.google\.com|notebooklm\.google\.com|notebooklm\.link\.google|drive\.google\.com|docs\.google\.com)\//;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href'); if(!HOST.test(h)) return;
+    if(chrome||(!ios&&!android)) return;
+    e.preventDefault(); go(h);
+  },true);
 })();
 </script>
 <script type="module" src="fbsync.js"></script>
