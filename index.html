@@ -144,6 +144,21 @@
     .prompt-box{padding:52px 16px 14px;}
     .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:#80868b;font-size:.78rem}
   }
+
+.pv{border:1px solid #dadce0;border-radius:14px;background:#fff;overflow:hidden}
+.pv>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#243551;list-style:none}
+.pv>summary::-webkit-details-marker{display:none}
+.pv[open]>summary{border-bottom:1px solid #eee}
+.pv-body{padding:12px 14px 14px}
+.pv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pv-chip{border:1px solid #c6dafc;background:#f1f6fe;color:#1a56c4;border-radius:999px;padding:5px 11px;font-size:.78rem;cursor:pointer;font-family:inherit}
+.pv-chip.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.pv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:.85rem}
+.pv-bar button{border:1px solid #dadce0;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:.82rem}
+.pv-bar input{width:3.6em;padding:4px;border:1px solid #dadce0;border-radius:6px;font-size:.85rem;text-align:center}
+.pv-stage{background:#f1f3f4;border-radius:10px;overflow:auto;max-height:78vh;text-align:center;position:relative;-webkit-overflow-scrolling:touch}
+.pv-stage canvas{display:block;margin:0 auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.pv-msg{padding:30px;color:#5f6368;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -204,6 +219,15 @@
         </table></div>
         <p class="hint" style="margin-top:8px;font-size:.78rem;color:#80868b">출처: 한국대학교육협의회 「2028 모집단위별 반영과목 및 대학별 권장과목 자료집」 1부(대입정보포털 어디가, 2025.9.30. 기준). 과목을 하나씩 적지 않고 ‘과학 교과 전체’처럼 묶어 적은 대학은 과목별 숫자에서 뺐어요. 이 자료집에 50개 대학이 실려 있고, 성균관대·서강대 등 7개 대학은 권장과목을 정하지 않았어요. 대교협 자료집에 없는 연세대·이화여대는 각 대학 입학처 안내를 봐요.</p>
       </div>
+      <details class="pv" id="pdfview" style="margin-top:14px">
+        <summary>📄 원본 자료집 같이 보기 <span style="font-weight:400;color:#5f6368;font-size:.85rem">· 다운로드 없이 여기서 바로 넘겨 봐요</span></summary>
+        <div class="pv-body">
+          <div class="pv-chips"><button type="button" class="pv-chip" data-p="3">안내</button><button type="button" class="pv-chip" data-p="5">목차</button><button type="button" class="pv-chip" data-p="9">영어영문</button><button type="button" class="pv-chip" data-p="12">경영</button><button type="button" class="pv-chip" data-p="14">심리</button><button type="button" class="pv-chip" data-p="16">수학교육</button><button type="button" class="pv-chip" data-p="17">생명과학</button><button type="button" class="pv-chip" data-p="18">물리</button><button type="button" class="pv-chip" data-p="19">화학</button><button type="button" class="pv-chip" data-p="21">기계</button><button type="button" class="pv-chip" data-p="23">컴퓨터</button><button type="button" class="pv-chip" data-p="25">약학</button><button type="button" class="pv-chip" data-p="26">의예</button><button type="button" class="pv-chip" data-p="31">2부 서울</button><button type="button" class="pv-chip" data-p="33">경희대</button><button type="button" class="pv-chip" data-p="36">고려대</button><button type="button" class="pv-chip" data-p="48">서울대</button><button type="button" class="pv-chip" data-p="56">중앙대</button><button type="button" class="pv-chip" data-p="58">한양대</button><button type="button" class="pv-chip" data-p="59">인하대</button><button type="button" class="pv-chip" data-p="73">부산대</button></div>
+          <div class="pv-bar"><button type="button" data-d="-1">◀ 이전</button><span><input type="number" min="1" max="127" value="3" aria-label="쪽"> / <b class="pv-n">127</b>쪽</span><button type="button" data-d="1">다음 ▶</button><button type="button" class="pv-zoom">확대</button></div>
+          <div class="pv-stage"><canvas></canvas><p class="pv-msg">불러오는 중…</p></div>
+          <p class="hint" style="font-size:.78rem;color:#80868b;margin-top:6px">한국대학교육협의회 「2028 모집단위별 반영과목 및 대학별 권장과목 자료집」. 화면에 안 보이면 <a href="https://drive.google.com/file/d/1CQUUy02oMsvwY2cD0Ommmv566p7CvdJF/view" target="_blank" rel="noopener">드라이브에서 보기</a>.</p>
+        </div>
+      </details>
       <div class="note"><b>표에서 보이는 것:</b> 인문·사회 계열은 대부분 과목 하나하나보다 <b>국어·영어·사회 같은 교과</b>를 넓게 권장해요. 자연·공학·의약 계열은 <b>과목 이름을 콕 집어</b> 권장하는 경우가 많고, 그중 자주 나오는 수학이 <b>미적분Ⅱ</b>예요. 우리 학교에서 미적분Ⅱ는 3학년 1학기에 주제탐구독서·심화영어독해와작문과 택1이에요. 서울대는 인문계열에 제2외국어·한문 1과목 이상을 권장하는데, 우리 학교는 2학년 1학기에 모두 1과목을 들어요.</div>
       <div class="warn">이 숫자는 <b>2028학년도</b> 기준이에요. 우리 2029학년도 자료는 대학들이 2027년 4월까지 발표해요. 그래서 “어떤 과목이 자주 나오는지” 흐름을 보는 데 쓰고, 2학년 봄에 내 희망 대학 자료를 다시 확인해요.</div>
       <p class="plabel">아직 못 정했어요 → 제미나이 채팅에서 물어보기</p>
@@ -387,6 +411,40 @@
   });
   document.querySelectorAll('a[href^="#step"]').forEach(a=>a.addEventListener('click',()=>{const c=document.querySelector(a.getAttribute('href'));if(c)c.classList.remove('collapsed')}));
 }
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('pdfview'); if(!box) return;
+  var cv=box.querySelector('canvas'),msg=box.querySelector('.pv-msg'),inp=box.querySelector('input'),stage=box.querySelector('.pv-stage');
+  var doc=null,cur=3,zoom=1,busy=false,pending=null,started=false;
+  function load(src,cb){var t=document.createElement('script');t.src=src;t.onload=cb;t.onerror=function(){msg.textContent='뷰어를 불러오지 못했어요. 아래 드라이브 링크로 열어 주세요.';};document.head.appendChild(t);}
+  function render(n){
+    if(!doc) return; n=Math.max(1,Math.min(doc.numPages,n)); cur=n; inp.value=n;
+    box.querySelectorAll('.pv-chip').forEach(function(c){c.classList.toggle('on',+c.dataset.p===n);});
+    if(busy){pending=n;return;} busy=true;
+    doc.getPage(n).then(function(pg){
+      var w=Math.max(280,stage.clientWidth-16)*zoom, v1=pg.getViewport({scale:1}), sc=w/v1.width, dpr=Math.min(window.devicePixelRatio||1,2);
+      var vp=pg.getViewport({scale:sc*dpr}); cv.width=vp.width; cv.height=vp.height; cv.style.width=(vp.width/dpr)+'px'; cv.style.height=(vp.height/dpr)+'px';
+      return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    }).then(function(){busy=false;msg.style.display='none';stage.scrollTop=0;if(pending!==null){var p=pending;pending=null;render(p);}})
+    .catch(function(){busy=false;msg.textContent='이 쪽을 그리지 못했어요.';});
+  }
+  function start(){
+    if(started) return; started=true;
+    load('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',function(){
+      try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}
+      pdfjsLib.getDocument('kcue-2028-subjects.pdf').promise.then(function(d){doc=d;box.querySelector('.pv-n').textContent=d.numPages;inp.max=d.numPages;render(cur);})
+      .catch(function(){msg.textContent='자료집을 불러오지 못했어요. 아래 드라이브 링크로 열어 주세요.';});
+    });
+  }
+  box.addEventListener('toggle',function(){if(box.open) start();});
+  box.querySelectorAll('.pv-chip').forEach(function(c){c.addEventListener('click',function(){render(+c.dataset.p);});});
+  box.querySelectorAll('.pv-bar button[data-d]').forEach(function(b){b.addEventListener('click',function(){render(cur+(+b.dataset.d));});});
+  box.querySelector('.pv-zoom').addEventListener('click',function(){zoom=zoom===1?1.6:1;this.textContent=zoom===1?'확대':'원래 크기';render(cur);});
+  inp.addEventListener('change',function(){render(parseInt(inp.value,10)||1);});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(doc&&box.open)render(cur);},250);});
+})();
 </script>
 </body>
 </html>
