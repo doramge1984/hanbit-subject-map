@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4단계 · 내 과목 앱 만들기</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#243551;--blue:#1967d2;--b2:#4285f4;--pur:#9b72cb;--ink:#2f2a24;--muted:#6f6a63;--line:#e8eaed;--soft:#f8f9fa;--g:#1e8e3e;--gold:#e8a020;--red:#c5221f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#1d2738;overflow:hidden}
+body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink)}
+#vp{position:fixed;inset:0 0 54px 0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:#fff;border-radius:18px;padding:64px 80px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.s.on{display:flex;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.s::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,#4285f4,#9b72cb 45%,#d96570 75%,#f2994a)}
+.eb{font-size:20px;font-weight:700;color:var(--blue);letter-spacing:.02em;margin-bottom:12px}
+h1{font-size:60px;line-height:1.2;color:var(--navy);font-weight:800;letter-spacing:-.03em}
+h2{font-size:44px;line-height:1.25;color:var(--navy);font-weight:800;letter-spacing:-.03em;margin-bottom:26px}
+.hl{background:linear-gradient(100deg,#4285f4,#9b72cb 40%,#d96570 72%,#f2994a);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:26px;color:var(--muted);line-height:1.55}
+.big{font-size:30px;line-height:1.55}
+.row{display:flex;gap:28px;align-items:stretch}
+.col{flex:1;min-width:0}
+.card{background:var(--soft);border-radius:18px;padding:24px 26px;border:1px solid var(--line)}
+.card h3{font-size:26px;color:var(--navy);margin-bottom:10px}
+.card p{font-size:21px;line-height:1.55;color:#3c4043}
+.tag{display:inline-block;white-space:nowrap;align-self:flex-start;font-size:16px;font-weight:800;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+.t-bad{background:#fce8e6;color:var(--red)}.t-good{background:#e6f4ea;color:var(--g)}.t-blue{background:#e8f0fe;color:#174ea6}.t-gold{background:#fef7e0;color:#b06000}
+.chat{display:flex;flex-direction:column;gap:12px}
+.bub{max-width:88%;font-size:20px;line-height:1.5;padding:12px 18px;border-radius:18px}
+.me{align-self:flex-end;background:#1967d2;color:#fff;border-bottom-right-radius:6px}
+.ai{align-self:flex-start;background:#f1f3f4;color:#202124;border-bottom-left-radius:6px}
+.ai b{color:#174ea6}
+.who{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:-6px}
+.who.r{align-self:flex-end}
+.num3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.nb{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.foot{margin-top:auto;font-size:17px;color:#80868b}
+.arrow{font-size:40px;color:#9aa0a6;align-self:center}
+.pill{display:inline-block;border-radius:12px;padding:8px 14px;font-size:19px;font-weight:700;margin:4px 6px 4px 0}
+.notes{display:none}
+#nbox{position:fixed;left:16px;right:16px;bottom:62px;max-height:32vh;overflow:auto;background:#fffbe6;border:1px solid #f9d97b;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6;color:#5f4300;display:none;z-index:5}
+#nbox.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#141c2a;color:#dfe6f1;font-size:14px}
+#bar button,#bar a{border:1px solid rgba(255,255,255,.25);background:transparent;color:#dfe6f1;border-radius:10px;padding:7px 13px;cursor:pointer;font:inherit;text-decoration:none;min-height:38px}
+#bar .t{font-weight:700;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dots{display:flex;gap:6px}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+#dots i.on{background:#8ab4f8}
+@media(max-width:640px){#dots{display:none}#bar .t{font-size:12px}}
+
+.frag{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.frag.on{opacity:1;transform:none}
+.dark{background:#152033 !important;color:#fff}
+.dark h1,.dark h2{color:#fff}.dark .eb{color:#8ab4f8}.dark p.lead{color:#c3cede}
+.huge{font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.ivw{color:#d93025;font-weight:800;background:linear-gradient(transparent 60%,rgba(217,48,37,.18) 60%)}
+.lab{display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:2px 10px;margin-right:8px;vertical-align:4px}
+.dxl{border-radius:10px;padding:4px 8px;transition:all .45s ease;color:#bdc1c6}
+.dxl.on{color:#202124}
+.dxl.on.k1{background:#e8f0fe}.dxl.on.k2{background:#fce8e6;box-shadow:0 0 0 3px rgba(217,48,37,.25)}.dxl.on.k3{background:#f3e8fd}.dxl.on.k4{background:#fef7e0}
+.dxl .lab{opacity:0;transition:opacity .3s}.dxl.on .lab{opacity:1}
+.k1 .lab{background:#1967d2;color:#fff}.k2 .lab{background:#d93025;color:#fff}.k3 .lab{background:#9334e6;color:#fff}.k4 .lab{background:#e37400;color:#fff}
+.glow{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(217,48,37,.25)}50%{box-shadow:0 0 0 5px rgba(217,48,37,.45),0 0 26px rgba(217,48,37,.35)}}
+.me .ivw{background:#fff;color:#d93025;border-radius:6px;padding:1px 6px}
+.bub .opt{display:block;font-size:15px;color:#5f6368;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+<section class="s">
+  <div class="eb">4단계 · 내 과목 앱 만들기</div>
+  <h2>1~3단계 자료로 <span class="hl">나만의 과목 앱</span>을 만들어요</h2>
+  <div class="row" style="flex:1;align-items:center;gap:22px">
+    <div class="col card frag" style="text-align:center"><span class="tag t-blue">A · 내 과목 앱</span><img src="img/flow-4app.jpg" style="width:100%;border-radius:12px;border:1px solid #e3e6ec;margin-top:8px"><p style="font-size:22px;margin-top:10px">내 학과·내 권장과목이 <b>처음부터</b> 들어 있어요</p></div>
+    <div class="col card frag" style="text-align:center"><span class="tag t-good">B · 전체 앱</span><img src="img/app/bapp.jpg" style="width:100%;border-radius:12px;border:1px solid #e3e6ec;margin-top:8px"><p style="font-size:22px;margin-top:10px">진로 계열을 <b>바꿔 가며</b> 탐색해요</p></div>
+  </div>
+  <div class="notes">코딩 없이, 제미나이 노트북의 '사이트 도구'로 만들어요. A는 내 것, B는 이것저것 시험해 보는 것.</div>
+</section>
+<section class="s">
+  <div class="eb">STEP ①</div>
+  <h2>3단계 답을 <span class="hl">메모에 저장</span>하고, 출처를 <span class="hl">모두 체크</span></h2>
+  <div class="row" style="flex:1;align-items:center;gap:26px">
+    <div class="col" style="flex:1.1"><img src="img/app/sources.jpg" style="width:100%;border-radius:16px;border:1px solid #e3e6ec;box-shadow:0 10px 30px rgba(0,0,0,.08)"></div>
+    <div class="col" style="flex:.9;display:flex;flex-direction:column;gap:14px">
+      <div class="card frag"><p style="font-size:26px"><b>①</b> 3단계 답 아래 <b>‘메모에 저장’</b></p></div>
+      <div class="card frag"><p style="font-size:26px"><b>②</b> 출처에서 <b>편제표 · 자료집 · 메모</b> 모두 ✅</p></div>
+    </div>
+  </div>
+  <div class="notes">메모를 못 만들었으면 편제표와 자료집 2개만 체크해도 돼요. 프롬프트 첫 줄에 내 학과가 들어가 있어요.</div>
+</section>
+<section class="s">
+  <div class="eb">STEP ②</div>
+  <h2>스튜디오 → <span class="hl">사이트 도구</span>에 A, 한 번 더 B</h2>
+  <div class="row" style="flex:1;align-items:center;gap:26px">
+    <div class="col" style="flex:.8;text-align:center"><img src="img/app/studio.jpg" style="max-height:440px;max-width:100%;border-radius:16px;border:1px solid #e3e6ec;box-shadow:0 10px 30px rgba(0,0,0,.08)"></div>
+    <div class="col" style="flex:1.2;display:flex;flex-direction:column;gap:14px">
+      <div class="card frag"><p style="font-size:26px"><b>①</b> 웹교안에서 <b>A 프롬프트 복사</b></p></div>
+      <div class="card frag"><p style="font-size:26px"><b>②</b> 사이트 도구의 <b>연필(맞춤 설정)</b>에 붙여 넣고 만들기</p></div>
+      <div class="card frag"><p style="font-size:26px"><b>③</b> 같은 방법으로 <b>B 프롬프트</b>도 한 번 더</p></div>
+    </div>
+  </div>
+  <div class="notes">만드는 데 1~3분 걸려요. 버튼만 누르고 바로 다음으로 넘어가요.</div>
+</section>
+<section class="s">
+  <div class="eb">STEP ③ · 기다리는 동안</div>
+  <h2>선생님 앱으로 <span class="hl">같이 연습</span>해요</h2>
+  <div class="row" style="flex:1;align-items:center;gap:26px">
+    <div class="col" style="flex:1.2"><img src="img/app/bapp.jpg" style="width:100%;border-radius:16px;border:1px solid #e3e6ec;box-shadow:0 10px 30px rgba(0,0,0,.08)"></div>
+    <div class="col" style="flex:.8;display:flex;flex-direction:column;gap:14px">
+      <div class="card frag"><p style="font-size:25px"><b>①</b> 내 <b>진로 계열 버튼</b> 누르기</p></div>
+      <div class="card frag"><p style="font-size:25px"><b>②</b> 과목을 <b>눌러서</b> 바꿔 보기</p></div>
+      <div class="card frag"><p style="font-size:25px"><b>③</b> 관심 대학 <b>+ 목표 추가</b></p></div>
+    </div>
+  </div>
+  <div class="notes">웹교안의 '선생님이 만든 전체 앱 열기' 버튼. 화면을 띄우고 같이 눌러 봐요.</div>
+</section>
+<section class="s">
+  <div class="eb">STEP ④ · 내 앱이 나오면</div>
+  <h2><span style="color:#d93025">빨간 ✕</span>가 내가 <span class="hl">더 챙길 과목</span>이에요</h2>
+  <div class="row" style="flex:1;align-items:center;gap:26px">
+    <div class="col" style="flex:.9;text-align:center"><img src="img/app/red.jpg" style="max-height:450px;max-width:100%;border-radius:16px;border:1px solid #e3e6ec;box-shadow:0 10px 30px rgba(0,0,0,.08)"></div>
+    <div class="col" style="flex:1.1;display:flex;flex-direction:column;gap:14px">
+      <div class="card frag"><p style="font-size:25px"><b style="color:#d93025">✕</b> 대학이 권하는데 <b>아직 안 고른 과목</b></p></div>
+      <div class="card frag"><p style="font-size:25px"><b>내 계획 복사</b> → <b>3년 과목 지도</b>에 붙여 넣어 확인</p></div>
+      <div class="card frag" style="background:#fff8f7;border:2px solid #f28b82"><p style="font-size:25px">AI 앱은 <b>초안</b>! 대학은 <b>권장과목 앱</b>으로 다시 확인</p></div>
+    </div>
+  </div>
+  <div class="notes">실제 예시에서도 ★ 빠짐, 대학 조건 계산 오류가 있었어요. 마지막 확인은 과목 지도·권장과목 앱으로.</div>
+</section>
+</div></div>
+<div id="nbox"></div>
+<div id="bar"><span class="t">4단계 · 내 과목 앱 만들기</span><span id="dots"></span><span id="cnt">1 / 1</span><button type="button" id="pv" aria-label="이전">◀</button><button type="button" id="nx" aria-label="다음">▶</button><button type="button" id="nt">강사 멘트</button><button type="button" id="fs">전체 화면</button><a href="index.html">웹교안</a></div>
+<script>
+(function(){
+const S=[...document.querySelectorAll('.s')],st=document.getElementById('stage'),nb=document.getElementById('nbox'),dots=document.getElementById('dots');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+S.forEach((_,k)=>{const d=document.createElement('i');d.title=(k+1)+'쪽';d.onclick=()=>go(k);dots.appendChild(d);});
+function fit(){const vp=document.getElementById('vp');const sc=Math.min(vp.clientWidth/1300,vp.clientHeight/740);st.style.transform='scale('+sc+')';}
+function fragNext(){const f=[...S[i].querySelectorAll('.frag:not(.on)')];if(f.length){f[0].classList.add('on');(f[0].dataset.also||'').split(',').filter(Boolean).forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('on');});return true;}return false;}
+function next(){if(!fragNext())go(i+1);}
+function go(k){const back=k<i;i=Math.max(0,Math.min(S.length-1,k));S[i].querySelectorAll('.frag').forEach(f=>f.classList.toggle('on',back));S.forEach((s,n)=>s.classList.toggle('on',n===i));[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('cnt').textContent=(i+1)+' / '+S.length;const n=S[i].querySelector('.notes');nb.innerHTML=n?n.innerHTML:'(이 장은 강사 멘트가 없어요)';try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>next();
+document.getElementById('nt').onclick=()=>nb.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='n'||e.key==='N')nb.classList.toggle('on');else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();else if(e.key==='Escape'){try{if(window.frameElement&&window.frameElement.dataset.big)window.parent.WBIG.close();}catch(_){}}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);});
+let x0=null;document.getElementById('vp').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+document.getElementById('vp').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){if(dx<0)next();else go(i-1);}x0=null;});
+document.getElementById('vp').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=document.getElementById('vp').getBoundingClientRect();if(e.clientX>r.left+r.width/2)next();else go(i-1);});
+const inFrame=window.self!==window.top;if(inFrame){const a=document.querySelector('#bar a[href="index.html"]');if(a)a.remove();const f=document.getElementById('fs');let P=null;try{P=window.parent.WBIG||null;}catch(e){}const big=!!(window.frameElement&&window.frameElement.dataset.big);if(big){f.textContent='✕ 교안으로';f.onclick=()=>P.close();}else{f.textContent='⛶ 크게 보기';f.onclick=()=>{if(P)P.open(window.frameElement);else window.open(location.pathname.split('/').pop()+location.hash,'_blank');};}}
+window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);fit();go(i);
+})();
+</script>
+</body>
+</html>
