@@ -356,7 +356,7 @@
   .q-goal .gr{background:linear-gradient(100deg,#4285f4 0%,#9b72cb 42%,#d96570 74%,#f2994a 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
   .q-rew{width:100%; margin-top:5cqi; padding-top:3cqi; border-top:1px solid rgba(155,114,203,.25);}
   .q-rew .lb{font-size:max(.7rem,1.7cqi); font-weight:700; letter-spacing:.08em; color:var(--muted);}
-  .q-tiles{margin-top:1.8cqi; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.4cqi;}
+  .q-tiles{margin-top:1.8cqi; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.4cqi;}
   .q-tiles figure{margin:0; position:relative;}
   .q-tiles .im{aspect-ratio:1; border-radius:1.6cqi; overflow:hidden; background:#fff; border:2px solid #fff; box-shadow:0 3px 12px rgba(72,60,40,.14);}
   .q-tiles img{width:100%; height:100%; object-fit:cover; object-position:top; display:block;}
@@ -383,7 +383,7 @@
   .frame.m .q-tiles .tr{animation:qLift 7.5s ease-in-out infinite; animation-delay:calc(1.4s + var(--i)*1.5s);}
   @media (prefers-reduced-motion: reduce){ .frame.m .q-tiles figure,.frame.m .q-tiles .im,.frame.m .q-tiles .n,.frame.m .q-tiles .tr,.frame.m .q-tiles .tr rect,.frame.m .q-tiles figcaption{animation:none;} }
   .q-tiles figcaption{margin-top:.8cqi; font-size:max(.62rem,1.55cqi); color:var(--ink-2); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .finale .thumbs{grid-template-columns:repeat(5,minmax(0,1fr)) !important;}
+  .finale .thumbs{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
 </style>
 </head>
 <body>
@@ -414,9 +414,8 @@
     <div class="nodes" id="nodes">
       <button class="node" type="button" data-i="0"><span class="bub"><span class="ic">🧭</span><span class="ck">✓</span></span><span class="lb">학과·계열 정하기<small>메타프롬프트</small></span></button>
       <button class="node" type="button" data-i="1"><span class="bub"><span class="ic">🔎</span><span class="ck">✓</span></span><span class="lb">대학 권장과목<small>노트북 · RAG</small></span></button>
-      <button class="node" type="button" data-i="2"><span class="bub"><span class="ic">🗺️</span><span class="ck">✓</span></span><span class="lb">언제 열리나<small>3년 과목 지도</small></span></button>
-      <button class="node" type="button" data-i="3"><span class="bub"><span class="ic">🥇</span><span class="ck">✓</span></span><span class="lb">우선순위 정하기<small>1·2·3순위</small></span></button>
-      <button class="node" type="button" data-i="4"><span class="bub"><span class="ic">✅</span><span class="ck">✓</span></span><span class="lb">수요조사 준비<small>이유 · 점검</small></span></button>
+      <button class="node" type="button" data-i="2"><span class="bub"><span class="ic">🗺️</span><span class="ck">✓</span></span><span class="lb">언제 들을까<small>편제표 RAG · 과목 지도</small></span></button>
+      <button class="node" type="button" data-i="3"><span class="bub"><span class="ic">✅</span><span class="ck">✓</span></span><span class="lb">수요조사 준비<small>레드팀 점검</small></span></button>
     </div>
     </div>
     <div class="frame">
@@ -430,17 +429,15 @@
           <div class="q-tiles">
             <figure><div class="im"><img src="img/flow-1.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">1</span><figcaption>학과 정하기</figcaption></figure>
             <figure><div class="im"><img src="img/flow-2.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">2</span><figcaption>권장과목 확인</figcaption></figure>
-            <figure><div class="im"><img src="img/flow-3.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">3</span><figcaption>과목 지도</figcaption></figure>
-            <figure><div class="im"><img src="img/flow-4.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">4</span><figcaption>자동 검사</figcaption></figure>
-            <figure><div class="im"><img src="img/flow-5.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">5</span><figcaption>점검·준비</figcaption></figure>
+            <figure><div class="im"><img src="img/flow-3.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">3</span><figcaption>언제·우선순위</figcaption></figure>
+            <figure><div class="im"><img src="img/flow-5.jpg" alt=""></div><svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="13" pathLength="100"/></svg><span class="n">4</span><figcaption>레드팀 점검</figcaption></figure>
             </div>
         </div>
       </div></div>
       <div class="shot" data-s="0"><img src="img/flow-1.jpg" alt="메타프롬프트로 제미나이가 나를 인터뷰하는 화면"></div>
       <div class="shot" data-s="1"><img src="img/flow-2.jpg" alt="권장과목 앱에서 학과 이름으로 대학별 핵심·권장과목을 찾은 화면"></div>
       <div class="shot" data-s="2"><img src="img/flow-3.jpg" alt="위례한빛고 3년 과목 지도에서 과목을 고른 화면"></div>
-      <div class="shot" data-s="3"><img src="img/flow-4.jpg" alt="과목 지도의 자동 검사와 고른 이유 화면"></div>
-      <div class="shot" data-s="4"><img src="img/flow-5.jpg" alt="5단계 계획 점검 프롬프트 화면"></div>
+      <div class="shot" data-s="3"><img src="img/flow-5.jpg" alt="4단계 레드팀 점검 프롬프트 화면"></div>
       </div>
 
     <div class="info" id="info">
@@ -453,13 +450,12 @@
 
   <div class="finale" id="finale">
     <h3>오늘 끝나면 <span>2학년 수요조사에 낼 과목 계획</span>을 들고 나가요</h3>
-    <p>2학년 봄에 실제 시간표가 나와도 그대로 씁니다 — <b>찾고, 확인하고, 이유를 적는 순서는 똑같아요.</b></p>
+    <p>2학년 봄에 실제 시간표가 나와도 그대로 씁니다 — <b>찾고, 확인하고, 점검하는 순서는 똑같아요.</b></p>
     <div class="thumbs">
       <figure><div class="tb"><img src="img/flow-1.jpg" alt=""></div><figcaption>한 줄 카드<small>희망 학과 · 계열</small></figcaption></figure>
-      <figure><div class="tb"><img src="img/flow-2.jpg" alt=""></div><figcaption>내 과목 목록<small>출처 확인</small></figcaption></figure>
-      <figure><div class="tb"><img src="img/flow-3.jpg" alt=""></div><figcaption>1·2·3순위 계획<small>과목 지도</small></figcaption></figure>
-      <figure><div class="tb"><img src="img/flow-4.jpg" alt=""></div><figcaption>자동 검사<small>묶음 · 학점</small></figcaption></figure>
-      <figure><div class="tb"><img src="img/flow-5.jpg" alt=""></div><figcaption>고른 이유<small>수요조사 준비</small></figcaption></figure>
+      <figure><div class="tb"><img src="img/flow-2.jpg" alt=""></div><figcaption>대학 권장과목<small>출처 확인</small></figcaption></figure>
+      <figure><div class="tb"><img src="img/flow-3.jpg" alt=""></div><figcaption>1·2·3순위 계획<small>편제표 · 과목 지도</small></figcaption></figure>
+      <figure><div class="tb"><img src="img/flow-5.jpg" alt=""></div><figcaption>약점 점검<small>“왜 이 과목?”</small></figcaption></figure>
     </div>
   </div>
   </div>
@@ -482,19 +478,16 @@
 (function(){
   var DATA = [
     { no:'STEP 1', title:'가고 싶은 학과·계열 정하기',
-      desc:'“나 무슨 과 가야 돼?” 그냥 물으면 누구에게나 똑같은 답이 나와요. 그래서 <b>AI가 나를 인터뷰</b>하게 해요. 질문 3개에 답하면 <b>나에게 맞는 학과·계열</b>과 검색 낱말이 나오고, 한 줄 카드에 적어 2단계로 들고 가요.',
+      desc:'“나 무슨 과 가야 돼?” 그냥 물으면 누구에게나 똑같은 답이 나와요. 그래서 <b>AI가 나를 인터뷰</b>하게 해요(메타프롬프트). 질문 3개에 답하면 <b>나에게 맞는 학과·계열</b>이 나오고, 한 줄 카드에 적어 2단계로 들고 가요.',
       tools:['제미나이','메타프롬프트','한 줄 카드'], badge:'실제 화면' },
     { no:'STEP 2', title:'대학은 뭘 들으라고 했을까?',
-      desc:'제미나이 노트북에 대교협 자료집만 넣고 물으면, AI가 <b>자료 안에서만</b> 찾아 답해요(RAG). 서울·경기·인천 대학 3곳의 핵심·권장과목을 표로 받고, <b>앱과 원본으로</b> 맞는지 확인해요.',
-      tools:['제미나이 노트북','RAG','권장과목 앱'], badge:'실제 화면' },
-    { no:'STEP 3', title:'우리 학교에서 언제 열리나',
-      desc:'찾은 과목이 <b>몇 학년 몇 학기, 어느 묶음</b>에 열리는지 3년 과목 지도에서 확인해요. 물리학 → 역학과 에너지 → 전자기와 양자처럼 <b>이어지는 길</b>도 보여요.',
-      tools:['3년 과목 지도','위례한빛고 편제표'], badge:'실제 화면' },
-    { no:'STEP 4', title:'꼭 들을 과목부터 우선순위',
-      desc:'선택과목은 <b>같은 시간에 열려서 다 들을 수 없어요.</b> AI에게 길을 <b>세 갈래로 나눠</b> 비교하게 하고, 그걸 1·2·3순위로 지도에 옮기면 묶음 개수와 학점을 <b>자동으로 검사</b>해 줘요.',
-      tools:['ToT 생각의 나무','3년 과목 지도'], badge:'실제 화면' },
-    { no:'STEP 5', title:'이유 적고 약점 점검',
-      desc:'고른 이유를 한 줄씩 적고, AI에게 <b>내 계획의 약점</b>을 찾아 달라고 해요. 2학년 <b>수요조사</b>에 바로 낼 수 있는 계획이 완성돼요.',
+      desc:'제미나이 노트북에 대교협 자료집을 넣고 물으면, AI가 <b>자료 안에서만</b> 찾아 답해요(RAG). 대학별 핵심·권장과목을 표로 받고, <b>출처 번호와 원본으로</b> 확인한 뒤 내 권장과목 1·2·3순위를 적어요.',
+      tools:['제미나이 노트북','RAG','대교협 자료집'], badge:'실제 화면' },
+    { no:'STEP 3', title:'권장과목, 언제 들을까?',
+      desc:'AI는 우리 학교 편제표를 몰라요. 그래서 <b>편제표를 넣고</b> 내 과목이 <b>몇 학기, 어느 묶음</b>에 열리는지 1) 2) 3) 단계로 묻고(여러 자료 RAG + CoT), <b>3년 과목 지도</b>에서 확인하며 핵심 → 앞 과목 → 권장 순서로 1·2·3순위를 짜요.',
+      tools:['편제표 RAG','CoT','3년 과목 지도'], badge:'실제 화면' },
+    { no:'STEP 4', title:'레드팀으로 마지막 점검',
+      desc:'AI에게 까다로운 입학사정관이 되어 <b>내 계획의 약점</b>을 찾게 해요. “왜 이 과목을 골랐어?”라는 질문에 답하면 2학년 <b>수요조사</b>에 낼 근거가 생겨요.',
       tools:['레드팀','제미나이 노트북'], badge:'실제 화면' }
   ];
 
@@ -591,7 +584,7 @@
     shots.forEach(function(s){ s.classList.remove('live'); });
     info.classList.remove('in');
     void info.offsetWidth;
-    iNo.textContent='READY'; iTitle.textContent='다섯 단계로 완성해요';
+    iNo.textContent='READY'; iTitle.textContent='네 단계로 완성해요';
     iDesc.innerHTML='';
     iTools.innerHTML='';
     requestAnimationFrame(function(){ info.classList.add('in'); });
