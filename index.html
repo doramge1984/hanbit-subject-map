@@ -211,6 +211,13 @@
   td b{color:var(--terra);font-weight:600;}
 
 
+  .hero .wrap{position:relative}
+  .heroqr{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:clamp(180px,20vw,270px);background:#fff;border:0;border-radius:22px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(36,53,81,.16);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .heroqr img{width:100%;height:auto;display:block}
+  .heroqr span{font-size:.82rem;color:#5f6368;line-height:1.4;text-align:center}
+  .heroqr b{color:#1967d2}
+  .hero h1,.hero .sub,.hero .meta-row{max-width:calc(100% - clamp(200px,22vw,300px))}
+  @media(max-width:860px){.heroqr{display:none}.hero h1,.hero .sub,.hero .meta-row{max-width:none}}
   /* 탭 */
   body.tabbed [data-tab]:not(.tab-on){display:none!important}
   body.tabbed .hands-top{display:none}
@@ -355,6 +362,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 </div></nav>
 
 <header class="hero" data-tab="home"><div class="wrap">
+  <button type="button" class="qrbtn heroqr" data-qr="site" aria-label="웹교안 QR 크게 보기"><img src="img/qr/site.png" alt="웹교안 QR 코드"><span>📱 태블릿 카메라로 찍어요<br><b>누르면 크게</b></span></button>
   <span class="stamp-badge">PROMPT · 고교학점제 실습</span>
   <h1>프롬프트로 짜는<br><span class="hl">내 2·3학년 과목 로드맵</span></h1>
   <p class="sub">가고 싶은 학과를 정하고, 대학이 권하는 과목을 찾고, 그 과목이 우리 학교에서 언제 열리는지 확인해 우선순위를 정해요. 오늘 만든 로드맵은 2학년 과목 수요조사 때 꺼내 쓰고, 3학년 선택 때 다시 고쳐 써요.</p>
