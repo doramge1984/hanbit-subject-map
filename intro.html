@@ -153,6 +153,7 @@ document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter']
 let x0=null;document.getElementById('vp').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
 document.getElementById('vp').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){if(dx<0)next();else go(i-1);}x0=null;});
 document.getElementById('vp').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=document.getElementById('vp').getBoundingClientRect();if(e.clientX>r.left+r.width/2)next();else go(i-1);});
+const inFrame=window.self!==window.top;if(inFrame){const a=document.querySelector('#bar a[href="index.html"]');if(a)a.remove();const f=document.getElementById('fs');f.textContent='크게 보기';f.onclick=()=>window.open(location.pathname.split('/').pop(),'_blank');}
 window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);fit();go(i);
 })();
 </script>

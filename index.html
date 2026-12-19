@@ -180,6 +180,9 @@
   .ofields input{border:1px solid #d4e2ff;border-radius:10px;padding:9px 11px;font:inherit;font-size:16px;font-weight:400;color:#2f2a24;background:#fff}
   .obar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
   @media(max-width:760px){.ofields{grid-template-columns:1fr}}
+  .deckbox{position:relative;border-radius:16px;overflow:hidden;background:#1d2738;aspect-ratio:16/10;margin:4px 0 0;box-shadow:0 8px 24px rgba(36,53,81,.15)}
+  .deckbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .deckfs{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:#1967d2;font-weight:700;font-size:.8rem;border-radius:999px;padding:6px 12px;text-decoration:none;z-index:2}
   .tonly{display:none}
   .tboard{display:none !important}
   body.tm .tboard{display:grid !important}
@@ -234,9 +237,13 @@
   <p class="lead">각 단계를 마치면 ✅ 완료를 눌러요. 제목을 누르면 접고 펼 수 있어요.</p>
 
   <div class="stepcard" id="step1">
-    <div class="head"><div class="num">1</div><h3>가고 싶은 학과나 계열 정하기<span class="tmin">7분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">7분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
-      <p style="font-size:1.15rem"><b>가고 싶은 학과·계열 정하기</b> + <b style="color:#7b4fcf">메타프롬프트</b> — AI가 <b>나한테</b> 질문하면 어떻게 될까?</p>
+      <div class="deckbox">
+        <iframe src="meta.html" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
+        <a class="deckfs" href="meta.html" target="_blank" rel="noopener">⛶ 크게 보기</a>
+      </div>
+      <div style="height:3.2em" aria-hidden="true"></div>
       <div class="grid grid-2 two-prompts">
         <div><p class="plabel">① 제미나이 채팅 — 아직 못 정했어요</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>나는 고등학교 1학년이고 아직 희망 학과를 못 정했어. 내가 좋아하는 것과 잘하는 것을 알 수 있게 <b style="color:#d93025">질문을 3개만 해 줘.</b> <b>한 번에 하나씩 묻고, 내 답을 듣고 다음 질문을 해.</b>
