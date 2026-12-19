@@ -247,6 +247,8 @@
   .secret .sn{display:inline-block;background:#243551;color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px;margin-right:8px}
   .secret .sk{font-size:.92rem;color:#5a4300}
   .four{margin-top:14px;text-align:left;display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 18px}.four ol{margin:6px 0 0;padding-left:20px;line-height:1.8}
+  .secret .ppt{display:inline-block;margin-top:4px;font-size:.84rem;color:#5f6368}
+  .secret .rctf{display:inline-block;margin-top:4px;font-size:.84rem;color:#3c4352}.secret .rctf i{font-style:normal;font-weight:900;color:#fff;background:#7b5bd6;border-radius:6px;padding:0 6px;margin:0 2px}
   .acsel{display:flex;gap:10px;flex-wrap:wrap}.acsel label{display:flex;align-items:center;gap:8px;font-weight:800;color:#243551;background:#f1f3f8;border-radius:12px;padding:8px 12px}.acsel select{font:inherit;font-size:1.05rem;font-weight:800;border:1.5px solid #c9d7f5;border-radius:10px;padding:6px 10px;background:#fff;color:#1a4fb8}
   .acb{border:1.5px solid #c9d7f5;background:#eef3fd;color:#1a4fb8;border-radius:10px;padding:7px 11px;font-weight:800;font-size:.95rem;cursor:pointer}
   .acb.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
@@ -461,6 +463,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 <section id="flow" data-tab="home"><div class="wrap">
   <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 3분</span>
   <h2 class="sec">4단계로 내 과목 계획과 앱을 완성해요</h2>
+  <p class="hint" style="margin:.4em 0 1em">📎 제출한 PPT와 이렇게 이어져요 · PART 1 편제표 → <b>3단계</b> · PART 2 권장과목 → <b>2단계</b> · PART 3 프롬프트 기법 → <b>1~4단계 💡</b> · PART 4 노트북LM·캔버스 → <b>2~4단계</b></p>
   <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
   <div class="deckbox flowbox">
     <iframe src="flow.html" title="오늘의 흐름" loading="lazy"></iframe>
@@ -483,7 +486,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <iframe src="meta.html" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
       </div>
       <div style="height:3.2em" aria-hidden="true"></div></div>
-      <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>AI가 나에게 묻게 하기 (메타프롬프트)</b> · 내가 뭘 물어야 할지 몰라도, AI가 질문을 해 주면 답만 하면 돼요.<br><span class="sk">핵심 문장 <mark class="mk">질문을 3개만 해 줘. 한 번에 하나씩</mark></span></div>
+      <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>AI가 나에게 묻게 하기 (메타프롬프트)</b> · 내가 뭘 물어야 할지 몰라도, AI가 질문을 해 주면 답만 하면 돼요.<br><span class="sk">핵심 문장 <mark class="mk">질문을 3개만 해 줘. 한 번에 하나씩</mark></span><br><span class="ppt">📎 PPT 연결 · PART 3 ‘기법 ① 메타 프롬프팅’ · 윤리 수칙: 이름·성적 같은 개인정보는 넣지 않아요</span></div>
       <div class="card" style="border:2px solid #aecbfa;display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-bottom:1em"><p style="margin:0;flex:1;min-width:16em"><b>① 아래 프롬프트에서 ‘복사’</b> → <b>② 제미나이 열기</b> → <b>③ 채팅창에 붙여 넣고 보내기</b>. 학교 구글 계정으로 로그인돼 있는지 확인해요.</p><a class="btnlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기</a></div>
       <div class="grid grid-2 two-prompts vs">
         <div><p class="plabel">① 제미나이 채팅 — 아직 못 정했어요</p>
@@ -611,7 +614,7 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
         </div>
       </details>
       
-      <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>자료 안에서만 답하게 하기 (RAG)</b> · AI에게 자료라는 울타리를 주면 지어내지 못해요. 모르면 모른다고 말해요.<br><span class="sk">핵심 문장 <mark class="mk">소스에 있는 내용만 사용해. 없으면 '소스에 없음'</mark></span></div>
+      <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>자료 안에서만 답하게 하기 (RAG)</b> · AI에게 자료라는 울타리를 주면 지어내지 못해요. 모르면 모른다고 말해요.<br><span class="sk">핵심 문장 <mark class="mk">소스에 있는 내용만 사용해. 없으면 '소스에 없음'</mark></span><br><span class="ppt">📎 PPT 연결 · ‘Grounding &amp; RAG’ · ‘왜 노트북LM인가?’</span><br><span class="rctf">R·C·T·F로 보면 <i>C</i> 내 희망 학과 · <i>T</i> 실린 대학 찾기 · <i>F</i> 표1·표2 + 한 줄 · <i>울타리</i> 소스에 있는 내용만</span></div>
       <div class="card" style="border:2px solid #aecbfa;background:#f4f8ff;margin:0 0 1em;padding:12px 16px;line-height:1.7">
         <b>✅ 2단계는 소스 3개만 체크해요</b> · <b>② 자료집 · ③ 연세대 · ④ 이화여대</b> (① 편제표는 3단계에서 체크해요). 읽을 양이 줄어서 답이 빨리 나와요.<br>
         <b>⏳ 답이 나오는 동안</b> 1단계 한 줄 카드(희망 학과·닉네임)를 마저 채워 둬요. 30초~1분쯤 걸려요.
@@ -716,7 +719,7 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
         </div>
       <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">② 내 권장과목, 언제 열릴까? <span style="font-weight:600;color:#7b5bd6">· 편제표 RAG + CoT: 생각할 단계를 1) 2) 3)으로 정해 줘요</span></p>
-      <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>생각 순서 정해 주기 (CoT)</b> · “1) 2) 3)”으로 생각할 순서를 정해 주면 AI가 내가 원하는 모양으로 답해요.<br><span class="sk">핵심 문장 <mark class="mk">1) 언제 열리는지 → 2) 내가 고를 과목 → 3) 놓치면 안 되는 과목</mark></span></div>
+      <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>생각 순서 정해 주기 (CoT)</b> · “1) 2) 3)”으로 생각할 순서를 정해 주면 AI가 내가 원하는 모양으로 답해요.<br><span class="sk">핵심 문장 <mark class="mk">1) 언제 열리는지 → 2) 내가 고를 과목 → 3) 놓치면 안 되는 과목</mark></span><br><span class="ppt">📎 PPT 연결 · ‘기법 ② 생각의 사슬(CoT)’ · ‘블록 시간표의 중복 함정’: 같은 묶음 과목은 같은 시간이라 둘 다 들을 수 없어요</span></div>
       <p style="margin:0 0 8px;color:#d93025;font-weight:800;font-size:1.05rem;background:#fdecea;border:2px solid #f3b2aa;border-radius:12px;padding:10px 14px">⚠️ 프롬프트를 넣기 전에 왼쪽 출처에서 <u>① 편제표에 꼭 체크</u>해요! 체크가 빠지면 AI가 우리 학교 학기를 몰라서 지어내요.</p>
       <p class="hint" style="margin:0 0 8px">2단계와 <b>같은 채팅</b>에 이어서 넣어요.</p>
       <div class="prompt-box" data-tone="red" style="border-width:2px"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해. 소스에서 확실하지 않으면 추측하지 말고 '확인 필요', 편제표에 없는 과목은 '편제표에 없음'이라고 적어 줘.
@@ -881,7 +884,7 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
         <b>1. 메모로 바꾸기</b> · 3단계 답 아래 <b>‘메모에 저장’</b> → 오른쪽 메모를 열어 <b>‘출처로 변환’</b>해요.<br>
         <b>출처 3개 체크</b> · <b>① 편제표 · ② 자료집 · 방금 만든 메모</b> (연세대·이화여대가 관심 대학이면 ③④도)
       </div>
-            <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>결과물 모양 바꾸기</b> · 같은 메모라도 “앱으로, 그림으로, 만화로” 말만 바꾸면 결과물 모양이 바뀌어요.<br><span class="sk">핵심 문장 <mark class="mk">체크한 메모만 사용해서, 위 디자인 느낌으로</mark></span></div>
+            <div class="secret"><span class="sn">💡 이 프롬프트의 비밀</span><b>결과물 모양 바꾸기</b> · 같은 메모라도 “앱으로, 그림으로, 만화로” 말만 바꾸면 결과물 모양이 바뀌어요.<br><span class="sk">핵심 문장 <mark class="mk">체크한 메모만 사용해서, 위 디자인 느낌으로</mark></span><br><span class="ppt">📎 PPT 연결 · PART 4 ‘노트북LM·캔버스로 과목 설계’ · ‘대화를 넘어 작업 공간으로’ · AI가 만든 앱도 정답이 아니라 초안</span></div>
       <p class="plabel sechead">2. 웹페이지(사이트 도구) 먼저 눌러 두기 · 가장 오래 걸려요</p>
       <div class="deckbox"><iframe src="app.html" title="내 과목 앱 만들기 웹PPT" loading="lazy"></iframe><a class="deckfs" href="app.html" target="_blank" rel="noopener" data-big>⛶ 크게 보기</a></div>
       <p class="hint" style="margin:10px 0 1em">스튜디오 → <b>사이트 도구</b>의 맞춤 설정에 <b>A 프롬프트</b>를 넣고 만들기를 눌러요. 누르자마자 <b>3. 인포그래픽</b>으로 내려가요. B는 시간이 남으면 해요.</p>
@@ -1064,7 +1067,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
     <h3>미션 완료!</h3>
     <p>같은 자료로 모두 다른 과목 계획을 만들었어요. 핵심은 <b>내가 고른 자료 안에서 AI에게 묻고, 원본으로 한 번 더 확인하는 힘</b>이에요.</p>
     <p>권장과목은 필수 조건이 아니라 대학이 주는 단서예요. 마지막 결정은 AI가 아니라 여러분과 담임 선생님이 해요.</p>
-  <div class="four"><b>오늘 배운 프롬프트 4가지</b><ol><li><b>AI가 나에게 묻게</b> · 메타프롬프트</li><li><b>자료 안에서만</b> · RAG</li><li><b>생각 순서 정해 주기</b> · CoT</li><li><b>결과물 모양 바꾸기</b> · 앱·그림·만화</li></ol><p style="margin:6px 0 0"><b>가장 훌륭한 프롬프트는 원본으로 한 번 더 확인하는 나 자신이에요.</b></p></div>
+  <div class="four"><b>오늘 배운 프롬프트 4가지</b><ol><li><b>AI가 나에게 묻게</b> · 메타프롬프트</li><li><b>자료 안에서만</b> · RAG</li><li><b>생각 순서 정해 주기</b> · CoT</li><li><b>결과물 모양 바꾸기</b> · 앱·그림·만화</li></ol><p style="margin:6px 0 0"><b>내가 기장, AI는 부조종사.</b> 가장 훌륭한 프롬프트는 원본으로 한 번 더 확인하는 나 자신이에요.</p><p style="margin:10px 0 0"><b>겨울방학 3대 미션</b> ① 나만의 과목 선택 카드(권장과목 팩트체크) ② 오늘 만든 계획 저장해 두기 ③ 담임·교육과정 선생님 상담 때 활용</p></div>
   </div>
   <details class="tip tonly" data-tab="home" style="display:block"><summary>수업 전 체크</summary><div class="tip-body"><ul>
     <li>학생 학교 계정으로 제미나이 노트북이 열리는지 (아이패드·갤럭시탭 각각 한 번씩)</li>
