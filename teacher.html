@@ -51,14 +51,14 @@ function render(){
   const sel=$('cls'),cur=sel.value;sel.innerHTML='<option value="">전체 반</option>'+cs.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
   const L=rows.filter(r=>!cur||r.cls===cur).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
   const want={};L.forEach(r=>{const w=(r.want||'').trim();if(w)want[w]=(want[w]||0)+1;});
-  $('sum').innerHTML=`<span>학생 <b>${L.length}</b>명</span><span>카드 작성 <b>${L.filter(r=>r.want).length}</b>명</span><span>계획 저장 <b>${L.filter(r=>r.plan1).length}</b>명</span>`+Object.entries(want).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>`<span>${esc(k)} ${v}</span>`).join('');
+  $('sum').innerHTML=`<span>학생 <b>${L.length}</b>명</span><span>카드 작성 <b>${L.filter(r=>r.want).length}</b>명</span><span>계획 저장 <b>${L.filter(r=>r.plan1).length}</b>명</span><span>사전 점검 완료 <b>${L.filter(r=>/사전 점검/.test(r.memo||'')&&!/[✕-]/.test((r.memo||'').replace('사전 점검: ',''))).length}</b>명</span><span style="color:#c5221f">점검 중 안 됨 <b>${L.filter(r=>/✕/.test(r.memo||'')).length}</b>명</span>`+Object.entries(want).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>`<span>${esc(k)} ${v}</span>`).join('');
   $('list').innerHTML=L.map(r=>`<div class="c"><h3>${esc(r.cls)}반 ${esc(r.num)}번 <small>${esc(r.nick)}</small></h3>
     <p>희망 <b>${esc(r.want||'-')}</b> · 비슷한 학과 ${esc(r.near||'-')}</p>
-    <p>검색 낱말 ${esc(r.kw||'-')}</p><p>권장과목 순위 ${(r.subj||'').split(/\s*\/\s*|[,·]/).filter(x=>x.trim()).map(x=>`<span class="tag">${esc(x.trim())}</span>`).join('')||'-'}</p>
+    ${r.memo?`<p style="color:${/✕/.test(r.memo)?'#c5221f':'#137333'}"><b>${esc(r.memo)}</b></p>`:''}<p>검색 낱말 ${esc(r.kw||'-')}</p><p>권장과목 순위 ${(r.subj||'').split(/\s*\/\s*|[,·]/).filter(x=>x.trim()).map(x=>`<span class="tag">${esc(x.trim())}</span>`).join('')||'-'}</p>
     ${r.plan1?`<details><summary>과목 계획 보기</summary><pre>${esc(r.plan1)}</pre>${r.plan2?`<pre>${esc(r.plan2)}</pre>`:''}${r.plan3?`<pre>${esc(r.plan3)}</pre>`:''}</details>`:''}</div>`).join('')||'<div class="msg">아직 저장된 카드가 없어요.</div>';
 }
 $('cls').onchange=render;
-$('csv').onclick=()=>{const h=['반','번호','닉네임','희망','비슷한학과','검색낱말','권장과목순위','1순위계획','2순위계획','3순위계획'];const k=['cls','num','nick','want','near','kw','subj','plan1','plan2','plan3'];
+$('csv').onclick=()=>{const h=['반','번호','닉네임','사전점검','희망','비슷한학과','검색낱말','권장과목순위','1순위계획','2순위계획','3순위계획'];const k=['cls','num','nick','memo','want','near','kw','subj','plan1','plan2','plan3'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t='\ufeff'+[h.join(',')].concat(rows.map(r=>k.map(x=>q(r[x])).join(','))).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='wirye-cards.csv';a.click();};
 </script>

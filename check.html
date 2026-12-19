@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수업 전 준비 · 위례한빛고 1학년 특강</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#243551;--blue:#1a73e8;--line:#e3e6ee;--ok:#1e8e5a;--no:#d93025}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif;color:#1f2633;background:#f4f6fb;line-height:1.6;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 60px}
+header{background:linear-gradient(150deg,#243551,#3a4f86);color:#fff;padding:30px 0 26px}
+header .wrap{padding-bottom:0}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700}
+h1{margin:12px 0 8px;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.25}
+header p{margin:0;opacity:.9}
+.me{margin:18px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.me label{background:#fff;color:#1f2633;border-radius:12px;padding:7px 10px;font-weight:800;font-size:.9rem;display:flex;gap:6px;align-items:center}
+.me select{font:inherit;font-weight:800;border:1.5px solid #c9d7f5;border-radius:8px;padding:3px 6px;color:#1a4fb8}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:16px}
+.step.ok{border-color:#9fd8c2;background:#f3fbf7}.step.no{border-color:#f3b2aa;background:#fff6f5}
+.sh{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:30px;height:30px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.step.ok .num{background:var(--ok)}.step.no .num{background:var(--no)}
+.sh h2{margin:0;font-size:1.1rem}
+.step p{margin:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.b{display:inline-block;border:0;background:var(--blue);color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
+.b.g{background:#fff;color:#1a4fb8;border:1.5px solid #c9d7f5}
+.yn{display:flex;gap:8px;margin-top:10px}
+.yn button{flex:1;border:1.5px solid #cfd5e3;background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:800;cursor:pointer;color:#3c4352}
+.step.ok .yn button[data-v="1"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.no .yn button[data-v="0"]{background:var(--no);border-color:var(--no);color:#fff}
+.help{display:none;margin-top:10px;background:#fff;border:1.5px dashed #f3b2aa;border-radius:12px;padding:10px 12px;font-size:.92rem}
+.step.no .help{display:block}
+.hint{color:#5f6673;font-size:.9rem}
+.state{font-weight:800}
+.res{margin-top:22px;border-radius:18px;padding:18px;text-align:center;font-weight:800;background:#fff;border:2px solid var(--line)}
+.res.ok{background:#e9f7f1;border-color:#9fd8c2;color:#12705f}.res.no{background:#fdecea;border-color:#f3b2aa;color:#b3261e}
+.res small{display:block;font-weight:600;color:#5f6673;margin-top:6px}
+code{background:#eef3fd;color:#1a4fb8;border-radius:6px;padding:1px 6px;font-size:.88em;word-break:break-all}
+footer{margin-top:26px;font-size:.82rem;color:#5f6673}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#243551;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">12/29 고교학점제 특강 · 수업 전 준비</span>
+  <h1>내 태블릿, 준비됐나요? ✅</h1>
+  <p>수업 날 바로 실습할 수 있게 <b>5가지</b>만 미리 확인해요. 10분이면 끝나요.</p>
+  <div class="me"><label>반 <select id="cls"><option value="">선택</option></select></label><label>번호 <select id="num"><option value="">선택</option></select></label></div>
+</div></header>
+
+<main class="wrap">
+  <section class="step" data-k="chrome">
+    <div class="sh"><span class="num">1</span><h2>크롬 설치 · 최신으로 업데이트</h2></div>
+    <p>오늘 실습은 모두 <b>크롬</b>에서 해요. 이미 있어도 스토어에서 <b>‘업데이트’</b>가 보이면 꼭 눌러요. (‘열기’만 보이면 최신이에요)</p>
+    <p class="state" id="cstate"></p>
+    <div class="btns"><a class="b" href="https://apps.apple.com/kr/app/google-chrome/id535886823" target="_blank" rel="noopener">아이패드 · 크롬 설치·업데이트</a><a class="b" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">갤럭시탭 · 크롬 설치·업데이트</a></div>
+    <p class="hint">끝나면 <b>이 페이지를 크롬으로 다시 열어요.</b> 주소: <code id="selfurl"></code> <button type="button" class="b g" data-copy="self" style="padding:5px 10px;font-size:.85rem">주소 복사</button></p>
+    <div class="yn"><button type="button" data-v="1">✓ 크롬 최신이에요</button><button type="button" data-v="0">✕ 안 돼요</button></div>
+    <div class="help">학교 태블릿이라 설치·업데이트가 막혀 있을 수 있어요. 담임 선생님께 “크롬 설치·업데이트가 안 돼요”라고 말해 주세요.</div>
+  </section>
+
+  <section class="step" data-k="login">
+    <div class="sh"><span class="num">2</span><h2>크롬에서 구글 계정 로그인</h2></div>
+    <p>크롬 오른쪽 위 동그란 프로필을 눌러 <b>학교 구글 계정</b>(없으면 내 구글 계정)으로 로그인해요.</p>
+    <div class="btns"><a class="b" href="https://accounts.google.com/" target="_blank" rel="noopener">구글 로그인 열기</a></div>
+    <div class="yn"><button type="button" data-v="1">✓ 로그인했어요</button><button type="button" data-v="0">✕ 안 돼요</button></div>
+    <div class="help">계정이 없거나 비밀번호를 모르면 괜찮아요. <b>수업 때 선생님 계정을 빌려줘요.</b> 3~5번은 건너뛰어도 돼요.</div>
+  </section>
+
+  <section class="step" data-k="gem">
+    <div class="sh"><span class="num">3</span><h2>제미나이 열기</h2></div>
+    <p>열어서 채팅창에 <b>“안녕”</b>을 쳐 보고 <b>답이 오면</b> 성공이에요.</p>
+    <div class="btns"><a class="b" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기</a><button type="button" class="b g" data-copy="https://gemini.google.com/app">주소 복사</button></div>
+    <p class="hint">갤럭시탭에서 <b>앱으로 넘어가면</b>: ‘주소 복사’ → 크롬 <b>＋(새 탭)</b> → 주소창에 붙여넣기.</p>
+    <div class="yn"><button type="button" data-v="1">✓ 답이 와요</button><button type="button" data-v="0">✕ 안 돼요</button></div>
+    <div class="help">“사용할 수 없음 / 관리자에게 문의”가 뜨면 학교 계정에서 꺼져 있는 거예요. 화면을 캡처해 두고 담임 선생님께 알려 주세요. 수업 때 선생님 계정을 빌려줘요.</div>
+  </section>
+
+  <section class="step" data-k="nb">
+    <div class="sh"><span class="num">4</span><h2>제미나이 노트북 · 선생님 노트북 사본 만들기</h2></div>
+    <p>선생님 노트북을 열고 오른쪽 위 <b>‘사본 만들기’(복사)</b>를 눌러요. 수업 날 이 사본으로 바로 시작해요.</p>
+    <div class="btns"><a class="b" href="https://notebook.google.com/notebook/01a81e0f-61ad-42ba-b28d-81954df236c7" target="_blank" rel="noopener">선생님 노트북 열기</a><button type="button" class="b g" data-copy="https://notebook.google.com/notebook/01a81e0f-61ad-42ba-b28d-81954df236c7">주소 복사</button></div>
+    <p class="hint">왼쪽 출처에 <b>편제표 · 자료집 · 연세대 · 이화여대</b> 4개가 보이면 맞아요. 사본 이름 앞에 <b>반-번호</b>를 붙여 두면 찾기 쉬워요.</p>
+    <div class="yn"><button type="button" data-v="1">✓ 사본 만들었어요</button><button type="button" data-v="0">✕ 안 돼요</button></div>
+    <div class="help">“액세스 요청”이 뜨거나 사본 만들기가 없으면 화면을 캡처해서 담임 선생님께 알려 주세요.</div>
+  </section>
+
+  <section class="step" data-k="studio">
+    <div class="sh"><span class="num">5</span><h2>스튜디오 메뉴 확인</h2></div>
+    <p>노트북 사본 오른쪽(태블릿은 위쪽 탭) <b>‘스튜디오’</b>에 <b>사이트 도구 · 인포그래픽 · 만화</b>가 보이는지 봐요. <b>누르지는 않아도 돼요.</b></p>
+    <div class="yn"><button type="button" data-v="1">✓ 다 보여요</button><button type="button" data-v="0">✕ 없는 게 있어요</button></div>
+    <div class="help">크롬을 업데이트하고 새로고침해 보세요. 그래도 없으면 담임 선생님께 “스튜디오에 ○○가 없어요”라고 알려 주세요.</div>
+  </section>
+
+  <div class="res" id="res">위 5가지를 해 보고 ✓ 또는 ✕를 눌러요.</div>
+  <footer>개인정보는 받지 않아요. 반·번호와 확인 결과만 선생님께 전달돼요. · FlowDX 이애진 선생님</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var K='wirye_prep_v1',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  var ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  var chrome=/CriOS/.test(ua)||(/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|Edg\/|OPR|Whale|NAVER|KAKAOTALK|; wv\)|Version\/[\d.]+ Chrome/.test(ua));
+  var self=location.href.split('#')[0];document.getElementById('selfurl').textContent=self;
+  document.getElementById('cstate').innerHTML=chrome?'<span style="color:#1e8e5a">✅ 지금 크롬으로 보고 있어요.</span>':((ios||android)?'<span style="color:#d93025">지금은 크롬이 아니에요. 크롬을 설치·업데이트하고 이 주소를 크롬에서 열어요.</span>':'');
+  var cls=document.getElementById('cls'),num=document.getElementById('num');
+  for(var i=1;i<=12;i++)cls.insertAdjacentHTML('beforeend','<option>'+i+'</option>');
+  for(var j=1;j<=40;j++)num.insertAdjacentHTML('beforeend','<option>'+j+'</option>');
+  var me={};try{me=JSON.parse(localStorage.getItem('wirye_me')||'{}')||{}}catch(e){}
+  cls.value=me.cls||'';num.value=me.num||'';
+  var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
+  function copy(s){function ok(){toast('복사했어요 ✓')}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb();function fb(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}}
+  var names={chrome:'크롬',login:'로그인',gem:'제미나이',nb:'노트북 사본',studio:'스튜디오'};
+  function summary(){return Object.keys(names).map(function(k){return names[k]+(S[k]===1?'✓':S[k]===0?'✕':'-')}).join(' ')}
+  function sync(){
+    if(!window.WFB||!cls.value||!num.value)return;
+    var m=WFB.me();m.cls=cls.value;m.num=num.value;try{localStorage.setItem('wirye_me',JSON.stringify(m))}catch(e){}
+    WFB.setMe(m);WFB.save({memo:'사전 점검: '+summary()});
+  }
+  function draw(){
+    var n=0,no=[];document.querySelectorAll('.step').forEach(function(s){var v=S[s.dataset.k];s.classList.toggle('ok',v===1);s.classList.toggle('no',v===0);if(v===1)n++;if(v===0)no.push(names[s.dataset.k])});
+    var r=document.getElementById('res');
+    if(n===5){r.className='res ok';r.innerHTML='🎉 준비 완료! 12/29 수업 때 만나요.<small>이 화면을 캡처해 두면 좋아요.</small>'}
+    else if(no.length){r.className='res no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+'<small>괜찮아요! 담임 선생님께 알려 주세요. 수업 때 선생님 계정을 빌려줄 수 있어요.</small>'}
+    else{r.className='res';r.innerHTML='위 5가지를 해 보고 ✓ 또는 ✕를 눌러요.'}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.yn button');if(b){var k=b.closest('.step').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}draw();sync();if(!cls.value||!num.value)toast('맨 위에서 반·번호를 골라 주세요');return}
+    var c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy==='self'?self:c.dataset.copy)}
+  });
+  cls.onchange=num.onchange=sync;
+  window.addEventListener('wfb-ready',sync);
+  draw();
+})();
+</script>
+<script type="module" src="fbsync.js"></script>
+</body>
+</html>
