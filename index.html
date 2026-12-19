@@ -104,8 +104,17 @@
   .warn{background:#fff1f0;border-left:4px solid #e05555;border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px;font-size:.92rem;color:#7a2020;}
   .plabel{margin:18px 0 6px;font-weight:600;font-size:.88rem;color:var(--navy);}
   .prompt-box{background:#fff;border:1px solid #d4e2ff;border-radius:14px;padding:16px 92px 16px 18px;font-size:.9rem;color:var(--ink);line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;position:relative;margin:6px 0;}
+  .prompt-box input.blank{font:inherit;color:#d93025;font-weight:700;border:0;border-bottom:2px solid #d93025;background:#fff4f2;border-radius:6px 6px 0 0;padding:2px 8px;margin:0 2px;max-width:100%;outline:none}
+  .prompt-box input.blank:focus{background:#ffe7e3}
+  .prompt-box input.blank::placeholder{color:#e8a39c;font-weight:500}
   .prompt-box .copy{position:absolute;top:10px;right:10px;background:#1967d2;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:34px;font:600 .78rem/1 inherit;cursor:pointer;box-shadow:0 3px 10px rgba(25,103,210,.3);}
   .prompt-box .copy.ok{background:var(--teal);}
+  .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
+  .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
+  .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
+  .exlinks a b{display:inline-block;background:#7b5bd6;color:#fff;border-radius:999px;padding:0 9px;margin-right:6px;font-size:.76rem}
+  .exlinks a:hover{text-decoration:underline}
+  .btnlink.alt{background:#fff;color:#1967d2;border:1.5px solid #1967d2;box-shadow:none}
   .btnlink{display:inline-flex;align-items:center;min-height:44px;margin:10px 10px 4px 0;background:#1967d2;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:0 22px;border-radius:14px;box-shadow:0 4px 14px rgba(60,64,67,.16);}
   .btnlink.ghost{background:#fff;color:#1967d2;border:1px solid #aecbfa;box-shadow:none;}
   .rules{list-style:none;padding:0!important;counter-reset:r;display:grid;gap:8px;}
@@ -250,9 +259,13 @@
 다 답하면 아래 목록에서만 나와 가까운 학과 2개를 골라 이유를 한 줄씩 말해 줘. 딱 맞는 게 없으면 가장 가까운 것을 고르고, 학과 이름에 들어갈 만한 짧은 검색 낱말 2개도 알려 줘(예: 디자인, 게임, 간호처럼). 과목 추천은 하지 마.
 
 
-[목록] 인문: 영어영문, 철학 / 사회: 경영, 심리 / 교육: 국어교육, 수학교육 / 자연: 생명과학, 물리, 화학 / 공학: 기계공학, 컴퓨터공학 / 의약: 약학, 의예 / 예체능: 시각디자인, 음악, 체육</div></div>
+[목록] 인문: 영어영문, 철학 / 사회: 경영, 심리 / 교육: 국어교육, 수학교육 / 자연: 생명과학, 물리, 화학 / 공학: 기계공학, 컴퓨터공학 / 의약: 약학, 의예 / 예체능: 시각디자인, 음악, 체육</div>
+          <div class="exlinks"><span class="exh">실제로 해 본 대화 보기</span>
+            <a href="https://share.gemini.google/BtERJ4HpBgKr" target="_blank" rel="noopener"><b>이과 예시</b> 로봇 만들기 좋아함 → 기계공학 · 컴퓨터공학</a>
+            <a href="https://share.gemini.google/xvtHJPYH4OJs" target="_blank" rel="noopener"><b>문과 예시</b> 친구 고민 듣기·영어 좋아함 → 심리 · 영어영문</a>
+          </div></div>
         <div><p class="plabel">① 제미나이 채팅 — 이미 정했어요</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>나는 고등학교 1학년이고 (          ) 쪽으로 가고 싶어. 이 방향이 나와 맞는지 확인할 수 있게 <b style="color:#d93025">질문을 3개만 해 줘.</b> <b>한 번에 하나씩 묻고, 내 답을 듣고 다음 질문을 해.</b>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>나는 고등학교 1학년이고 <input class="blank" type="text" placeholder="예: 간호, 게임 개발, 경영" aria-label="가고 싶은 방향" size="16"> 쪽으로 가고 싶어. 이 방향이 나와 맞는지 확인할 수 있게 <b style="color:#d93025">질문을 3개만 해 줘.</b> <b>한 번에 하나씩 묻고, 내 답을 듣고 다음 질문을 해.</b>
 
 
 다 답하면 아래 목록에서만 내 희망과 가장 가까운 학과 1개와 비슷한 학과 1개를 골라 주고, 학과 이름에 들어갈 만한 짧은 검색 낱말 2개도 알려 줘(예: 디자인, 게임, 간호처럼). 과목 추천은 하지 마.
@@ -260,12 +273,14 @@
 
 [목록] 인문: 영어영문, 철학 / 사회: 경영, 심리 / 교육: 국어교육, 수학교육 / 자연: 생명과학, 물리, 화학 / 공학: 기계공학, 컴퓨터공학 / 의약: 약학, 의예 / 예체능: 시각디자인, 음악, 체육</div></div>
       </div>
+      <div style="height:4.2em" aria-hidden="true"></div>
       <p class="plabel">② 권장과목 앱에서 확인</p>
       <ol class="rules">
         <li class="key"><span><b>학과별 모아 보기</b>에서 AI가 고른 학과를 눌러요. 막대 위쪽 <b>과목 3개</b>를 적어요.</span></li>
-        <li><span>가고 싶은 학과가 목록에 없으면(예: 간호, 만화·웹툰, 인공지능) AI가 알려 준 <b>검색 낱말</b>을 적어 두었다가 2단계 <b>학과 이름으로 찾기</b>에서 써요.</span></li>
+        <li><span>가고 싶은 학과가 목록에 없으면(예: 간호, 만화·웹툰, 인공지능) AI가 알려 준 <b>검색 낱말</b>로 <b>학과 이름으로 찾기</b>에서 찾아요. 여러 대학에 자주 나온 과목 3개를 적어요.</span></li>
       </ol>
-      <a class="btnlink" href="kcue.html#maj" target="_blank" rel="noopener">🔎 권장과목 앱 — 학과별 모아 보기</a>
+      <a class="btnlink" href="kcue.html#maj" target="_blank" rel="noopener" data-bigurl>🔎 학과별 모아 보기</a><a class="btnlink alt" href="kcue.html#srch" target="_blank" rel="noopener" data-bigurl>🔎 학과 이름으로 찾기</a>
+      <div style="height:4.2em" aria-hidden="true"></div>
       <p class="plabel">③ 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
       <div class="card ocard" id="ocard">
         <div class="ofields me">
@@ -340,10 +355,10 @@
       <p class="plabel">② 내 학과의 권장과목 찾기</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
 1단계 카드: (1단계 ‘카드 복사’로 붙여 넣기)
-관심 있는 대학: (          )
+관심 있는 대학: <input class="blank" type="text" placeholder="예: 인하대, 서울시립대" aria-label="관심 있는 대학" size="18">
 내 희망 학과와 비슷한 학과에 대해 관심 대학이 정한 핵심과목·권장과목을 대학별로 표로 정리해 줘. 1단계 카드의 ‘많이 권장된 과목 3개’가 들어 있는지도 표시해 줘. 여러 대학이 함께 권장한 과목은 따로 모아 줘. 대학이 '핵심과목'과 '권장과목'을 나눠 두었다면 그 구분도 적어 줘. 칸마다 출처 번호를 붙여 줘.</div>
       <p class="plabel">②-1 표가 어려우면 쉬운 말로 풀어 달라고 하기</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>소스의 1부에 있는 (     ) 학과 표를 고등학교 1학년이 이해할 수 있게 쉬운 말로 풀어 줘.
+      <div class="prompt-box"><button class="copy" type="button">복사</button>소스의 1부에 있는 <input class="blank" type="text" placeholder="예: 기계" aria-label="학과" size="8"> 학과 표를 고등학교 1학년이 이해할 수 있게 쉬운 말로 풀어 줘.
 1. 이 표에 실린 대학이 몇 곳인지 세어 줘.
 2. 과목별로 그 과목을 권장한 대학이 몇 곳인지 많은 순서로 정리해 줘.
 3. 대학 이름이 여러 칸에 걸쳐 적힌 경우는 '교과 전체 권장'으로 따로 표시해 줘.
@@ -500,9 +515,10 @@
   tb.addEventListener('click',()=>setT(!document.body.classList.contains('tm')));
   addEventListener('hashchange',()=>{if(location.hash==='#teacher')setT(true)});
 
+  window.pclone=function(pb){const c=pb.cloneNode(true);const src=pb.querySelectorAll('input.blank');c.querySelectorAll('input.blank').forEach((x,i)=>{const v=(src[i].value||'').trim();x.replaceWith(document.createTextNode(v?v:'(          )'));});c.querySelectorAll('button').forEach(x=>x.remove());return c;};
   document.addEventListener('click',e=>{
     const b=e.target.closest('.copy');if(!b)return;
-    const box=b.parentElement.cloneNode(true);box.querySelectorAll('button').forEach(x=>x.remove());
+    const box=pclone(b.parentElement);
     const t=box.textContent.trim();
     const ok=()=>{b.textContent='복사됨!';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1200)};
     const fb=()=>{const r=document.createRange();r.selectNodeContents(b.parentElement);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'};
@@ -585,7 +601,7 @@
     var b=document.createElement('button'); b.type='button'; b.className='copy mycard'; b.textContent='내 카드 넣어 복사'; b.dataset.l=b.textContent;
     b.style.cssText='right:82px;background:#7b4fcf';
     pb.appendChild(b);
-    b.addEventListener('click',function(e){ e.stopPropagation(); var c=pb.cloneNode(true); c.querySelectorAll('button').forEach(function(x){x.remove();}); var t=c.textContent.trim().replace(/1단계 카드:[^\n]*/,'1단계 카드: '+txt().replace('\n',' / ')); copy(t,'내 카드를 넣어 복사했어요 ✓',b); });
+    b.addEventListener('click',function(e){ e.stopPropagation(); var c=pclone(pb); var t=c.textContent.trim().replace(/1단계 카드:[^\n]*/,'1단계 카드: '+txt().replace('\n',' / ')); copy(t,'내 카드를 넣어 복사했어요 ✓',b); });
   });
 })();
 </script>
@@ -607,6 +623,9 @@
   };
   document.getElementById('bvclose').onclick=function(){ WBIG.close(); };
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') WBIG.close(); });
+  document.querySelectorAll('a[data-bigurl]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); src=null; fr.src=a.getAttribute('href'); document.getElementById('bvt').textContent='권장과목 앱'; bv.classList.add('on'); document.body.classList.add('bvopen'); });
+  });
   document.querySelectorAll('a.deckfs[data-big]').forEach(function(a){
     a.addEventListener('click',function(e){ e.preventDefault(); WBIG.open(a.parentNode.querySelector('iframe')); });
   });

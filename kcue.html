@@ -264,5 +264,6 @@ if(!byMaj[curMaj])curMaj='기계공학';
 renderChips();renderMaj();renderRegs();
 (function(){const h=(location.hash||'').slice(1);const b=document.querySelector('.tabs [data-t="'+h+'"]');if(b)b.click();})();
 </script>
+<script>(function(){try{if(window.frameElement&&window.frameElement.dataset.big){var P=window.parent.WBIG;document.querySelectorAll('.nav-l a').forEach(function(a){if(a.getAttribute('href')==='index.html'){a.textContent='✕ 교안으로';a.onclick=function(e){e.preventDefault();P.close();};}else{a.target='_top';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')P.close();});}}catch(e){}})();</script>
 </body>
 </html>
