@@ -375,6 +375,8 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   body.tm .tboard{display:grid !important}
   body.tm .tonly{display:flex}
   body.tm .tonly.tblock{display:block}
+  .nav-links a.tonly{display:none}
+  body.tm .nav-links a.tonly{display:grid}
 </style>
 </head>
 <body>
@@ -383,6 +385,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
   <div class="nav-links" aria-label="단계로 이동">
     <a href="#home" title="홈 · 사전 세팅 · 오늘의 흐름" style="width:auto;padding:0 10px;white-space:nowrap">홈</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
+    <a class="tonly" href="teacher.html" target="_blank" rel="noopener" title="학생 카드 모아 보기" style="width:auto;padding:0 10px;font-size:.72rem;background:linear-gradient(135deg,#f3cf6f,#e9a83a);color:#2a2005">👩‍🏫 학생 카드</a>
     <button class="tbtn qrbtn" type="button" data-qr="site" style="margin-right:6px">📱 QR</button>
     <button class="tbtn" id="tbtn" type="button" aria-pressed="false">강사 모드</button>
   </div>
@@ -510,7 +513,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="ofields">
           <label>희망 학과<input data-k="want" placeholder="예: 컴퓨터공학"></label>
           <label>비슷한 학과<input data-k="near" placeholder="예: 수학교육"></label>
-          <label>검색 낱말<input data-k="kw" placeholder="(선택) 예: 소프트웨어, 데이터"></label>
+          <label>검색 낱말 <small style="color:#80868b;font-weight:600">(선택)</small><input data-k="kw" placeholder="비워도 돼요 · 예: 인공지능"></label>
         </div>
         <div class="obar"><button type="button" class="btnlink" id="ocopy" style="margin:0">카드 복사</button><span class="hint" id="ostat">반·번호를 먼저 적어 주세요.</span></div>
       </div>
@@ -1160,7 +1163,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
     if(!data.want&&!data.subj){ WFB.load().then(function(d){ if(!d) return; ['want','near','kw','subj'].forEach(function(k){ if(d[k]) data[k]=d[k]; }); var mm=me(); ['cls','num','nick'].forEach(function(k){ if(d[k]&&!mm[k]) mm[k]=d[k]; }); try{localStorage.setItem('wirye_me',JSON.stringify(mm));}catch(e){} keep(); fill(); if(window.wiryeSync) wiryeSync(false); }); }
   }
   if(window.WFB) hook(); else window.addEventListener('wfb-ready',hook);
-  function txt(){ var g=function(k){return (data[k]||'').trim()||'(      )';}; return '희망: '+g('want')+' / 비슷한 학과: '+g('near')+' / 검색 낱말: '+g('kw'); }
+  function txt(){ var g=function(k){return (data[k]||'').trim()||'(      )';}; return '희망: '+g('want')+' / 비슷한 학과: '+g('near')+((data.kw||'').trim()?' / 검색 낱말: '+data.kw.trim():''); }
   window.wiryeCard=txt;
   var DEMO={sci:{want:'컴퓨터공학',near:'경영',kw:'데이터, 소프트웨어'},hum:{want:'경영',near:'시각디자인',kw:'지속가능, 마케팅'},nur:{want:'간호',near:'의예, 생명과학',kw:'간호, 보건'}};
   document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ var v=DEMO[b.dataset.demo]; if(!v) return; ins.forEach(function(i){ var k=i.dataset.k; if(k in v){ i.value=v[k]; data[k]=v[k]; } }); keep(); if(window.wiryeSync) wiryeSync(true); st.textContent='시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요.'; }); });
