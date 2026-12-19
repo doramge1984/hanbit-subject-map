@@ -183,6 +183,8 @@
   .deckbox{position:relative;border-radius:16px;overflow:hidden;background:#1d2738;aspect-ratio:16/10;margin:4px 0 0;box-shadow:0 8px 24px rgba(36,53,81,.15)}
   .deckbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .deckfs{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:#1967d2;font-weight:700;font-size:.8rem;border-radius:999px;padding:6px 12px;text-decoration:none;z-index:2}
+  .flowbox{aspect-ratio:16/9.6;background:#fff;border:1px solid #e8eaed}
+  @media(max-width:900px){.flowbox{aspect-ratio:4/5}}
   .tonly{display:none}
   .tboard{display:none !important}
   body.tm .tboard{display:grid !important}
@@ -214,20 +216,10 @@
   <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 3분</span>
   <h2 class="sec">5단계로 내 과목 계획을 완성해요</h2>
   <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
-  <div class="flowmap">
-    <a class="fstep a1" href="#step1"><span class="fnum">1</span><span class="fmeta"><b>학과·계열 정하기</b><span class="ft">메타프롬프트 + 앱</span></span></a>
-    <a class="fstep a2" href="#step2"><span class="fnum">2</span><span class="fmeta"><b>내 대학 확인</b><span class="ft">앱 검색 + 제미나이 노트북</span></span></a>
-    <a class="fstep a3" href="#step3"><span class="fnum">3</span><span class="fmeta"><b>편제표에서 위치 확인</b><span class="ft">과목 지도</span></span></a>
-    <a class="fstep a3" href="#step4"><span class="fnum">4</span><span class="fmeta"><b>우선순위 정하기</b><span class="ft">1·2·3순위</span></span></a>
-    <a class="fstep a4" href="#step5"><span class="fnum">5</span><span class="fmeta"><b>수요조사 준비</b><span class="ft">이유 적고 점검</span></span></a>
+  <div class="deckbox flowbox">
+    <iframe src="flow.html" title="오늘의 흐름" loading="lazy"></iframe>
+    <a class="deckfs" href="flow.html" target="_blank" rel="noopener">⛶ 크게 보기</a>
   </div>
-  <div class="board tboard" aria-label="단계마다 쓰는 도구와 자료">
-    <div class="bcol"><span class="bt">STEP 2 · 제미나이 노트북</span><div class="src new">대교협 권장과목 자료집</div><div class="src new">내 과목 목록</div><p>대학 자료만 넣고 찾은 뒤, 결과를 나만의 소스로 저장해요</p></div>
-    <div class="bcol"><span class="bt">STEP 3 – 4 · 과목 지도</span><div class="src">내 과목 목록</div><div class="src new">우리 학교 편제표</div><p>편제표가 들어 있는 지도에 붙여 넣고 1·2·3순위를 짜요</p></div>
-    <div class="bcol"><span class="bt">STEP 5 · 제미나이 노트북</span><div class="src">내 과목 목록</div><div class="src new">내 1순위 계획</div><p>계획을 붙여 넣고 약점을 찾아 다듬어요</p></div>
-    <div class="bcol"><span class="bt">BONUS</span><div class="src">내 1순위 계획</div><div class="src new">실제 시간표</div><p>시간표가 나오면 블록이 겹치는지 봐요</p></div>
-  </div>
-  <div class="tonly" style="gap:8px;flex-wrap:wrap;margin:12px 0"><a class="btnlink" href="intro.html" target="_blank" rel="noopener" style="margin:0">🖥 도입 슬라이드 열기 (5장)</a><a class="btnlink ghost" href="teacher.html" target="_blank" rel="noopener" style="margin:0">👀 학생 카드 모아 보기</a></div>
   <details class="tip"><summary>강사 메모 · 도입</summary><div class="tip-body">위 두 줄만 말하고 바로 시작해요. 제미나이 노트북은 크롬 등 브라우저로 notebook.google.com에 들어가게 해요(앱은 메모 기능이 빠져 있을 수 있어요). AI는 자료를 읽고 찾는 일, 과목 지도는 규칙(학점·묶음·순서)을 따지는 일을 한다는 점을 짚어 주세요.</div></details>
 </div></section>
 
