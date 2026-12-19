@@ -339,6 +339,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
   <div class="nav-links" aria-label="단계로 이동">
     <a href="#setup" title="사전 세팅" style="width:auto;padding:0 10px;white-space:nowrap">준비</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
+    <button class="tbtn qrbtn" type="button" data-qr="site" style="margin-right:6px">📱 QR</button>
     <button class="tbtn" id="tbtn" type="button" aria-pressed="false">강사 모드</button>
   </div>
 </div></nav>
@@ -896,7 +897,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <p style="margin:0 0 4px;font-weight:800;font-size:.85rem;opacity:.85">끝까지 함께한 여러분에게</p>
         <p style="margin:0 0 10px;font-weight:900;font-size:1.45rem;line-height:1.3">🎁 나의 고교 3년 과목 설계 앱</p>
         <p style="margin:0 0 14px;line-height:1.7;opacity:.92">우리 학교 편제표 + 대교협 자료집 47개 대학 + 연세대·이화여대 + KAIST·사관학교·경찰대 참고 정보.<br>AI가 아니라 <b>원본 자료를 그대로 옮겨</b> 만들었어요. 13개 진로 계열(인문·예체능·전문대 포함)로 바로 시작해요.</p>
-        <a href="gift.html" target="_blank" rel="noopener" style="display:inline-block;background:#f3cf6f;color:#2a2005;font-weight:900;padding:12px 20px;border-radius:14px;text-decoration:none">🎁 선물 앱 열기</a>
+        <a href="gift.html" target="_blank" rel="noopener" style="display:inline-block;background:#f3cf6f;color:#2a2005;font-weight:900;padding:12px 20px;border-radius:14px;text-decoration:none">🎁 선물 앱 열기</a> <button type="button" class="qrbtn" data-qr="gift" style="margin-left:8px;background:#fff;color:#17213b;font-weight:900;padding:12px 16px;border-radius:14px;border:0;cursor:pointer">📱 QR 크게 보기</button>
         <div style="margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px;line-height:1.7">
           <b style="color:#f3cf6f">비교 활동 (2분)</b> · 4단계에서 <b>내가 AI로 만든 앱</b>과 이 선물 앱에 <b>같은 학과·같은 대학</b>을 넣어 보세요. 서로 <b>다른 곳 1개</b>를 찾으면 원본(자료집·편제표)으로 누가 맞는지 확인해요.
         </div>
@@ -1198,5 +1199,17 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
 })();
 </script>
 <script>document.querySelectorAll('.linkcopy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.link,l=b.textContent;function ok(){b.textContent='복사했어요 ✓';setTimeout(function(){b.textContent=l;},1600);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){prompt('링크를 복사해요',t);});}else{prompt('링크를 복사해요',t);}});});</script>
+<div id="qrov" role="dialog" aria-modal="true" aria-label="QR 코드" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,20,40,.92);align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;cursor:pointer">
+  <p id="qrt" style="margin:0;color:#fff;font-size:clamp(1.3rem,3.4vw,2.2rem);font-weight:900;text-align:center"></p>
+  <img id="qri" alt="QR 코드" style="width:min(70vh,82vw);height:auto;background:#fff;border-radius:22px;padding:14px">
+  <p id="qru" style="margin:0;color:#f3cf6f;font-size:clamp(.95rem,2.2vw,1.35rem);font-weight:800;text-align:center;word-break:break-all"></p>
+  <p style="margin:0;color:#cfd5e3;font-size:.9rem">카메라로 찍고 <b>크롬</b>으로 열어요 · 아무 곳이나 누르면 닫혀요</p>
+</div>
+<script>
+(function(){var Q={site:['📱 오늘 웹교안','img/qr/site.png','doramge1984.github.io/hanbit-subject-map'],gift:['🎁 나의 고교 3년 과목 설계 앱','img/qr/gift.png','doramge1984.github.io/hanbit-subject-map/gift.html']};
+var ov=document.getElementById('qrov');
+document.addEventListener('click',function(e){var b=e.target.closest('.qrbtn');if(!b)return;var q=Q[b.dataset.qr];document.getElementById('qrt').textContent=q[0];document.getElementById('qri').src=q[1];document.getElementById('qru').textContent=q[2];ov.style.display='flex'});
+ov.addEventListener('click',function(){ov.style.display='none'});document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.style.display='none'});})();
+</script>
 </body>
 </html>
