@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>위례한빛고 3년 과목 지도</title>
-<meta name="claude:search" content="위례한빛고등학교 2026학년도 입학생 교육과정 편제표로 3년 선택과목을 직접 골라 보는 웹앱입니다. 학기별 학교 지정 과목과 선택 묶음이 지도로 보이고, 과목을 누르면 묶음 개수·학점·이어 듣는 과목을 바로 검사합니다. 노트북LM에서 찾은 핵심·권장과목을 붙여 넣으면 지도에 표시되고, 1·2·3순위 계획을 저장하고 비교하고 복사할 수 있습니다.">
+<meta name="claude:search" content="위례한빛고등학교 2026학년도 입학생 교육과정 편제표로 3년 선택과목을 직접 골라 보는 웹앱입니다. 학기별 학교 지정 과목과 선택 묶음이 지도로 보이고, 과목을 누르면 묶음 개수·학점·이어 듣는 과목을 바로 검사합니다. 제미나이 노트북에서 찾은 핵심·권장과목을 붙여 넣으면 지도에 표시되고, 1·2·3순위 계획을 저장하고 비교하고 복사할 수 있습니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -123,11 +123,11 @@
 
 <div class="top">
   <section class="panel" aria-labelledby="h-paste">
-    <h2 id="h-paste">① 노트북LM에서 찾은 ‘내 과목 목록’ 붙여넣기</h2>
+    <h2 id="h-paste">① 제미나이 노트북에서 찾은 ‘내 과목 목록’ 붙여넣기</h2>
     <div class="row" style="margin-bottom:8px"><input type="text" id="major" placeholder="희망 학과나 계열 (예: 기계공학과, 자연계열)"></div>
-    <textarea id="paste" placeholder="노트북LM 답을 그대로 붙여 넣으세요. ‘핵심’이 들어간 줄의 과목은 핵심과목, 나머지는 권장과목으로 표시해요."></textarea>
+    <textarea id="paste" placeholder="제미나이 노트북 답을 그대로 붙여 넣으세요. ‘핵심’이 들어간 줄의 과목은 핵심과목, 나머지는 권장과목으로 표시해요."></textarea>
     <div class="row" style="margin-top:8px"><button class="btn" id="readBtn" type="button">지도에 표시하기</button><button class="btn ghost" id="clearMk" type="button">표시 지우기</button></div>
-    <p class="hint" id="readMsg">편제표에 있는 과목 이름만 찾아요. 편제표에 없는 과목은 노트북LM 답에서 직접 확인하세요.</p>
+    <p class="hint" id="readMsg">편제표에 있는 과목 이름만 찾아요. 편제표에 없는 과목은 제미나이 노트북 답에서 직접 확인하세요.</p>
   </section>
   <section class="panel" aria-labelledby="h-marks">
     <h2 id="h-marks">② 지도에 표시된 핵심·권장과목</h2>
@@ -142,7 +142,7 @@
   <h2 id="planTitle">1순위 계획</h2>
   <div class="legend">
     <span><i class="lg" style="background:linear-gradient(135deg,#4285f4,#7b8ff0)"></i>내가 고른 과목</span>
-    <span><i class="tag core">핵심</i>·<i class="tag rec">권장</i> 노트북LM에서 찾은 과목</span>
+    <span><i class="tag core">핵심</i>·<i class="tag rec">권장</i> 제미나이 노트북에서 찾은 과목</span>
     <span><i class="lg" style="background:#fffbe6;border:1px solid #f9d97b"></i>노란 표시(편제표 원본)</span>
     <span>★ 융합선택(A~E) · ▲ 교양(P/F)</span>
   </div>
@@ -164,7 +164,7 @@
   <h2 id="h-cmp">⑤ 1·2·3순위 계획 비교</h2>
   <div class="scroll"><table id="cmp"></table></div>
   <div class="row" style="margin-top:12px">
-    <button class="btn" id="copyBtn" type="button">현재 계획 복사 (노트북LM에 붙이기)</button>
+    <button class="btn" id="copyBtn" type="button">현재 계획 복사 (제미나이 노트북에 붙이기)</button>
     <button class="btn ghost" id="dupBtn" type="button">이 계획을 다음 순위로 복사</button>
     <button class="btn ghost" id="printBtn" type="button">인쇄하기</button>
     <button class="btn ghost" id="resetBtn" type="button">이 계획 비우기</button>
@@ -312,7 +312,7 @@ $('major').addEventListener('input',e=>{S.major=e.target.value.trim();renderPlan
 $('paste').addEventListener('input',e=>{S.paste=e.target.value;save();});
 
 $('readBtn').addEventListener('click',()=>{
-  const txt=$('paste').value;if(!txt.trim()){toast('먼저 노트북LM 답을 붙여 넣어 주세요.');return;}
+  const txt=$('paste').value;if(!txt.trim()){toast('먼저 제미나이 노트북 답을 붙여 넣어 주세요.');return;}
   const names=[...ALLOPT].sort((a,b)=>norm(b).length-norm(a).length);
   let ctx='rec',found=0;
   txt.split(/\n/).forEach(line=>{
@@ -336,7 +336,7 @@ const planText=()=>{const p=P(),lines=[`[${['1순위','2순위','3순위'][S.cur
   const ms=chosen(p).filter(c=>p.memo[c]);if(ms.length){lines.push('고른 이유:');ms.forEach(c=>lines.push(`- ${c}: ${p.memo[c]}`));}
   return lines.join('\n');};
 $('copyBtn').addEventListener('click',()=>{const t=planText();
-  try{navigator.clipboard.writeText(t).then(()=>{$('copyMsg').textContent='복사했어요. 노트북LM 채팅에 붙여 넣고 “이 계획의 약점을 찾아 줘”라고 물어보세요.'},()=>{$('copyMsg').textContent=t;})}catch(e){$('copyMsg').textContent=t;}});
+  try{navigator.clipboard.writeText(t).then(()=>{$('copyMsg').textContent='복사했어요. 제미나이 노트북 채팅에 붙여 넣고 “이 계획의 약점을 찾아 줘”라고 물어보세요.'},()=>{$('copyMsg').textContent=t;})}catch(e){$('copyMsg').textContent=t;}});
 $('dupBtn').addEventListener('click',()=>{if(S.cur===2){toast('3순위가 마지막이에요.');return;}S.plans[S.cur+1]=JSON.parse(JSON.stringify(P()));S.cur++;all();toast('복사했어요. 이제 바꿔 가며 다른 조합을 만들어 보세요.');});
 $('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){toast('이 화면에서는 인쇄가 막혀 있어요. 복사해서 써 주세요.')}});
 $('resetBtn').addEventListener('click',()=>{S.plans[S.cur]={sel:{},memo:{}};all();toast('이 계획을 비웠어요.');});
