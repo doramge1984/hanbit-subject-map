@@ -281,7 +281,7 @@
 
 [목록] 인문: 영어영문, 철학 / 사회: 경영, 심리 / 교육: 국어교육, 수학교육 / 자연: 생명과학, 물리, 화학 / 공학: 기계공학, 컴퓨터공학 / 의약: 약학, 의예 / 예체능: 시각디자인, 음악, 체육</div>
           <div class="exlinks"><span class="exh">실제로 해 본 대화 보기</span>
-            <a href="https://share.gemini.google/ewzp0ARb5Yel" target="_blank" rel="noopener"><b>목록에 없는 꿈</b> 간호 → 의예 · 생명과학, 검색 낱말 간호 · 보건</a>
+            <a href="https://share.gemini.google/qjzFYvofUTDr" target="_blank" rel="noopener"><b>목록에 없는 꿈</b> 항상성 단원 · 보건 동아리 CPR → 의예 · 생명과학, 검색 낱말 간호 · 보건</a>
           </div></div>
       </div>
       <div style="height:4.2em" aria-hidden="true"></div>
@@ -331,7 +331,7 @@
       <p><b>AI가 대학 자료집 안에서만 찾아 답하게 하고(RAG), 그 답이 맞는지 내 눈으로 확인해요.</b></p>
       <ol class="rules">
         <li class="key"><span>아래 <b>선생님 노트북</b>을 열어요. 소스는 대교협 자료집 하나예요.</span></li>
-        <li class="key"><span><b>②번 프롬프트</b>로 물어요. AI가 서울·경기·인천 대학 중 내 학과가 실린 대학 3곳을 찾아 핵심·권장과목을 표로 정리해 줘요. 관심 대학이 있으면 적어도 돼요.</span></li>
+        <li class="key"><span><b>아래 프롬프트</b>로 물어요. AI가 서울·경기·인천 대학 중 내 학과가 실린 대학 3곳을 찾아 핵심·권장과목을 표로 정리해 줘요. 관심 대학이 있으면 적어도 돼요.</span></li>
         <li class="key"><span><b>확인해요.</b> AI가 고른 대학 하나를 <a href="kcue.html#srch" target="_blank" rel="noopener" data-bigurl><b>권장과목 앱 · 학과 이름으로 찾기</b></a>에 <i>광운대 컴퓨터</i>처럼 검색해 같은 과목인지 보고, 답의 <b>출처 번호</b>를 눌러 원본 쪽도 봐요. <b>AI 답 → 앱 → 원본</b>, 세 군데가 맞으면 통과예요.</span></li>
       </ol>
       <div class="grid grid-2" style="margin-top:14px">
@@ -364,24 +364,27 @@
           <p class="hint" style="font-size:.78rem;color:#80868b;margin-top:6px">한국대학교육협의회 「2028 모집단위별 반영과목 및 대학별 권장과목 자료집」. 화면에 안 보이면 <a href="https://drive.google.com/file/d/1CQUUy02oMsvwY2cD0Ommmv566p7CvdJF/view" target="_blank" rel="noopener">드라이브에서 보기</a>.</p>
         </div>
       </details>
-      <p class="plabel">① 문서를 제대로 읽었는지 확인</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스가 어떤 자료인지 세 줄로 설명해 줘. 몇 개 대학이 실려 있는지, 권장과목을 정하지 않은 대학은 어디인지도 적어 줘.</div>
-      <p class="plabel">② 내 학과 권장과목 찾기 <span style="font-weight:600;color:#7b5bd6">· RAG: 자료 안에서만 찾게 하기</span></p>
+      
+      <p class="plabel">내 학과 권장과목 찾기 <span style="font-weight:600;color:#7b5bd6">· RAG: 자료 안에서만 찾게 하기</span></p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
 1단계 카드: (1단계 ‘카드 복사’로 붙여 넣기)
 관심 있는 대학: <input class="blank" type="text" placeholder="없으면 비워 둬요" aria-label="관심 있는 대학" size="16" data-empty="없음">
 소스에서 서울·경기·인천 대학 중 내 희망 학과가 실린 대학 3곳을 찾아 줘. 관심 있는 대학을 적었으면 그 대학을 먼저 넣어 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 대학별로 학과 이름·핵심과목·권장과목을 표 하나로 정리하고, 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 표 아래에 여러 대학이 함께 권장한 과목을 따로 모아 줘. 칸마다 출처 번호를 붙여 줘.</div>
-      <p class="plabel">②-1 표가 어려우면 쉬운 말로 풀어 달라고 하기</p>
+      <details class="optbox" style="margin-top:12px"><summary>＋ 시간이 남으면 · 프롬프트 더 해 보기</summary>
+      <p class="plabel">AI가 자료를 제대로 읽었는지 먼저 확인</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스가 어떤 자료인지 세 줄로 설명해 줘. 몇 개 대학이 실려 있는지, 권장과목을 정하지 않은 대학은 어디인지도 적어 줘.</div>
+      <p class="plabel">원본 표가 어려우면 쉬운 말로 풀어 달라고 하기</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>소스의 1부에 있는 <input class="blank" type="text" placeholder="예: 기계" aria-label="학과" size="8"> 학과 표를 고등학교 1학년이 이해할 수 있게 쉬운 말로 풀어 줘.
 1. 이 표에 실린 대학이 몇 곳인지 세어 줘.
 2. 과목별로 그 과목을 권장한 대학이 몇 곳인지 많은 순서로 정리해 줘.
 3. 대학 이름이 여러 칸에 걸쳐 적힌 경우는 '교과 전체 권장'으로 따로 표시해 줘.
 문장마다 출처 번호를 붙여 줘.</div>
+      </details>
       <div class="note"><b>출처 번호를 꼭 눌러 봐요.</b> 한 칸이 여러 칸에 걸친 표는 AI도 잘못 읽을 수 있어요. 숫자 하나를 골라 출처 번호를 누르고, 1단계 ‘원본 자료집 같이 보기’의 같은 쪽과 맞는지 확인해요.</div>
       <div class="note"><b>함께 보기 — 다른 자료가 섞이지 않았나:</b> 선생님이 같은 질문을 소스 없는 제미나이 채팅에 넣어 비교해 보여 줄 거예요. 어느 쪽에 출처 번호가 있는지, 문서에 없는 대학을 물으면 제미나이 노트북이 뭐라고 하는지 봐요.</div>
-      <p class="plabel">③ 결과를 ‘내 과목 목록’ 소스로 저장</p>
+      <p class="plabel">결과를 ‘내 과목 목록’ 소스로 저장</p>
       <ol class="rules">
-        <li>②번 답 아래의 ‘메모에 저장’을 눌러요.</li>
+        <li>표 답 아래의 ‘메모에 저장’을 눌러요.</li>
         <li>오른쪽 스튜디오에서 그 메모를 열고 ‘소스로 변환’을 눌러요.</li>
         <li>왼쪽 소스 목록에서 이름을 ‘내 과목 목록’으로 바꿔요.</li>
         <li>‘소스에 없음’ 줄은 지우지 말고 둬요. 입학처에서 직접 확인할 목록이에요.</li>
@@ -403,7 +406,7 @@
     <div class="m-body">
       <p><b>과목 지도</b>에는 우리 학교 2026학년도 입학생 편제표가 그대로 들어 있어요. 회색은 학교가 정한 과목, 카드 안 과목은 내가 고르는 과목이에요.</p>
       <ol class="rules">
-        <li class="key"><span>제미나이 노트북에서 ②번 답을 <b>복사</b>해요.</span></li>
+        <li class="key"><span>제미나이 노트북에서 2단계 표 답을 <b>복사</b>해요.</span></li>
         <li><span>아래 버튼으로 과목 지도를 열고, ① 칸에 <b>붙여 넣은 뒤 ‘지도에 표시하기’</b>를 눌러요.</span></li>
         <li><span>지도에서 내 권장과목이 <b>몇 학년 몇 학기, 어느 묶음</b>에 있는지 찾아요. 같은 묶음 과목은 같은 시간에 열려서 정해진 개수만 고를 수 있어요.</span></li>
         <li><span>편제표에 없는 과목은 지도에 안 나와요. 4단계의 ‘학교 밖 과목’으로 채울 수 있어요.</span></li>
