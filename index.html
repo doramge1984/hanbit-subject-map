@@ -159,6 +159,12 @@
   button.btnlink{border:0;cursor:pointer;font:inherit}
   .cardlink{display:inline-block;margin-top:8px;font-size:.86rem;font-weight:700;color:#1a73e8;text-decoration:none}
   .cardlink:hover{text-decoration:underline}
+  .cnrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:14px 0}
+  .cnews{display:flex;gap:10px;align-items:center;text-decoration:none;background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:8px 12px 8px 8px;max-width:420px;box-shadow:0 2px 8px rgba(36,53,81,.06)}
+  .cnews img{width:96px;height:96px;border-radius:10px;object-fit:cover;flex:none}
+  .cnews span{font-size:.84rem;color:#3c4043;line-height:1.45}
+  .cnews:hover{border-color:#aecbfa}
+  .cnsrc{flex-basis:100%;margin:0;font-size:.76rem;color:#80868b}
   .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
   .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
@@ -542,6 +548,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <li><span><b>앞 과목(기초 과목)</b>을 챙겨요. 예: 역학과 에너지를 들으려면 2-1 물리학을 먼저 들어요. 신청이 막히진 않지만, 건너뛰면 수업이 어렵고 대학이 볼 때 흐름이 끊겨 보여요.</span></li>
         <li><span>그다음이 <b>권장과목</b>이에요.</span></li>
       </ol>
+      <div class="cnrow"><a class="cnews" href="cardview.html#order" data-bigurl="1"><img src="img/cards/order.jpg" alt="경기도교육청 카드뉴스: 학년 구분 없이 수업할 수 있나요? 과목 간 위계가 있는 과목은 위계를 고려해서 수강 신청해야 해요" loading="lazy"><span>공식 안내: “위계가 있는 과목은 위계를 고려해서 수강 신청해요” · 경기도교육청 카드뉴스</span></a></div>
       <p class="plabel sechead">ToT(생각의 나무): 길을 세 갈래로 나눠 보기 <span style="font-weight:600;color:#7b5bd6">· 선생님 시연 → 시간 되면 같이 해 봐요</span></p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>위 2단계 표 답만 사용해. 2학년 과목을 고르는 길을 세 갈래로 나눠 줘. 대수, 미적분Ⅰ, 확률과 통계처럼 우리 학교가 모두에게 정해 둔 과목은 빼고, 내가 고르는 과목만 다뤄 줘.
 
@@ -579,6 +586,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="card"><span class="kn">3</span><h3>학교 밖 학점 인정 · 이중학점</h3><p>지역 기관이나 대학이 여는 강좌도 학점으로 인정받을 수 있어요.</p><a class="cardlink" href="https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2324895" target="_blank" rel="noopener">경기공유학교 · 고교-대학 학점인정 안내 →</a></div>
         <div class="card"><span class="kn">4</span><h3>온라인 이수</h3><p>출석이 모자라 못 딴 학점은 온라인 학습 플랫폼에서 다시 채워요.</p><a class="cardlink" href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/e2b13ae0-cb1b-49f0-a7d0-9d90c781c606.pdf" target="_blank" rel="noopener">2026 학점 이수 인정 방안 (PDF) →</a></div>
       </div>
+      <div class="cnrow"><a class="cnews" href="cardview.html#joint" data-bigurl="1"><img src="img/cards/joint.jpg" alt="경기도교육청 카드뉴스: 공동교육과정" loading="lazy"><span>공동교육과정</span></a><a class="cnews" href="cardview.html#outside" data-bigurl="1"><img src="img/cards/outside.jpg" alt="경기도교육청 카드뉴스: 학교 밖 교육, 일반계고 3년간 최대 8학점" loading="lazy"><span>학교 밖 교육 · 일반고 3년간 최대 8학점</span></a><p class="cnsrc">경기도교육청 카드뉴스 · 누르면 크게 봐요</p></div>
       <div class="note"><b>신청은 학교를 통해서 해요.</b> 2학년 과목 수요조사 때 담임 선생님이나 교육과정 담당 선생님께 말해요. 대학은 학교에 없어서 못 들은 것과 있었는데 안 들은 것을 다르게 봐요.</div>
       <a class="btnlink ghost" href="https://more.goe.go.kr/hagjeomje/" target="_blank" rel="noopener">경기 고교학점제 지원센터</a>
       <details class="tip"><summary>강사 메모 · 확인용 사이트</summary><div class="tip-body"><ul>
@@ -593,6 +601,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step4">
     <div class="head"><div class="num">4</div><h3>수요조사 준비 — 이유 적고 약점 점검하기 + 레드팀<span class="tmin">7분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
+      <div class="cnrow"><a class="cnews" href="cardview.html#when" data-bigurl="1"><img src="img/cards/when.jpg" alt="경기도교육청 카드뉴스: 과목 선택은 언제 하나요? 5~6월 상담, 7~8월 1차, 9~10월 2차, 이후 최종" loading="lazy"><span>과목 선택은 언제? 5~6월 상담 → 7~8월 1차 → 9~10월 2차 → 최종 · 학교마다 일정이 달라요</span></a><p class="cnsrc">경기도교육청 카드뉴스 · 오늘 만든 계획은 이 과목 선택 때 써요</p></div>
       <ol class="rules">
         <li class="key"><span>과목 지도 ④에 <b>왜 골랐는지</b> 핵심·권장과목부터 한 줄씩 적어요. 이게 나중에 학생부 이야기가 돼요.</span></li>
         <li><span>⑤의 <b>‘현재 계획 복사’</b>를 누르고, 제미나이 노트북 채팅에 붙여 넣은 뒤 아래 프롬프트를 이어서 넣어요.</span></li>
@@ -818,7 +827,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   document.getElementById('bvclose').onclick=function(){ WBIG.close(); };
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') WBIG.close(); });
   document.querySelectorAll('a[data-bigurl]').forEach(function(a){
-    a.addEventListener('click',function(e){ e.preventDefault(); src=a; var h=a.getAttribute('href'); fr.src=h; document.getElementById('bvt').textContent=/map\.html/.test(h)?'3년 과목 지도':'권장과목 앱'; bv.classList.add('on'); document.body.classList.add('bvopen'); });
+    a.addEventListener('click',function(e){ e.preventDefault(); src=a; var h=a.getAttribute('href'); fr.src=h; document.getElementById('bvt').textContent=/map\.html/.test(h)?'3년 과목 지도':(/cardview/.test(h)?'경기도교육청 카드뉴스':'권장과목 앱'); bv.classList.add('on'); document.body.classList.add('bvopen'); });
   });
   document.querySelectorAll('a.deckfs[data-big]').forEach(function(a){
     a.addEventListener('click',function(e){ e.preventDefault(); WBIG.open(a.parentNode.querySelector('iframe')); });
