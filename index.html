@@ -123,6 +123,15 @@
   .steprow li{background:#f6f8fc;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:.95rem;counter-increment:sr}
   .steprow li::before{content:counter(sr);flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
   @media(max-width:700px){.steprow{grid-template-columns:1fr}}
+  .flow3{display:flex;align-items:stretch;gap:6px;margin:10px 0 4px}
+  .flow3 .f3{flex:1;background:linear-gradient(160deg,#ffffff,#f3f0fd);border:1.5px solid #d7cdf4;border-radius:16px;padding:14px 14px 12px;position:relative;box-shadow:0 4px 14px rgba(91,63,181,.08)}
+  .flow3 .f3n{position:absolute;top:-10px;left:12px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+  .flow3 .f3i{font-size:1.6rem;line-height:1}
+  .flow3 h4{margin:6px 0 4px;font-size:1rem;color:#243551}
+  .flow3 p{margin:0;font-size:.86rem;line-height:1.55}
+  .flow3 .f3w{display:inline-block;margin-top:4px;font-size:.78rem;color:#d93025;font-weight:700}
+  .flow3 .f3a{align-self:center;color:#9b72cb;font-weight:800;font-size:1.3rem}
+  @media(max-width:700px){.flow3{flex-direction:column}.flow3 .f3a{transform:rotate(90deg)}}
   .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
   .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
@@ -428,12 +437,14 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <p class="exnote"><b style="color:#d93025">빨간 상자만 보면 돼요.</b> 표1은 대학별 <b>핵심과목·권장과목</b>, 표2는 많이 권장된 <b>과목</b> 순서예요. <b>표2</b>에서 많이 나온 과목이 내 학과의 ‘공통 권장과목’이에요. 대수·미적분Ⅰ·확률과 통계는 우리 학교에서 모두 듣는 과목이라, <b>내가 골라야 할 건 기하·미적분Ⅱ</b> 같은 과목이에요. ‘확인 필요’ 칸은 원본으로 확인해요.</p>
       </div>
       <details class="optbox" style="margin-top:3.2em"><summary>＋ 내 대학이 자료집에 없다면 (연세대·이화여대·전문대 등)</summary>
-      <ol class="rules" style="margin-top:8px">
-        <li><span>그 대학 <b>입학처 누리집</b>에서 ‘전공 연계 권장과목’이나 ‘교과 이수 권장’ 안내를 찾아요. <b>입학처 공식 자료만</b> 써요. 블로그·학원 자료는 안 돼요.</span></li>
-        <li><span>제미나이 노트북 <b>소스 추가</b> → <b>웹사이트</b>(주소 붙여 넣기)나 <b>파일 업로드</b>(PDF)로 넣어요.</span></li>
-        <li><span>오른쪽 ‘대학과 학과 둘 다 정했어요’ 프롬프트를 그대로 써요. AI가 새로 넣은 자료에서 찾아 답해요. 이게 <b>RAG에 내 자료를 더하는 방법</b>이에요.</span></li>
-      </ol>
-      <p class="hint" style="margin:4px 0 0">시간이 걸리니 수업에서는 선생님이 한 번 보여 주고, 해당하는 친구는 집에서 해 봐요.</p>
+      <div class="flow3">
+        <div class="f3"><div class="f3n">1</div><div class="f3i">🏫</div><h4>공식 자료 찾기</h4><p>그 대학 <b>입학처</b>에서 ‘전공 연계 권장과목’ 안내를 찾아요.<br><span class="f3w">블로그·학원 자료 ✕</span></p></div>
+        <div class="f3a">→</div>
+        <div class="f3"><div class="f3n">2</div><div class="f3i">➕</div><h4>노트북에 넣기</h4><p><b>소스 추가</b> → 웹사이트(주소)나 파일 업로드(PDF)</p></div>
+        <div class="f3a">→</div>
+        <div class="f3"><div class="f3n">3</div><div class="f3i">💬</div><h4>같은 프롬프트로 묻기</h4><p>‘대학과 학과 둘 다 정했어요’ 프롬프트 그대로!<br><b>RAG에 내 자료를 더하는 방법</b>이에요.</p></div>
+      </div>
+      <p class="hint" style="margin:8px 0 0">시간이 걸리니 수업에서는 선생님이 한 번 보여 주고, 해당하는 친구는 집에서 해 봐요.</p>
       </details>
 
       <details class="tip"><summary>강사 메모</summary><div class="tip-body"><ul>
