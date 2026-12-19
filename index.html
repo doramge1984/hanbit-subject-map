@@ -139,6 +139,10 @@
   .rankrow input{flex:1;min-width:0;border:1px solid #d2e3fc;border-radius:10px;padding:9px 10px;font:inherit;font-size:.95rem;background:#fff}
   @media(max-width:700px){.rankrow{grid-template-columns:1fr}}
   .subjmap td,.subjmap th{font-size:.86rem;line-height:1.6;vertical-align:top}
+  .ttable{border-collapse:collapse;width:100%;font-size:.8rem;text-align:center}
+  .ttable th,.ttable td{border:1px solid #e3e6ec;padding:5px 4px}
+  .ttable th{background:#f1f3f8}
+  .ttable td.e{color:#bdc1c6}
   .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
   .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
@@ -591,6 +595,36 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 2) 같은 블록에 두 과목이 걸리면 알려 주고, 우선순위(핵심 → 앞 과목 → 권장)가 낮은 쪽을 바꿀 과목으로 제안해 줘.
 3) 마지막으로 요일×교시 표로 내 시간표를 보여 줘.</div>
       <div class="note"><b>같은 블록 = 하나만.</b> 한 블록 안의 과목은 같은 시간에 열려요. 시간표가 이미지라면 한 과목이라도 원본과 눈으로 맞춰 봐요.</div>
+    </div>
+  </div>
+  <div class="exshot" style="margin-top:3em"><div class="exh">가상 예시로 돌려 본 결과 <span>· 실제 시간표가 아니에요 · 편제표 2-1 묶음으로 만든 연습용 (40초)</span></div>
+    <div class="grid grid-2" style="gap:14px;align-items:start">
+      <div><p class="plabel" style="margin-top:0">① 노트북에 넣은 가상 블록 시간표 <span style="font-weight:500;color:#80868b">(소스 추가 → 복사된 텍스트)</span></p>
+        <div class="prompt-box" style="font-size:.84rem"><button class="copy" type="button">복사</button>[가상 예시 · 실제 시간표 아님] 위례한빛고 2학년 1학기 선택과목 블록 시간표
+
+블록마다 한 과목만 들을 수 있어요. 같은 블록의 과목은 같은 시간에 열려요.
+
+A블록 (월 3교시, 수 5교시, 금 2교시): 물리학, 윤리와 사상, 인공지능 기초
+B블록 (화 4교시, 목 2교시, 금 5교시): 화학, 한국지리탐구, 로봇과 공학세계
+C블록 (월 6교시, 수 2교시, 목 5교시): 생명과학, 세계사
+D블록 (화 1교시, 목 6교시, 금 3교시): 지구과학, 법과 사회
+E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
+
+학교 지정 과목(모두 수강): 문학, 대수, 영어Ⅰ, 스포츠 생활1</div>
+        <p class="plabel">② 함께 붙인 내 1순위 계획</p>
+        <div class="prompt-box" style="font-size:.84rem"><button class="copy" type="button">복사</button>[1순위 과목 계획] 희망: 컴퓨터공학
+2-1 학교 지정: 문학, 대수, 영어Ⅰ, 스포츠 생활1
+2-1 내가 고른 과목: 물리학, 화학, 생명과학, 인공지능 기초, 일본어</div></div>
+      <div><p class="plabel" style="margin-top:0">③ 제미나이 노트북의 답 (요약)</p>
+        <div class="card" style="padding:14px 16px;font-size:.88rem;line-height:1.65">
+          <p style="margin:0 0 6px"><b>1) 블록 위치</b> 물리학 A · <b style="color:#d93025">인공지능 기초 A</b> · 화학 B · 생명과학 C · 일본어 E</p>
+          <p style="margin:0 0 6px"><b>2) 겹침 발견!</b> <b style="color:#d93025">A블록에 물리학과 인공지능 기초</b>가 같이 걸려요. 물리학이 앞 과목이라 인공지능 기초를 바꾸고, 비어 있는 <b>D블록의 지구과학</b>을 제안했어요.</p>
+          <p style="margin:0 0 8px"><b>3) 요일×교시 표</b></p>
+          <div class="scroll"><table class="ttable"><tr><th>교시</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr><tr><td>1교시</td><td class="e">·</td><td>지구과학 D</td><td class="e">·</td><td class="e">·</td><td class="e">·</td></tr><tr><td>2교시</td><td class="e">·</td><td class="e">·</td><td>생명과학 C</td><td>화학 B</td><td>물리학 A</td></tr><tr><td>3교시</td><td>물리학 A</td><td>일본어 E</td><td class="e">·</td><td>일본어 E</td><td>지구과학 D</td></tr><tr><td>4교시</td><td class="e">·</td><td>화학 B</td><td class="e">·</td><td class="e">·</td><td class="e">·</td></tr><tr><td>5교시</td><td class="e">·</td><td class="e">·</td><td>물리학 A</td><td>생명과학 C</td><td>화학 B</td></tr><tr><td>6교시</td><td>생명과학 C</td><td class="e">·</td><td class="e">·</td><td>지구과학 D</td><td>일본어 E</td></tr></table></div>
+          <p class="hint" style="margin:8px 0 0">· 칸은 학교 지정 과목 시간이에요. 표의 요일·교시는 가상 시간표와 모두 맞았어요.</p>
+        </div>
+        <div class="note" style="margin-top:10px"><b>AI는 제안, 결정은 나.</b> 컴퓨터공학이면 인공지능 기초가 더 중요할 수도 있어요. 그럴 땐 물리학을 2순위 계획이나 공동교육과정으로 채울지 담임 선생님과 상의해요.</div>
+      </div>
     </div>
   </div>
   <div class="why-box" style="margin-top:34px">
