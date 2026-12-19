@@ -1213,7 +1213,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
     var h=a.getAttribute('href'); if(!HOST.test(h)) return;
-    if(android){ e.preventDefault(); location.href=toChrome(h); return; }  /* 안드로이드: 크롬 안에서도 제미나이·노트북 앱 대신 크롬 탭으로 */
+    if(android){ e.preventDefault(); var g=new URL('go.html?u='+encodeURIComponent(h),location.href).href; if(chrome){ window.open(g,'_blank'); } else { location.href=toChrome(g); } return; }  /* 안드로이드: 앱 대신 크롬 탭으로(go.html이 잠시 뒤 이동) */
     if(chrome||!ios) return;
     e.preventDefault(); go(h);
   },true);
