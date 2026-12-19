@@ -373,6 +373,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
           </div></div>
       </div>
       <div style="height:4.2em" aria-hidden="true"></div>
+      <p class="hint" style="margin:10px 0 0">🔒 <b>개인정보는 넣지 않아요.</b> 이름·점수 대신 과목 이름과 활동만 적어요. 오늘 카드도 반·번호·닉네임만 받아요.</p>
       <p class="plabel sechead">② 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
 
       <div class="tonly demorow"><span>강사 시연 · 예시 카드 넣기</span><button type="button" data-demo="sci">이과 · 컴퓨터공학</button><button type="button" data-demo="hum">문과 · 경영</button><button type="button" data-demo="nur">간호</button><button type="button" id="democlear" class="dc">비우기</button></div>
@@ -401,7 +402,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </details>
       <div style="height:3.2em" aria-hidden="true"></div>
 
-      <details class="tip"><summary>강사 메모</summary><div class="tip-body">메타프롬프트 설명은 한 문장이면 충분해요: “질문을 잘 만드는 대신, AI에게 나한테 질문하라고 시키는 것도 기법이에요.” 목록을 주는 건 4단계에서 이름 붙일 ‘근거 제한’의 첫 예시예요. 과목 추천을 막아 둔 이유는, 대학별 과목은 2단계에서 자료로만 찾기 때문이에요.<br><br>질문 3개에 답하는 데 4~5분(12/19 실험: 제미나이 답 한 번에 15~25초, 아이 입력 포함), 카드 1분이에요. 앱 미리 보기는 시간이 남는 학생만 해요. 제미나이가 예시 답 버튼을 보여 주면 눌러도 된다고 알려 주세요. 늦는 학생은 질문 수를 줄이게 해요.<br><br>강사 화면용 요약표(대교협 자료집 1부를 직접 센 값, 같은 대학의 여러 모집단위는 1곳으로 셈):</div></details>
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body">메타프롬프트 설명은 한 문장이면 충분해요: “질문을 잘 만드는 대신, AI에게 나한테 질문하라고 시키는 것도 기법이에요.” 교안의 두 유형과 이어서: “메타프롬프트는 ‘하나씩 묻기(문진형)’와 ‘보기 중에 고르기(설문지형)’가 있는데, 오늘 프롬프트는 둘을 합쳐 질문은 하나씩, 답은 ①②③ 중에 고를 수 있게 했어요.” 목록을 주는 건 4단계에서 이름 붙일 ‘근거 제한’의 첫 예시예요. 과목 추천을 막아 둔 이유는, 대학별 과목은 2단계에서 자료로만 찾기 때문이에요.<br><br>질문 3개에 답하는 데 4~5분(12/19 실험: 제미나이 답 한 번에 15~25초, 아이 입력 포함), 카드 1분이에요. 앱 미리 보기는 시간이 남는 학생만 해요. 제미나이가 예시 답 버튼을 보여 주면 눌러도 된다고 알려 주세요. 늦는 학생은 질문 수를 줄이게 해요.<br><br>강사 화면용 요약표(대교협 자료집 1부를 직접 센 값, 같은 대학의 여러 모집단위는 1곳으로 셈):</div></details>
       <details class="tip"><summary>강사 화면용 · 학과별 권장과목 요약표</summary><div class="tip-body"><div class="card" style="margin-top:12px">
         <h3>학과별 권장과목 — 몇 개 대학이 권장했나</h3>
         <div class="scroll"><table class="stack">
@@ -468,7 +469,11 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 [표1] 대학 | 학과 | 핵심과목 | 권장과목 | 비고 — 대학마다 한 줄씩
 [표2] 과목 | 권장한 대학 수 | 대학 이름 — 관심 대학이 2곳 이상일 때만, 많은 순서로
 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 소스에 없는 대학이나 학과는 표에 넣지 말고, 표 아래에 '자료집에 없음: 대학 이름'으로만 적어 줘. 칸마다 출처 번호를 붙여 줘. 표가 헷갈려서 확실하지 않은 칸은 '확인 필요'라고 적어 줘.</div></div></div>
-      <div class="exshot"><div class="exh">실제로 이렇게 나와요 <span>· 컴퓨터공학으로 돌려 본 결과 (50초) · 안에서 스크롤해요</span></div>
+            <details class="optbox" style="margin:1.6em 0 0"><summary>＋ 한 줄 더 · 꼭 확인할 칸만 골라 달라고 하기</summary>
+        <p class="hint" style="margin:8px 0 6px">표가 길면 다 확인하기 어려워요. AI에게 <b>틀리면 큰일 나는 칸</b>만 골라 달라고 해요.</p>
+        <div class="prompt-box"><button class="copy" type="button">복사</button>방금 표에서 대학 이름, 과목 이름, 핵심/권장 구분처럼 틀리면 안 되는 칸만 골라 줘. 칸마다 출처 번호를 붙이고, 원본에서 바로 확인할 수 있게 자료집의 어느 표(1부/2부)인지 적어 줘.</div>
+      </details>
+<div class="exshot"><div class="exh">실제로 이렇게 나와요 <span>· 컴퓨터공학으로 돌려 본 결과 (50초) · 안에서 스크롤해요</span></div>
         <div class="exscroll"><img src="img/step2-example.jpg?v=2" alt="제미나이 노트북 답: 표1 대학별 핵심·권장과목 5곳, 나머지 7곳 이름, 표2 과목별 권장 대학 수(기하 8곳, 미적분Ⅱ 7곳 등)" loading="lazy"></div>
         <p class="exnote"><b style="color:#d93025">빨간 상자만 보면 돼요.</b> 표1은 대학별 <b>핵심과목·권장과목</b>, 표2는 많이 권장된 <b>과목</b> 순서예요. <b>표2</b>에서 많이 나온 과목이 내 학과의 ‘공통 권장과목’이에요. 대수·미적분Ⅰ·확률과 통계는 우리 학교에서 모두 듣는 과목이라, <b>내가 골라야 할 건 기하·미적분Ⅱ</b> 같은 과목이에요. ‘확인 필요’ 칸은 원본으로 확인해요.</p>
       </div>
@@ -521,6 +526,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </details>
 
       <details class="tip"><summary>강사 메모</summary><div class="tip-body"><ul>
+        <li>RAG 한 줄 설명: “AI에게 <b>모른다고 말할 권리</b>를 주고, 자료라는 <b>울타리</b> 안에서만 답하게 하는 게 RAG예요.” (교안 ‘Grounding &amp; RAG’ 슬라이드와 같은 말)</li>
         <li>AI 답에 ‘구분 없음·빈칸’이 나와 질문이 생기면 <a href="intro.html#6" target="_blank" rel="noopener">도입 PPT 6장(표 읽기)</a>을 열어 보여 줘요.</li>
         <li>AI 답을 확인하는 장면에서 <a href="intro.html#7" target="_blank" rel="noopener">도입 PPT 7장(막아 주는 것·못 막는 것)</a>을 띄우고 이렇게 말해요: “AI가 자료 안에서만 답해도 표를 잘못 읽을 수 있어요. 그래서 오늘 출처 번호를 꼭 눌러 보는 거예요. 내 진로를 정하는 근거는 마지막에 내 눈으로 확인해요.”</li>
         <li>비교 시연(2분): 강사 화면에서 제미나이 노트북과 소스 없는 제미나이에 같은 질문 “(대학) (학과)에 가려면 고등학교에서 어떤 과목을 들어야 해?”를 넣어 보여 줘요.</li>
@@ -537,6 +543,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <div class="head"><div class="num">3</div><h3>권장과목, 언제 들을까? + 편제표 RAG<span class="tmin">14분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <p><b>2단계에서 찾은 권장과목, 우리 학교에서는 언제 들을 수 있을까요?</b> 노트북에 편제표를 넣고 묻고, 과목 지도에서 확인한 뒤 1·2·3순위 계획을 짜요.</p>
+      <div class="exshot" style="margin:0 0 1.4em"><div class="exh">1분 실험 · AI는 우리 학교 편제표를 알까? <span>· 제미나이 채팅(자료 없이)에 넣어 봐요</span></div>
+        <div class="prompt-box"><button class="copy" type="button">복사</button>위례한빛고등학교 2026학년도 입학생의 3학년 2학기 선택과목 목록을 정확히 알려 줘.</div>
+        <p class="exnote"><b>12/19 실제 결과:</b> “공개된 자료로는 정확하게 확인할 수 없어요. 편제표 파일을 올려 주시면 정리해 드릴게요.” 👉 <b>AI는 우리 학교 편제표를 몰라요.</b> 계정이나 모델에 따라 그럴듯한 과목을 지어내기도 해요. 그래서 지금부터 <b>편제표를 넣어 줘요.</b></p></div>
       <ol class="steprow"><li><span>노트북에 <b>편제표</b> 넣기</span></li><li><span><b>언제·어느 묶음</b>인지 묻기</span></li><li><span><b>과목 지도</b>에서 확인하고 1·2·3순위 짜기</span></li></ol>
       <p class="plabel sechead">① 노트북에 편제표 넣기 <span style="font-weight:600;color:#7b5bd6">· 자료가 두 개가 되면 AI가 둘을 함께 봐요</span></p>
       <div class="grid grid-2" style="gap:12px;margin:10px 0 12px">
@@ -544,8 +553,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
           <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">직접 만든 노트북이면</h3><p style="margin:0 0 8px;font-size:.88rem"><b>소스 추가 → Google Drive</b>를 누르고, 맨 위 검색창에 <b>‘편제표 링크 복사’로 복사한 링크를 붙여 넣어요.</b> 안 되면 ‘편제표 받기’로 내려받아 <b>파일 업로드</b>로 올려요. (30초쯤 걸려요)</p><div class="btnrow3"><button type="button" class="btnlink ghost linkcopy" data-link="https://drive.google.com/file/d/1N03Ox2uHy6uiz6nl_XME5zP_CA8T-EVJ/view">편제표 링크 복사</button><a class="btnlink" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 받기 (PDF)</a></div></div>
         </div>
       <div style="height:2.4em" aria-hidden="true"></div>
-      <p class="plabel sechead">② 내 권장과목, 언제 열릴까? <span style="font-weight:600;color:#7b5bd6">· 편제표 RAG: 2단계와 같은 채팅에 이어서</span></p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해. 소스에서 확실하지 않으면 추측하지 말고 '확인 필요'라고 적어 줘.
+      <p class="plabel sechead">② 내 권장과목, 언제 열릴까? <span style="font-weight:600;color:#7b5bd6">· 편제표 RAG + CoT: 생각할 단계를 1) 2) 3)으로 정해 줘요</span></p>
+      <p class="hint" style="margin:0 0 8px">2단계와 <b>같은 채팅</b>에 이어서 넣어요.</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해. 소스에서 확실하지 않으면 추측하지 말고 '확인 필요', 편제표에 없는 과목은 '편제표에 없음'이라고 적어 줘.
 내 권장과목: <input class="blank" type="text" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22" data-rankall="1">
 
 1) 과목마다 우리 학교에서 언제 열리는지 표로 정리해 줘.
@@ -560,7 +570,12 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <tr><td><b>2-2</b></td><td>기하 <span style="color:#80868b">(4개 중 1자리)</span></td><td>역학과 에너지, 물질과 에너지, 세포와 물질대사, 지구시스템 과학, 정치, 데이터 과학 등</td></tr>
         <tr><td><b>3-1</b></td><td>미적분Ⅱ <span style="color:#80868b">(1개만)</span></td><td>주제탐구독서, 심화영어독해와작문 <b style="color:#d93025">‘확인 필요’</b></td></tr></table></div>
         <p class="exnote"><b>AI가 잘한 것:</b> 학기와 묶음을 편제표대로 정확히 찾았고, “다섯 과목 모두 한 학기에만 열려서 그 학기에 신청해야 해요”라고 짚었어요. <b>AI가 헷갈린 것:</b> 3-1 묶음은 ‘확인 필요’라고 했어요. 이런 칸은 <b>과목 지도에서 내 눈으로 확인</b>해요. (실제로 미적분Ⅱ·주제탐구독서·심화영어독해와작문은 셋 중 하나예요.)</p></div>
+      <p class="plabel" style="margin-top:1.4em">한 줄 더 · AI가 스스로 점검하게 하기 <span style="font-weight:600;color:#7b5bd6">· 답이 나온 바로 다음에</span></p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>방금 네 답을 다시 점검해 줘. ① 편제표에 없는 과목 ② 고르는 개수 ③ 묶음 ④ 앞 과목 순서 ⑤ 대학 권장과목, 이 다섯 가지 중 틀렸거나 확실하지 않은 곳을 표시하고 고쳐 줘. 문제가 없으면 '문제 없음'이라고 해 줘.</div>
+      <p class="hint" style="margin:6px 0 1em">12/19 실험: AI가 3-1 묶음을 “셋 중 하나”로 스스로 확정했고, “화학·인공지능 기초는 2단계 표의 권장과목이 아니에요”라고 짚었어요. 그래도 <b>마지막 확인은 과목 지도</b>로 해요.</p>
       <details class="tip"><summary>강사 메모 · 편제표 RAG</summary><div class="tip-body"><ul>
+        <li>이 프롬프트의 1) 2) 3)은 <b>CoT(생각의 사슬, 추론 단계 직접 지정)</b>예요. 교안 ‘기법② CoT’ 슬라이드와 연결해서 “생각할 단계를 내가 정해 주면 원하는 모양의 답이 나와요”라고 짚어요.</li>
+        <li>도입 실험은 강사 화면에서 1분. 학생 계정에선 지어낼 수도 있으니 “우리 학교 걸 진짜 알고 답했을까?” 물어보면 돼요.</li>
         <li>2단계와 같은 채팅에서 이어 가야 ‘위 2단계 표 답’이 통해요. 내 권장과목 칸은 2단계 1·2·3순위를 적었으면 자동으로 채워져요.</li>
         <li>짚을 말: “자료가 하나 더 생기면 AI가 둘을 함께 봐요. 대학 자료(무엇을) + 우리 학교 편제표(언제)를 합치는 게 오늘의 RAG 2탄이에요.”</li>
         <li>노트북 답을 기다리는 동안 과목 지도를 먼저 열어 두게 하면 시간이 절약돼요. 답이 나오면 지도에서 같은지 비교해요.</li>
@@ -579,21 +594,59 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </ol>
       <div class="cnrow"><a class="cnews" href="cardview.html#order" data-bigurl="1"><img src="img/cards/order.jpg" alt="경기도교육청 카드뉴스: 학년 구분 없이 수업할 수 있나요? 과목 간 위계가 있는 과목은 위계를 고려해서 수강 신청해야 해요" loading="lazy"><span>공식 안내: “위계가 있는 과목은 위계를 고려해서 수강 신청해요” · 경기도교육청 카드뉴스</span></a></div>
       <div class="note"><b>1·2·3순위 만들기:</b> 기준 세 줄대로 과목 지도에서 <b>1순위</b>를 다 고르고, 지도 ⑤의 ‘이 계획을 다음 순위로 복사’로 <b>2·3순위</b>를 만들어 한두 과목씩 바꿔요. 학점·묶음 개수·빠진 앞 과목은 지도가 자동으로 알려 줘요. 최종 선택은 내가 해요.</div>
-      <details class="optbox" style="margin-top:2.4em"><summary>＋ 진로가 아직 흔들린다면 · ToT(생각의 나무)로 세 갈래 계획 보기</summary>
-      <p class="hint" style="margin:8px 0 10px">과목 지도를 다 채우고도 고민될 때 해 봐요. 정답 하나 대신 <b>길을 세 갈래</b>로 펼쳐 보고 내가 골라요.</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>위 2단계 표 답만 사용해. 2학년 과목을 고르는 길을 세 갈래로 나눠 줘. 대수, 미적분Ⅰ, 확률과 통계처럼 우리 학교가 모두에게 정해 둔 과목은 빼고, 내가 고르는 과목만 다뤄 줘.
+      <details class="optbox" style="margin-top:2.4em"><summary>＋ 더 해 볼 기법 · ToT(세 갈래 · 두 과목 비교) · 퓨샷(과목 카드)</summary>
+      <p class="hint" style="margin:10px 0 4px">수업에서는 선생님이 하나만 시연하고, 고민이 남은 친구는 자기에게 맞는 걸 골라 해 봐요. 모두 <b>2단계·3단계와 같은 채팅</b>에서 이어서 넣어요.</p>
 
-갈래 A: 대학이 정한 <b>핵심과목</b>을 가장 먼저
-갈래 B: <b>앞 과목</b>부터 차근차근 이어지게
-갈래 C: <b>내가 좋아하는 과목</b>을 가장 먼저
+      <p class="plabel sechead">ToT ① 세 갈래 계획 <span style="font-weight:600;color:#7b5bd6">· 진로가 아직 흔들릴 때</span></p>
+      <p class="hint" style="margin:0 0 6px">사용 타이밍: 정답이 하나가 아니고, 여러 선택지 사이에서 가지치기가 필요할 때</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해. 대수·미적분Ⅰ처럼 모두 듣는 과목은 빼고, 내가 고르는 2학년 과목만 다뤄 줘. 2-1은 탐구·정보 10과목 중 4개, 2-2는 수학·탐구·정보 11과목 중 4개를 골라.
+내 희망: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 비슷한 학과: <input class="blank" type="text" data-card="near" data-empty="없음" placeholder="예: 경영" aria-label="비슷한 학과" size="10"> / 좋아하는 과목: <input class="blank" type="text" placeholder="예: 정보, 사회" aria-label="좋아하는 과목" size="12">
 
-갈래마다 먼저 고를 과목 3개와 좋은 점·아쉬운 점을 한 줄씩 적어 줘. 마지막에 세 갈래를 비교해서 나에게 가장 맞는 갈래 하나를 골라 이유를 말해 줘.</div>
-      <p class="plabel" style="margin-top:22px">프롬프트를 넣고 나서 · ToT 설명 웹PPT <span style="font-weight:600;color:#7b5bd6">· 실제 결과로 설명해요</span></p>
+2학년 과목 계획을 서로 다른 세 갈래로 짜 줘.
+갈래 A <b>꿈 확정형</b>: 희망 학과에 가장 맞게
+갈래 B <b>문 열어 두기형</b>: 비슷한 학과로 바꿔도 괜찮게
+갈래 C <b>좋아하는 과목형</b>: 내가 좋아하는 과목을 지키면서
+
+아래 표 하나로만 답해 줘. 쉬운 말로, 칸마다 짧게.
+[표] 갈래 | 2-1 (4개) | 2-2 (4개) | 좋은 점 | 아쉬운 점
+표 아래에는 추천하지 말고, 내가 갈래를 고를 수 있게 나에게 질문 2개만 해 줘.</div>
+      <div class="exshot" style="margin-top:1em"><div class="exh">실제로 이렇게 나와요 <span>· 컴퓨터공학 / 경영 / 정보·사회 (40초)</span></div>
+        <div class="scroll"><table class="ttable" style="font-size:.82rem;text-align:left"><tr><th style="white-space:nowrap">갈래</th><th>2-1</th><th>2-2</th><th>아쉬운 점</th></tr>
+        <tr><td><b>A 꿈 확정</b></td><td>물리학, 화학, 인공지능 기초, 로봇과 공학세계</td><td>기하, 역학과 에너지, 물질과 에너지, 데이터 과학</td><td>사회 과목이 없어 경영으로 바꾸기 어려움</td></tr>
+        <tr><td><b>B 문 열어 두기</b></td><td>물리학, 법과 사회, 한국지리탐구, 인공지능 기초</td><td>기하, 역학과 에너지, 정치, 데이터 과학</td><td>과학 심화를 덜 들어 공대 집중도는 낮음</td></tr>
+        <tr><td><b>C 좋아하는 과목</b></td><td>인공지능 기초, 법과 사회, 한국지리탐구, 윤리와 사상</td><td>데이터 과학, 정치, 현대사회와 윤리, 기하</td><td>물리학이 빠져 공대 기준엔 불리함</td></tr></table></div>
+        <p class="exnote">AI의 질문: “컴퓨터공학으로 거의 정해졌나요, 경영 가능성도 열어 두고 싶나요?” “과학 과목을 2학년에 듣는 게 부담되지 않나요?” 👉 <b>대답하면서 내가 갈래를 골라요.</b> 고른 갈래는 과목 지도 1순위, 나머지는 2·3순위로 옮겨요.</p></div>
+
+      <p class="plabel sechead">ToT ② 두 과목 비교 <span style="font-weight:600;color:#7b5bd6">· 같은 묶음에서 하나를 못 고를 때</span></p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해.
+2-2에서 <input class="blank" type="text" value="역학과 에너지" aria-label="과목 1" size="10">와 <input class="blank" type="text" value="데이터 과학" aria-label="과목 2" size="10"> 중 하나를 두고 고민 중이야.
+둘 중 하나를 골랐을 때의 길을 나눠서, 아래 기준 3가지로 비교표를 만들어 줘.
+[표] 기준 | 첫째 과목을 고르면 | 둘째 과목을 고르면
+기준: 대학 권장 여부 / 앞 과목과 이어지는지 / 3학년에 이어지는 과목
+표 아래에는 추천하지 말고, 내가 고를 수 있게 질문 1개만 해 줘.</div>
+      <p class="hint" style="margin:6px 0 0">12/19 실험: 역학과 에너지는 “2-1 물리학 → 3-1 전자기와 양자”로, 데이터 과학은 “2-1 인공지능 기초 → 3-2 정보과학·인공지능수학”으로 이어진다고 정리했어요. 마지막 질문: “대학 권장과목을 맞추는 쪽과 정보·데이터 흐름을 잇는 쪽 중 어디가 더 끌리나요?”</p>
+
+      <p class="plabel sechead">퓨샷 · 과목 카드 만들기 <span style="font-weight:600;color:#7b5bd6">· 이 과목이 뭘 배우는지 모를 때</span></p>
+      <p class="hint" style="margin:0 0 6px">설명 대신 <b>예시 하나</b>를 보여 주면 AI가 같은 모양으로 만들어요.</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>아래 [예시]의 양식과 말투를 그대로 따라서 <input class="blank" type="text" data-rankall="1" placeholder="예: 물리학, 데이터 과학, 미적분Ⅱ" aria-label="정리할 과목" size="24">를 하나씩 정리해 줘.
+‘언제’는 편제표에서, ‘이어지는 학과’는 자료집에서 찾아 줘. ‘한 줄 소개’와 ‘던져 볼 질문’은 소스에 없으니 네가 고등학생이 알기 쉽게 써 주고, 끝에 (AI 설명)이라고 표시해 줘.
+[예시]
+■ 과목명: 기하
+- 언제: 2학년 2학기, 11과목 중 4개 고르는 묶음
+- 한 줄 소개: 도형과 공간을 좌표와 벡터로 다루는 과목 (AI 설명)
+- 이어지는 학과: 컴퓨터공학, 기계공학, 건축학 (자료집에서 권장한 학과)
+- 수업에서 던져 볼 질문: 게임 속 3D 캐릭터는 어떻게 움직일까? (AI 설명)</div>
+      <p class="hint" style="margin:6px 0 0">12/19 실험: 처음엔 “편제표 소스만 사용해”로 했더니 소개·질문이 전부 ‘확인 필요’로 나왔어요. 편제표엔 과목 설명이 없으니까요. 그래서 <b>자료에서 찾을 것과 AI가 쓸 것을 나누고, AI가 쓴 건 표시</b>하게 했어요. 이것도 RAG의 울타리예요.</p>
+
+      <p class="plabel" style="margin-top:1.6em">ToT 설명 웹PPT <span style="font-weight:600;color:#7b5bd6">· 시연할 때 띄워요</span></p>
       <div class="deckbox">
         <iframe src="tot.html" title="ToT 생각의 나무 웹PPT" loading="lazy"></iframe>
       </div>
-      <div style="height:1.6em" aria-hidden="true"></div>
-            <details class="tip"><summary>강사 메모 · ToT 시연</summary>강사 화면에서 미리 만든 2단계 표 답(예: 기계공학)으로 한 번 돌려 보여 줘요(1~2분). 짚을 말: “한 번에 정답을 묻지 않고, 길을 여러 갈래로 펼쳐 놓고 비교하게 하는 게 ToT예요. 고르는 건 나예요.” 학생은 지도 작업을 먼저 하고, 2분 이상 남을 때만 프롬프트를 해 봐요. 시연 때 짚을 점: AI는 우리 학교 편제표를 몰라서, 학교가 모두에게 정해 둔 과목(대수·미적분Ⅰ)까지 “먼저 고를 과목”으로 넣기도 해요. 그래서 프롬프트에 빼라고 적었고, 최종 확인은 과목 지도가 해요. (12/19 실험: 노트북 답 약 40초)</details>
+      <details class="tip"><summary>강사 메모 · 더 해 볼 기법</summary><div class="tip-body"><ul>
+        <li>교안의 ToT 예시(학술·메이커·활동가 / 전략 비교 / 물리학Ⅱ vs 지구과학Ⅱ)는 ‘생활 스타일’이나 예전 과목 기준이에요. 오늘은 같은 원리를 <b>진로 확신</b>과 <b>같은 묶음 안 두 과목</b>으로 바꿔 우리 학교 편제표에 맞췄어요.</li>
+        <li>세 갈래형에서 AI가 4개가 아니라 3개만 고르면, 그게 바로 ‘AI가 자주 틀리는 오류 ② 고르는 개수’예요. 지도에서 바로잡게 해요.</li>
+        <li>노트북 답은 각각 30~40초 걸려요.</li>
+      </ul></div></details>
       </details>
       <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">듣고 싶은데 우리 학교에 없거나 놓쳤다면</p>
@@ -616,33 +669,71 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   </div>
 
   <div class="stepcard" id="step4">
-    <div class="head"><div class="num">4</div><h3>수요조사 준비 — 이유 적고 약점 점검하기 + 레드팀<span class="tmin">7분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
+    <div class="head"><div class="num">4</div><h3>수요조사 준비 — 레드팀으로 마지막 점검<span class="tmin">4분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <div class="cnrow"><a class="cnews" href="cardview.html#when" data-bigurl="1"><img src="img/cards/when.jpg" alt="경기도교육청 카드뉴스: 과목 선택은 언제 하나요? 5~6월 상담, 7~8월 1차, 9~10월 2차, 이후 최종" loading="lazy"><span>과목 선택은 언제? 5~6월 상담 → 7~8월 1차 → 9~10월 2차 → 최종 · 학교마다 일정이 달라요</span></a><p class="cnsrc">경기도교육청 카드뉴스 · 오늘 만든 계획은 이 과목 선택 때 써요</p></div>
-      <ol class="rules">
-        <li class="key"><span>과목 지도 ④에 <b>왜 골랐는지</b> 핵심·권장과목부터 한 줄씩 적어요. 이게 나중에 학생부 이야기가 돼요.</span></li>
-        <li><span>⑤의 <b>‘현재 계획 복사’</b>를 누르고, 제미나이 노트북 채팅에 붙여 넣은 뒤 아래 프롬프트를 이어서 넣어요.</span></li>
-        <li><span>오늘 만든 노트북과 지도 계획을 지우지 말고 두세요. <b>2학년 과목 수요조사 때 그대로 꺼내 써요.</b></span></li>
-      </ol>
-      <p class="plabel sechead">레드팀: 내 계획의 약점 찾기</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>너는 까다로운 입학사정관이야. 위에 붙여 넣은 내 1순위 계획(학교 지정 과목 포함)을 위 2단계 표 답과 비교해서, 칭찬은 빼고 약점만 2개 찾아 줘. 고칠 방법도 한 줄씩 알려 줘.</div>
+      <ol class="steprow"><li><span>과목 지도 ⑤ <b>‘현재 계획 복사’</b></span></li><li><span>노트북 채팅에 붙여 넣고 <b>레드팀</b> 프롬프트 이어서 넣기</span></li><li><span>AI의 <b>“왜 이 과목?”</b>에 한두 문장으로 답해 보기</span></li></ol>
+      <p class="plabel sechead">레드팀: 내 계획의 약점 찾기 <span style="font-weight:600;color:#7b5bd6">· 최종 결정 전 마지막 점검, 선생님과 상담 준비할 때</span></p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>너는 까다로운 대학 입학사정관이야. 칭찬은 빼고, 위에 붙여 넣은 내 1순위 계획(학교 지정 과목 포함)을 위 2단계 표 답과 비교해서 '전공 연계성', '앞 과목 순서', '도전성' 관점으로 약점 2개를 찾고 고칠 방법을 한 줄씩 알려 줘. 마지막에 “왜 이 과목을 골랐어?”라고 물어볼 만한 과목 하나를 골라 나에게 질문해 줘.</div>
+      <div class="exshot" style="margin-top:1em"><div class="exh">실제로 이렇게 나와요 <span>· 컴퓨터공학 희망인데 사회 과목 위주로 짠 계획 (40초)</span></div>
+        <p class="exnote" style="margin-top:0"><b>약점 1 · 전공 연계성·도전성:</b> 광운대·국민대가 함께 권장한 기하(2-2)와 미적분Ⅱ(3-1)가 모두 빠졌어요. → 2-2 사회 과목 하나 대신 기하, 3-1 주제탐구독서 대신 미적분Ⅱ.<br>
+        <b>약점 2 · 앞 과목 순서:</b> 2-1 물리학 없이 2-2 역학과 에너지로 바로 건너뛰었어요. → 2-1에 물리학을 먼저 넣어요.<br>
+        <b>AI의 질문:</b> “컴퓨터공학을 희망하면서 3-1에 미적분Ⅱ 대신 주제탐구독서를 고른 이유는 무엇인가요?”</p>
+        <p class="exnote">👉 이 질문에 답하는 말이 <b>수요조사서와 담임 상담에서 쓸 내 근거</b>가 돼요. 답이 막히면 계획을 다시 보는 신호예요.</p></div>
+      <div class="note" style="margin-top:1em">오늘 만든 노트북과 지도 계획은 지우지 말고 두세요. <b>2학년 과목 수요조사 때 그대로 꺼내 써요.</b></div>
+
+      <div style="height:2.4em" aria-hidden="true"></div>
+      <p class="plabel sechead">마무리 · AI의 추천은 ‘정답’이 아니라 ‘선택지’</p>
+      <div class="card" style="padding:14px 16px">
+        <p style="margin:0 0 10px;font-weight:700">오늘 AI가 실제로 틀린 4가지</p>
+        <div class="scroll"><table class="ttable" style="font-size:.84rem;text-align:left"><tr><th>AI가 자주 틀리는 것</th><th>오늘 실제로 본 것</th><th>무엇이 잡아 주나</th></tr>
+        <tr><td><b>① 없는 과목 지어내기</b></td><td>자료 없이 만든 예시에 ‘생명과학Ⅱ’, ‘컴퓨터 구조’처럼 우리 학교 편제표에 없는 과목이 들어감</td><td>편제표 RAG ‘편제표에 없음’, 과목 지도</td></tr>
+        <tr><td><b>② 고르는 개수 틀리기</b></td><td>4개 고르는 칸에서 3개만 고름 (ToT)</td><td>과목 지도 “○개 더 골라야 해요”</td></tr>
+        <tr><td><b>③ 묶음 섞기</b></td><td>3-2 정보과학을 예술 과목과 같은 묶음이라고 함, 3-1 묶음 ‘확인 필요’</td><td>과목 지도 묶음 칸</td></tr>
+        <tr><td><b>④ 입시 정보 놓치기·지어내기</b></td><td>서울시립대 컴퓨터과학부의 권장 ‘과학’을 놓침</td><td>출처 번호, 원본 자료집, 입학처</td></tr></table></div>
+        <p style="margin:12px 0 0;line-height:1.75">이름·점수 같은 <b>개인정보는 넣지 않아요.</b> 최종 결정은 담임·교육과정 선생님과 상담하고 <b>내가</b> 해요.<br><b style="color:#d93025">가장 훌륭한 프롬프트는 비판적 사고를 가진 나 자신이에요.</b></p>
+      </div>
+
+      <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">오늘 쓴 프롬프트에 이름 붙이기</p>
       <div class="card">
         <table class="stack">
           <thead><tr><th>이름</th><th>오늘 쓴 곳</th><th>한 줄 설명</th></tr></thead>
           <tbody>
-            <tr><td data-l="이름"><b>근거 제한 (RAG)</b></td><td data-l="오늘 쓴 곳">2단계 “소스에 있는 내용만 사용해”</td><td data-l="한 줄 설명">AI가 지어내는 답을 막아요. 제미나이 노트북은 원래 내가 넣은 자료에서 찾아 답하는 도구(RAG)라 이 말과 잘 맞아요</td></tr>
-            <tr><td data-l="이름"><b>메타 프롬프트</b></td><td data-l="오늘 쓴 곳">1단계 “질문을 3개만 해 줘. 한 번에 하나씩”</td><td data-l="한 줄 설명">무엇을 물어야 할지 AI에게 맡겨요</td></tr>
-            <tr><td data-l="이름"><b>여러 자료 RAG</b></td><td data-l="오늘 쓴 곳">3단계 “편제표 소스와 위 2단계 표 답만 사용해”</td><td data-l="한 줄 설명">자료를 하나 더 넣으면 AI가 둘을 이어서 답해요 (대학 자료 + 우리 학교 편제표)</td></tr>
-            <tr><td data-l="이름"><b>ToT (생각의 나무)</b></td><td data-l="오늘 쓴 곳">3단계 토글 “길을 세 갈래로 나눠 줘”</td><td data-l="한 줄 설명">정답이 하나가 아닐 때 길을 여러 갈래로 나눠 놓고 따져 봐요</td></tr>
-            <tr><td data-l="이름"><b>레드팀</b></td><td data-l="오늘 쓴 곳">4단계 “약점만 찾아 줘”</td><td data-l="한 줄 설명">일부러 반대편에 서서 구멍을 찾아요</td></tr>
-            <tr><td data-l="이름"><b>리버스 프롬프팅</b></td><td data-l="오늘 쓴 곳">집에서 해 볼 과제</td><td data-l="한 줄 설명">결과를 보고 그걸 만든 프롬프트를 거꾸로 써요</td></tr>
+            <tr><td data-l="이름"><b>메타 프롬프트</b></td><td data-l="오늘 쓴 곳">1단계 “질문을 3개만 해 줘. 한 번에 하나씩”</td><td data-l="한 줄 설명">무엇을 물어야 할지 모를 때 AI가 나에게 묻게 해요</td></tr>
+            <tr><td data-l="이름"><b>근거 제한 (RAG)</b></td><td data-l="오늘 쓴 곳">2단계 “소스에 있는 내용만 사용해”</td><td data-l="한 줄 설명">모른다고 말할 권리 + 자료라는 울타리. 지어내는 답을 막아요</td></tr>
+            <tr><td data-l="이름"><b>여러 자료 RAG</b></td><td data-l="오늘 쓴 곳">3단계 “편제표 소스와 위 2단계 표 답만 사용해”</td><td data-l="한 줄 설명">대학 자료(무엇을) + 우리 학교 편제표(언제)를 이어서 답해요</td></tr>
+            <tr><td data-l="이름"><b>CoT (생각의 사슬)</b></td><td data-l="오늘 쓴 곳">3단계 “1) 2) 3) 순서로 정리해 줘”</td><td data-l="한 줄 설명">생각할 단계를 내가 정해 주면 원하는 모양의 답이 나와요</td></tr>
+            <tr><td data-l="이름"><b>레드팀</b></td><td data-l="오늘 쓴 곳">4단계 “칭찬은 빼고 약점만”</td><td data-l="한 줄 설명">일부러 까다로운 사람이 되어 내 계획의 구멍을 찾아요</td></tr>
+            <tr><td data-l="이름"><b>ToT (생각의 나무)</b></td><td data-l="오늘 쓴 곳">더 해 볼 기법 “세 갈래로 / 두 과목 비교”</td><td data-l="한 줄 설명">정답이 하나가 아닐 때 길을 나눠 놓고 비교해요</td></tr>
+            <tr><td data-l="이름"><b>퓨샷</b></td><td data-l="오늘 쓴 곳">더 해 볼 기법 “[예시] 양식대로”</td><td data-l="한 줄 설명">설명 대신 예시 하나로 원하는 형식을 맞춰요</td></tr>
+            <tr><td data-l="이름"><b>리버스 프롬프팅</b></td><td data-l="오늘 쓴 곳">집에서 해 볼 과제</td><td data-l="한 줄 설명">되고 싶은 모습을 먼저 정하고 거꾸로 설계해요</td></tr>
           </tbody>
         </table>
       </div>
+
       <p class="plabel sechead">집에서 해 볼 과제 — 리버스 프롬프팅</p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>오늘 내가 만든 과목 계획을 한 번에 다시 만들려면 어떤 프롬프트를 쓰면 될까? 역할, 사용할 소스, 조건, 출력 형식을 담아 프롬프트 하나로 써 줘.</div>
-      <details class="tip"><summary>강사 메모</summary><div class="tip-body">이름 붙이기는 표를 띄워 1분 안에 짧게. 리버스 프롬프트는 과제로 넘겨요. 2029학년도 자료가 나오면 권장과목 문서만 바꿔 넣고 이 프롬프트로 다시 만들 수 있다고 안내해 주세요.</div></details>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해.
+2학년이 끝났을 때 선생님께 “<input class="blank" type="text" placeholder="예: 인공지능과 데이터" aria-label="관심 분야" size="16">에 꾸준히 관심을 갖고 깊이 탐구한 학생”이라는 말을 듣고 싶어.
+거꾸로 생각해서, 그러려면 2학년 1·2학기에 어떤 과목을 들어야 하는지 학기별로 정리해 줘. 내가 고르는 과목만, 묶음에서 고르는 개수를 지켜서.
+과목마다 수업에서 내가 던져 볼 만한 질문을 하나씩만 제안해 줘. 탐구 주제는 내가 정할게.</div>
+      <p class="hint" style="margin:6px 0 0">12/19 실험: “2-1 인공지능 기초 → 2-2 데이터 과학”을 중심 줄기로 잡고, 대학 권장과목(물리학·기하)을 함께 채운 계획이 나왔어요. AI가 탐구 주제를 대신 정하지 않게 ‘질문’만 받는 게 포인트예요.</p>
+
+      <details class="optbox" style="margin-top:2em"><summary>＋ 시간이 남으면 · 코딩 없이 내 과목 로드맵 웹페이지 만들기 (제미나이 캔버스)</summary>
+        <ol class="rules" style="margin-top:10px"><li><span>과목 지도 ⑤ <b>‘현재 계획 복사’</b></span></li><li><span>제미나이 채팅에서 <b>캔버스</b>를 켜요</span></li><li><span>아래 프롬프트 뒤에 복사한 계획을 붙여 넣어요</span></li><li><span>완성되면 <b>공유</b>로 링크를 저장해요</span></li></ol>
+        <div class="prompt-box"><button class="copy" type="button">복사</button>웹 개발자가 되어, 아래 붙여 넣은 내 1순위 계획에 있는 과목만 사용해서 학기별 카드가 있는 1페이지 웹페이지(HTML)를 만들어 줘. 과목을 새로 추가하거나 바꾸지 마. 학교 지정 과목은 회색, 내가 고른 과목은 색깔 카드로 보여 주고, 맨 위에 내 희망 학과를 크게 적어 줘.
+
+(여기에 과목 지도에서 복사한 계획 붙여 넣기)</div>
+        <p class="hint" style="margin:6px 0 0">“있는 과목만, 추가하지 마”가 웹페이지에도 필요한 울타리예요.</p>
+      </details>
+
+      <details class="tip"><summary>강사 메모</summary><div class="tip-body"><ul>
+        <li>4단계는 4분: 레드팀 3분(복사·붙여넣기·답 40초 + 질문에 말로 답하기) + 마무리·이름 붙이기 1분. 이유를 따로 적는 활동은 레드팀의 “왜 이 과목?” 질문으로 대신해요.</li>
+        <li>레드팀 관점 3가지(전공 연계성·앞 과목 순서·도전성)는 3단계 기준 세 줄(핵심 → 앞 과목 → 권장)과 같아요. “3단계에서 세운 기준으로 AI가 공격해요.”</li>
+        <li>마무리 표의 ③은 12/19 실험에서 3-2 정보과학(12과목 중 4개 칸)을 예술 묶음과 섞어 답한 실제 사례예요.</li>
+        <li>2029학년도 자료가 나오면 권장과목 문서만 바꿔 넣고 같은 프롬프트로 다시 만들 수 있다고 안내해 주세요.</li>
+        <li><b>학교에 낸 교안 슬라이드에서 고칠 것</b>: 생명과학Ⅱ·물리학Ⅱ·지구과학Ⅱ·‘미적분’은 2015 개정 이름(→ 세포와 물질대사·생물의 유전 / 역학과 에너지·전자기와 양자 / 지구시스템 과학 / 미적분Ⅰ·Ⅱ), 컴퓨터 구조는 편제표에 없음, 확률과 통계는 3-1 학교 지정, ‘수능 연계성’은 2028 통합형 수능이라 선택 과목과 무관, ‘등급 확보 쉬운 과목’ 전략은 수업 메시지와 충돌, AI로 세특 주제·탐구 키워드 받기는 대학이 부작용으로 보는 부분, 레드팀 ‘반대자 관점’ 칸 문장 두 번 반복, ‘고1·고2·고3 수강’은 2·3학년으로, ‘어디가 포털’은 ‘대입정보포털 어디가(adiga.kr)’로.</li>
+      </ul></div></details>
     </div>
   </div>
 </div></section>
