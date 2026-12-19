@@ -106,10 +106,10 @@ details.rep>summary{cursor:pointer;font-weight:700;color:var(--navy);margin-top:
   <p><b>대표 학과</b>를 고르면 여러 대학이 권장한 과목을 많은 순서로 보여 줘요. <b>학과 이름</b>으로 찾으면 대학마다 실제 학과의 핵심·권장과목이 나와요. <b>대학</b>을 고르면 그 대학의 모든 학과가 보여요.</p>
   <p class="src">출처: 한국대학교육협의회 「2028 모집단위별 반영과목 및 대학별 권장과목 자료집」(대입정보포털 어디가, 2025.9.30. 기준). 2028학년도 기준이라 우리(2029학년도)는 2학년 봄에 희망 대학 입학처에서 다시 확인해요. 권장과목은 필수 기준이 아니라 참고 자료예요.</p>
 </header>
-<div class="tabs" role="tablist"><button type="button" class="on" data-t="maj">대표 학과로 보기</button><button type="button" data-t="srch">학과 이름으로 찾기</button><button type="button" data-t="uni">대학으로 보기</button></div>
+<div class="tabs" role="tablist"><button type="button" class="on" data-t="maj">1단계 · 학과별 모아 보기</button><button type="button" data-t="srch">2단계 · 학과 이름으로 찾기</button><button type="button" data-t="uni">2단계 · 대학으로 보기</button></div>
 
 <section id="t-maj">
-  <div class="panel"><h2>대표 학과 고르기</h2><div id="majchips"></div>
+  <div class="panel"><h2>학과를 누르면, 여러 대학이 많이 권장한 과목이 보여요</h2><div id="majchips"></div>
   <p class="sub">자료집 1부에 실린 대표 학과 16개예요. 내 학과가 없으면 가장 비슷한 학과를 고르거나, ‘대학으로 보기’에서 희망 대학 원본을 열어 봐요.</p></div>
   <div class="panel" id="majres"></div>
 </section>
@@ -220,7 +220,7 @@ document.addEventListener('click',e=>{
   const p=e.target.closest('[data-p]');if(p){openPV(+p.dataset.p,p.dataset.t);return;}
   const t=e.target.closest('[data-t].tabs button, .tabs [data-t]');
 });
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['maj','srch','uni'].forEach(k=>document.getElementById('t-'+k).hidden=b.dataset.t!==k);});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['maj','srch','uni'].forEach(k=>document.getElementById('t-'+k).hidden=b.dataset.t!==k);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}});
 document.getElementById('q').addEventListener('input',renderRegs);
 
 // 2부 데이터
@@ -262,6 +262,7 @@ document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q)
 document.getElementById('nodes').textContent=D.nodes.join(' · ');
 if(!byMaj[curMaj])curMaj='기계공학';
 renderChips();renderMaj();renderRegs();
+(function(){const h=(location.hash||'').slice(1);const b=document.querySelector('.tabs [data-t="'+h+'"]');if(b)b.click();})();
 </script>
 </body>
 </html>
