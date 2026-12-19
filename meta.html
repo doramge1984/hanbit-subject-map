@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1단계 · 메타프롬프트</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#243551;--blue:#1967d2;--b2:#4285f4;--pur:#9b72cb;--ink:#2f2a24;--muted:#6f6a63;--line:#e8eaed;--soft:#f8f9fa;--g:#1e8e3e;--gold:#e8a020;--red:#c5221f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#1d2738;overflow:hidden}
+body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink)}
+#vp{position:fixed;inset:0 0 54px 0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:#fff;border-radius:18px;padding:64px 80px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.s.on{display:flex;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.s::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,#4285f4,#9b72cb 45%,#d96570 75%,#f2994a)}
+.eb{font-size:20px;font-weight:700;color:var(--blue);letter-spacing:.02em;margin-bottom:12px}
+h1{font-size:60px;line-height:1.2;color:var(--navy);font-weight:800;letter-spacing:-.03em}
+h2{font-size:44px;line-height:1.25;color:var(--navy);font-weight:800;letter-spacing:-.03em;margin-bottom:26px}
+.hl{background:linear-gradient(100deg,#4285f4,#9b72cb 40%,#d96570 72%,#f2994a);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:26px;color:var(--muted);line-height:1.55}
+.big{font-size:30px;line-height:1.55}
+.row{display:flex;gap:28px;align-items:stretch}
+.col{flex:1;min-width:0}
+.card{background:var(--soft);border-radius:18px;padding:24px 26px;border:1px solid var(--line)}
+.card h3{font-size:26px;color:var(--navy);margin-bottom:10px}
+.card p{font-size:21px;line-height:1.55;color:#3c4043}
+.tag{display:inline-block;white-space:nowrap;font-size:16px;font-weight:800;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+.t-bad{background:#fce8e6;color:var(--red)}.t-good{background:#e6f4ea;color:var(--g)}.t-blue{background:#e8f0fe;color:#174ea6}.t-gold{background:#fef7e0;color:#b06000}
+.chat{display:flex;flex-direction:column;gap:12px}
+.bub{max-width:88%;font-size:20px;line-height:1.5;padding:12px 18px;border-radius:18px}
+.me{align-self:flex-end;background:#1967d2;color:#fff;border-bottom-right-radius:6px}
+.ai{align-self:flex-start;background:#f1f3f4;color:#202124;border-bottom-left-radius:6px}
+.ai b{color:#174ea6}
+.who{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:-6px}
+.who.r{align-self:flex-end}
+.num3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.nb{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.foot{margin-top:auto;font-size:17px;color:#80868b}
+.arrow{font-size:40px;color:#9aa0a6;align-self:center}
+.pill{display:inline-block;border-radius:12px;padding:8px 14px;font-size:19px;font-weight:700;margin:4px 6px 4px 0}
+.notes{display:none}
+#nbox{position:fixed;left:16px;right:16px;bottom:62px;max-height:32vh;overflow:auto;background:#fffbe6;border:1px solid #f9d97b;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6;color:#5f4300;display:none;z-index:5}
+#nbox.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#141c2a;color:#dfe6f1;font-size:14px}
+#bar button,#bar a{border:1px solid rgba(255,255,255,.25);background:transparent;color:#dfe6f1;border-radius:10px;padding:7px 13px;cursor:pointer;font:inherit;text-decoration:none;min-height:38px}
+#bar .t{font-weight:700;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dots{display:flex;gap:6px}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+#dots i.on{background:#8ab4f8}
+@media(max-width:640px){#dots{display:none}#bar .t{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+<section class="s">
+  <div class="eb">1단계 · 가고 싶은 학과나 계열 정하기</div>
+  <h1 style="margin-top:60px">AI가 <span class="hl">나한테 질문</span>하게 하기</h1>
+  <p class="lead" style="margin-top:18px;font-size:32px">메타프롬프트</p>
+  <div class="foot">위례한빛고 1학년 · 고교학점제 특강</div>
+  <div class="notes">“첫 단계는 내가 어느 쪽으로 갈지 방향을 정하는 거예요. 그런데 AI한테 바로 ‘학과 추천해 줘’라고 하면 어떻게 될까요?” (30초 이내로 다음 장)</div>
+</section>
+
+<section class="s">
+  <div class="eb">그냥 물으면?</div>
+  <h2>“나한테 맞는 학과 추천해 줘”</h2>
+  <div class="row" style="flex:1">
+    <div class="col card chat" style="background:#fff">
+      <div class="who r">나</div>
+      <div class="bub me">나한테 맞는 학과 추천해 줘</div>
+      <div class="who">AI</div>
+      <div class="bub ai">관심사에 따라 다양한 학과가 있어요! 예를 들어 컴퓨터공학, 경영학, 심리학, 간호학 등이 인기가 많아요. 자신의 흥미와 적성을 잘 생각해서 골라 보세요.</div>
+    </div>
+    <div class="col" style="flex:.8;display:flex;flex-direction:column;justify-content:center">
+      <span class="tag t-bad">문제</span>
+      <p class="big"><b>누구에게나 똑같은 답</b>이에요.<br>AI는 <b>나를 몰라요.</b><br>내가 뭘 좋아하는지, 뭘 잘하는지 말한 적이 없으니까요.</p>
+    </div>
+  </div>
+  <div class="notes">“이 답, 틀린 말은 아니죠? 그런데 옆 친구가 물어도 똑같이 나와요. AI가 나에 대해 아는 게 없으니까요. 그럼 AI가 나를 알게 하려면?” → 다음 장</div>
+</section>
+
+<section class="s">
+  <div class="eb">메타프롬프트란?</div>
+  <h2>답을 바로 달라고 하지 않고,<br><span class="hl">AI가 나에게 먼저 질문</span>하게 해요</h2>
+  <div class="row" style="flex:1;align-items:center">
+    <div class="col card">
+      <span class="tag t-bad">그냥 묻기</span>
+      <p style="font-size:24px;line-height:2">나 → 질문 → AI → <b>일반적인 답</b></p>
+    </div>
+    <div class="col card" style="flex:1.5;border:2px solid #aecbfa;background:#f8fbff">
+      <span class="tag t-good">메타프롬프트</span>
+      <p style="font-size:24px;line-height:2">나 → “나한테 질문해 줘” → <b>AI가 질문</b> → 내가 답 <span style="color:#9aa0a6">(3번 반복)</span> → <b>나에게 맞춘 답</b></p>
+      <div class="chat" style="margin-top:10px">
+        <div class="bub ai"><b>Q1.</b> 시간 가는 줄 모르고 하는 일은 뭐야?</div>
+        <div class="bub me">캐릭터 그리기랑 게임 만들기요</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">“질문을 내가 잘 만들려고 애쓰는 대신, AI한테 ‘나한테 질문해 줘’라고 시키는 거예요. 질문이 오면 나는 답만 하면 돼요. 이렇게 프롬프트를 만드는 방법 자체를 AI에게 맡기는 걸 메타프롬프트라고 불러요.”</div>
+</section>
+
+<section class="s">
+  <div class="eb">왜 좋을까?</div>
+  <h2>질문을 받으면 생기는 일</h2>
+  <div class="num3" style="flex:1">
+    <div class="card"><div class="nb">1</div><h3>생각 못 한 걸 물어봐요</h3><p>“좋아하는 과목”만 떠올렸는데, AI가 “사람을 돕는 게 좋아, 물건을 만드는 게 좋아?”처럼 다른 쪽을 물어봐요.</p></div>
+    <div class="card"><div class="nb">2</div><h3>한 번에 하나씩</h3><p>질문이 하나씩 오니 답하기 쉬워요. 내 답에 따라 다음 질문이 달라져요.</p></div>
+    <div class="card"><div class="nb">3</div><h3>답이 ‘나’에게 맞춰져요</h3><p>내 답을 다 듣고 추천하니까, 옆 친구와 다른 결과가 나와요.</p></div>
+  </div>
+  <div class="notes">“2번이 중요해요. 프롬프트에 ‘한 번에 하나씩’을 안 넣으면 AI가 질문 5개를 한꺼번에 쏟아내요. 그러면 답하기 귀찮아지죠.”</div>
+</section>
+
+<section class="s">
+  <div class="eb">언제 쓸까?</div>
+  <h2>이럴 땐 <span class="hl">메타프롬프트</span>를 써요</h2>
+  <div class="num3">
+    <div class="card"><span class="tag t-good">내가 뭘 원하는지 모를 때</span><p>진로, 학과, 동아리 고르기처럼 답이 ‘나’에게 달린 고민</p></div>
+    <div class="card"><span class="tag t-good">나에 대한 정보가 많이 필요할 때</span><p>공부 계획, 발표 준비, 운동 계획처럼 내 상황을 알아야 짤 수 있는 것</p></div>
+    <div class="card"><span class="tag t-good">프롬프트를 어떻게 쓸지 모를 때</span><p>“좋은 프롬프트를 만들 수 있게 나한테 질문해 줘”라고 시켜도 돼요</p></div>
+  </div>
+  <div class="card" style="margin-top:24px;background:#fef7e0;border-color:#f9d97b">
+    <span class="tag t-gold">이럴 땐 안 맞아요</span>
+    <p style="font-size:23px"><b>정답이 자료에 있는 질문</b> — “서울대 기계공학부 권장과목은?”은 나에게 물을 게 아니라 <b>자료를 주고</b> 물어야 해요. → <b>2단계 제미나이 노트북</b>에서 해요.</p>
+  </div>
+  <div class="notes">“노란 칸이 오늘 2단계로 이어지는 부분이에요. 나에 대한 건 메타프롬프트, 대학이 정한 사실은 자료를 주고 묻기. 이 두 개를 구분하면 AI를 훨씬 잘 쓸 수 있어요.”</div>
+</section>
+
+<section class="s">
+  <div class="eb">한 가지 더</div>
+  <h2>고를 <span class="hl">목록</span>을 함께 줘요</h2>
+  <div class="row">
+    <div class="col">
+      <p class="big">학과 이름은 대학마다 달라서, AI가 <b>있는지 없는지 모를 이름</b>을 지어낼 수 있어요.<br><br><b>“아래 목록에서만 골라 줘”</b>라고 하면<br>① 지어내지 않고 ② 앱에서 바로 찾을 수 있어요.</p>
+      <p style="font-size:20px;color:#5f6368;margin-top:18px">목록에 없는 꿈(만화, AI, 간호…)은 AI가 알려 준 <b>검색 낱말</b>로 앱에서 찾아요.</p>
+    </div>
+    <div class="col card" style="flex:1.1">
+      <p style="font-size:17px;color:#5f6368;margin-bottom:8px">대교협 자료집 대표 학과 16개 = 권장과목 앱 버튼</p>
+      <div style="font-size:19px;line-height:1.9">
+        <b>인문</b> <span class="pill t-blue">영어영문</span><span class="pill t-blue">철학</span><br>
+        <b>사회</b> <span class="pill t-blue">경영</span><span class="pill t-blue">심리</span><br>
+        <b>교육</b> <span class="pill t-blue">국어교육</span><span class="pill t-blue">수학교육</span><br>
+        <b>자연</b> <span class="pill t-blue">생명과학</span><span class="pill t-blue">물리</span><span class="pill t-blue">화학</span><br>
+        <b>공학</b> <span class="pill t-blue">기계공학</span><span class="pill t-blue">컴퓨터공학</span><br>
+        <b>의약</b> <span class="pill t-blue">약학</span><span class="pill t-blue">의예</span><br>
+        <b>예체능</b> <span class="pill t-blue">시각디자인</span><span class="pill t-blue">음악</span><span class="pill t-blue">체육</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot">이렇게 AI가 답할 범위를 정해 주는 걸 5단계에서 <b>‘근거 제한’</b>이라고 이름 붙여요.</div>
+  <div class="notes">“AI가 그럴듯한 학과 이름을 만들어 내면, 앱에서 찾아도 안 나와요. 그래서 범위를 정해 줘요. 이건 오늘 마지막에 다시 나오니까 기억해 두세요.”</div>
+</section>
+
+<section class="s">
+  <div class="eb">오늘 프롬프트 뜯어보기</div>
+  <h2>색깔마다 하는 일이 달라요</h2>
+  <div class="card" style="background:#fff;font-size:29px;line-height:1.8;padding:30px 34px">
+    <span style="background:#e8f0fe;border-radius:6px;padding:2px 4px">나는 고등학교 1학년이고 아직 희망 학과를 못 정했어.</span>
+    <span style="background:#e6f4ea;border-radius:6px;padding:2px 4px">내가 좋아하는 것과 잘하는 것을 알 수 있게 질문을 3개만 해 줘.</span>
+    <span style="background:#fef7e0;border-radius:6px;padding:2px 4px">한 번에 하나씩 묻고, 내 답을 듣고 다음 질문을 해.</span>
+    다 답하면 <span style="background:#f3e8fd;border-radius:6px;padding:2px 4px">아래 목록에서만</span> 나와 가까운 학과 2개를 골라 이유를 한 줄씩 말해 줘. 검색할 낱말 2개도 알려 줘.
+    <span style="background:#fce8e6;border-radius:6px;padding:2px 4px">과목 추천은 하지 마.</span>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;font-size:19px">
+    <span class="pill" style="background:#e8f0fe">내 상황</span><span class="pill" style="background:#e6f4ea">질문 3개 (메타)</span><span class="pill" style="background:#fef7e0">하나씩</span><span class="pill" style="background:#f3e8fd">목록에서만 (근거 제한)</span><span class="pill" style="background:#fce8e6">하지 말 것</span>
+  </div>
+  <div class="notes">“빨간 칸, 과목 추천은 왜 막았을까요? 과목은 대학이 정한 거라 자료에서 찾아야 하니까요. 그건 2단계에서 해요.” 이미 학과를 정한 학생은 웹교안의 두 번째 프롬프트(‘( ) 쪽으로 가고 싶어’)를 쓰게 해요.</div>
+</section>
+
+<section class="s">
+  <div class="eb">이제 해 봐요 · 5분</div>
+  <h2>세 걸음이면 끝나요</h2>
+  <div class="num3" style="flex:1">
+    <div class="card"><div class="nb">1</div><h3>제미나이 채팅</h3><p>웹교안 1단계 프롬프트를 복사해요.<br>못 정했으면 첫 번째, 정했으면 두 번째예요.</p></div>
+    <div class="card"><div class="nb">2</div><h3>권장과목 앱</h3><p>AI가 고른 학과를 <b>대표 학과로 보기</b>에서 눌러요.<br>목록에 없으면 <b>학과 이름으로 찾기</b>에 검색 낱말을 넣어요.</p></div>
+    <div class="card"><div class="nb">3</div><h3>한 줄 카드</h3><p>희망 · 비슷한 학과 · 검색 낱말 · 많이 권장된 과목 3개를 적어요.<br><b>2단계에서 그대로 써요.</b></p></div>
+  </div>
+  <div class="notes">빨리 끝난 학생은 앱에서 비슷한 학과 하나를 더 눌러 비교해 보게 해요. 질문에 답하기 어려워하는 학생에게는 “짧게 답해도 돼”라고 말해 줘요.</div>
+</section>
+</div></div>
+<div id="nbox"></div>
+<div id="bar"><span class="t">1단계 · 메타프롬프트</span><span id="dots"></span><span id="cnt">1 / 1</span><button type="button" id="pv" aria-label="이전">◀</button><button type="button" id="nx" aria-label="다음">▶</button><button type="button" id="nt">강사 멘트</button><button type="button" id="fs">전체 화면</button><a href="index.html">웹교안</a></div>
+<script>
+(function(){
+const S=[...document.querySelectorAll('.s')],st=document.getElementById('stage'),nb=document.getElementById('nbox'),dots=document.getElementById('dots');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+S.forEach((_,k)=>{const d=document.createElement('i');d.title=(k+1)+'쪽';d.onclick=()=>go(k);dots.appendChild(d);});
+function fit(){const vp=document.getElementById('vp');const sc=Math.min(vp.clientWidth/1300,vp.clientHeight/740);st.style.transform='scale('+sc+')';}
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,n)=>s.classList.toggle('on',n===i));[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('cnt').textContent=(i+1)+' / '+S.length;const n=S[i].querySelector('.notes');nb.innerHTML=n?n.innerHTML:'(이 장은 강사 멘트가 없어요)';try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('nt').onclick=()=>nb.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1);}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='n'||e.key==='N')nb.classList.toggle('on');else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);});
+let x0=null;document.getElementById('vp').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+document.getElementById('vp').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
+document.getElementById('vp').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=document.getElementById('vp').getBoundingClientRect();go(i+(e.clientX>r.left+r.width/2?1:-1));});
+window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);fit();go(i);
+})();
+</script>
+</body>
+</html>
