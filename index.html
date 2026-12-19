@@ -383,13 +383,21 @@
   <div class="stepcard" id="step4">
     <div class="head"><div class="num">4</div><h3>꼭 들을 과목부터 우선순위 정하기<span class="tmin">9분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
-      <p>과목 지도에서 직접 골라요. 기준은 세 줄이에요.</p>
+      <p>세 갈래로 나눠 보고, 과목 지도에서 직접 골라요. 기준은 세 줄이에요.</p>
       <ol class="rules">
         <li class="key"><span><b>핵심과목</b>(대학이 꼭 들으라고 한 과목)이 가장 먼저예요.</span></li>
         <li><span><b>앞 과목(선수과목)</b>을 챙겨요. 물리학을 들어야 역학과 에너지, 전자기와 양자로 이어져요. 앞 과목을 놓치면 뒤 과목까지 막혀요.</span></li>
         <li><span>그다음이 <b>권장과목</b>이에요.</span></li>
       </ol>
-      <div class="note"><b>1·2·3순위 만들기:</b> 지도에서 1순위 계획을 다 고르고, ⑤의 ‘이 계획을 다음 순위로 복사’를 눌러 2순위를 만들어요. 1순위 과목을 못 듣게 될 때 바로 갈 수 있게 한두 과목만 바꿔 두면 돼요. 학점과 묶음 개수, 빠진 앞 과목은 지도가 자동으로 알려 줘요.</div>
+      <p class="plabel">ToT(생각의 나무): 길을 세 갈래로 나눠 보기 · 제미나이 노트북</p>
+      <div class="prompt-box"><button class="copy" type="button">복사</button>'내 과목 목록' 소스만 사용해. 2학년 과목을 고르는 길을 세 갈래로 나눠 줘.
+
+갈래 A: 대학이 정한 <b>핵심과목</b>을 가장 먼저
+갈래 B: <b>앞 과목</b>부터 차근차근 이어지게
+갈래 C: <b>비슷한 학과</b>까지 넓게 열어 두기
+
+갈래마다 먼저 고를 과목 3개와 좋은 점·아쉬운 점을 한 줄씩 적어 줘. 마지막에 세 갈래를 비교해서 나에게 가장 맞는 갈래 하나를 골라 이유를 말해 줘.</div>
+      <div class="note"><b>1·2·3순위 만들기:</b> AI가 고른 갈래를 <b>1순위</b>, 나머지 두 갈래를 <b>2·3순위</b>로 삼아 과목 지도에 옮겨요. 최종 선택은 내가 해요. 학교에 없는 과목이나 묶음 개수는 지도가 걸러 줘요.</div>
       <p class="plabel">듣고 싶은데 우리 학교에 없거나 놓쳤다면</p>
       <div class="grid grid-2" style="margin-top:6px">
         <div class="card"><span class="kn">1</span><h3>경기이음온학교</h3><p>학교에서 열기 어려운 과목을 실시간 원격수업으로 들어요.</p></div>
@@ -423,9 +431,9 @@
         <table class="stack">
           <thead><tr><th>이름</th><th>오늘 쓴 곳</th><th>한 줄 설명</th></tr></thead>
           <tbody>
-            <tr><td data-l="이름"><b>근거 제한</b></td><td data-l="오늘 쓴 곳">2단계 “소스에 있는 내용만 사용해”</td><td data-l="한 줄 설명">AI가 지어내는 답을 막아요</td></tr>
-            <tr><td data-l="이름"><b>메타 프롬프트</b></td><td data-l="오늘 쓴 곳">1단계 “나에게 질문을 5개만 해 줘”</td><td data-l="한 줄 설명">무엇을 물어야 할지 AI에게 맡겨요</td></tr>
-            <tr><td data-l="이름"><b>ToT (생각의 나무)</b></td><td data-l="오늘 쓴 곳">4단계 1·2·3순위 계획</td><td data-l="한 줄 설명">길을 여러 갈래로 나눠 놓고 따져 봐요</td></tr>
+            <tr><td data-l="이름"><b>근거 제한</b></td><td data-l="오늘 쓴 곳">2단계 “소스에 있는 내용만 사용해”</td><td data-l="한 줄 설명">AI가 지어내는 답을 막아요. 제미나이 노트북은 원래 내가 넣은 자료에서 찾아 답하는 도구(RAG)라 이 말과 잘 맞아요</td></tr>
+            <tr><td data-l="이름"><b>메타 프롬프트</b></td><td data-l="오늘 쓴 곳">1단계 “질문을 3개만 해 줘. 한 번에 하나씩”</td><td data-l="한 줄 설명">무엇을 물어야 할지 AI에게 맡겨요</td></tr>
+            <tr><td data-l="이름"><b>ToT (생각의 나무)</b></td><td data-l="오늘 쓴 곳">4단계 “길을 세 갈래로 나눠 줘”</td><td data-l="한 줄 설명">길을 여러 갈래로 나눠 놓고 따져 봐요</td></tr>
             <tr><td data-l="이름"><b>레드팀</b></td><td data-l="오늘 쓴 곳">5단계 “약점만 찾아 줘”</td><td data-l="한 줄 설명">일부러 반대편에 서서 구멍을 찾아요</td></tr>
             <tr><td data-l="이름"><b>리버스 프롬프팅</b></td><td data-l="오늘 쓴 곳">집에서 해 볼 과제</td><td data-l="한 줄 설명">결과를 보고 그걸 만든 프롬프트를 거꾸로 써요</td></tr>
           </tbody>
