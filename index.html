@@ -210,6 +210,16 @@
   th{font-size:.74rem;letter-spacing:.08em;color:#80868b;font-weight:600;}
   td b{color:var(--terra);font-weight:600;}
 
+
+  /* 탭 */
+  body.tabbed [data-tab]:not(.tab-on){display:none!important}
+  body.tabbed .hands-top{display:none}
+  body.tab-home #hands{display:none}
+  body.tabbed #hands{padding-top:28px}
+  .nav-links a.tab-cur{background:linear-gradient(135deg,#f3cf6f,#e9a83a);color:#2a2005;box-shadow:0 0 0 3px rgba(243,207,111,.45),0 3px 10px rgba(0,0,0,.2);animation:none}
+  .tabnext{display:flex;justify-content:space-between;gap:12px;margin:26px 0 6px;flex-wrap:wrap}
+  .tabnext a{flex:1;min-width:200px;text-align:center;padding:14px 16px;border-radius:14px;font-weight:800;text-decoration:none;border:1.5px solid #cfd5e3;color:#243551;background:#fff}
+  .tabnext a.nx{background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;border:0}
   /* 강사 모드 */
   details.tip{display:none;margin-top:16px;background:#fef7e0;border:1px solid #f9d97b;border-radius:14px;padding:2px 18px;}
   body.tm details.tip{display:block;}
@@ -338,13 +348,13 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 <nav><div class="nav-inner">
   <div class="brand"><span class="dot"></span>위례한빛고 · 고교학점제 특강</div>
   <div class="nav-links" aria-label="단계로 이동">
-    <a href="#setup" title="사전 세팅" style="width:auto;padding:0 10px;white-space:nowrap">준비</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
+    <a href="#home" title="홈 · 사전 세팅 · 오늘의 흐름" style="width:auto;padding:0 10px;white-space:nowrap">홈</a><a href="#step1" title="학과·계열 정하기">1</a><a href="#step2" title="내 학과의 권장과목 찾기">2</a><a href="#step3" title="편제표에서 권장과목 확인">3</a><a href="#step4" title="내 과목 앱 만들기">4</a><a href="map.html" target="_blank" rel="noopener" title="3년 과목 지도 웹앱" style="width:auto;padding:0 10px;font-size:.72rem">지도</a><a href="kcue.html" target="_blank" rel="noopener" title="대학 권장과목 찾기 앱" style="width:auto;padding:0 10px;font-size:.72rem">권장과목</a>
     <button class="tbtn qrbtn" type="button" data-qr="site" style="margin-right:6px">📱 QR</button>
     <button class="tbtn" id="tbtn" type="button" aria-pressed="false">강사 모드</button>
   </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero" data-tab="home"><div class="wrap">
   <span class="stamp-badge">PROMPT · 고교학점제 실습</span>
   <h1>프롬프트로 짜는<br><span class="hl">내 2·3학년 과목 로드맵</span></h1>
   <p class="sub">가고 싶은 학과를 정하고, 대학이 권하는 과목을 찾고, 그 과목이 우리 학교에서 언제 열리는지 확인해 우선순위를 정해요. 오늘 만든 로드맵은 2학년 과목 수요조사 때 꺼내 쓰고, 3학년 선택 때 다시 고쳐 써요.</p>
@@ -356,7 +366,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   </div>
 </div></header>
 
-<section id="flow"><div class="wrap">
+<section id="flow" data-tab="home"><div class="wrap">
   <span class="eyebrow">오늘의 흐름</span><span class="tmin">도입 3분</span>
   <h2 class="sec">4단계로 내 과목 계획과 앱을 완성해요</h2>
   <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
@@ -367,7 +377,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <details class="tip"><summary>강사 메모 · 도입</summary><div class="tip-body">위 두 줄만 말하고 바로 시작해요. 제미나이 노트북은 크롬 등 브라우저로 notebook.google.com에 들어가게 해요(앱은 메모 기능이 빠져 있을 수 있어요). AI는 자료를 읽고 찾는 일, 과목 지도는 규칙(학점·묶음·순서)을 따지는 일을 한다는 점을 짚어 주세요.</div></details>
 </div></section>
 
-<section id="setup"><div class="wrap">
+<section id="setup" data-tab="home"><div class="wrap">
   <span class="eyebrow">사전 세팅</span><span class="tmin">수업 전</span>
   <h2 class="sec">시작 전에 · 크롬과 구글 계정 준비</h2>
   <p class="lead">아래 3가지를 먼저 해 두면 실습이 막히지 않아요.</p>
@@ -389,12 +399,11 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 </div></section>
 
 <section id="hands"><div class="wrap">
-  <span class="eyebrow">따라하기</span>
+  <div class="hands-top"><span class="eyebrow">따라하기</span>
   <h2 class="sec">실습 — 4단계</h2>
   <p class="lead">각 단계를 마치면 ✅ 완료를 눌러요. 제목을 누르면 접고 펼 수 있어요.</p>
-
-  <div style="height:2.4em" aria-hidden="true"></div>
-  <div class="stepcard" id="step1">
+  <div style="height:2.4em" aria-hidden="true"></div></div>
+  <div class="stepcard" id="step1" data-tab="step1">
     <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <div class="deckbox">
@@ -475,7 +484,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     </div>
   </div>
 
-  <div class="stepcard" id="step2">
+  <div class="stepcard" id="step2" data-tab="step2">
     <div class="head"><div class="num">2</div><h3>내 학과의 권장과목 찾기 + RAG<span class="tmin">10분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <p><b>AI가 대학 자료집 안에서만 찾아 답하게 하고(RAG), 맞는지 확인해요.</b></p>
@@ -600,7 +609,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     </div>
   </div>
 
-  <div class="stepcard" id="step3">
+  <div class="stepcard" id="step3" data-tab="step3">
     <div class="head"><div class="num">3</div><h3>우리 학교 편제표에서 권장과목 확인하기 + 편제표 RAG<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <p><b>2단계에서 찾은 권장과목, 우리 학교에서는 언제 들을 수 있을까요?</b> 노트북에 편제표를 넣고 묻고, 과목 지도에서 확인한 뒤 1·2·3순위 계획을 짜요.</p>
@@ -756,7 +765,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     </div>
   </div>
 
-  <div class="stepcard" id="step4">
+  <div class="stepcard" id="step4" data-tab="step4">
     <div class="head"><div class="num">4</div><h3>내 과목 앱 만들기 · 사이트 도구<span class="tmin">11분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
       <p class="lead" style="margin:0 0 1em"><b>1~3단계 자료로 나만의 과목 앱을 만들어요.</b></p>
@@ -949,7 +958,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   </div>
 </div></section>
 
-<section id="bonus"><div class="wrap">
+<section id="bonus" data-tab="step4"><div class="wrap">
   <span class="eyebrow">보너스</span>
   <h2 class="sec">학교 실제 시간표가 나오면</h2>
   <p class="lead">실제 시간표(선택과목 블록 안내)가 나오면 내 1순위 계획이 블록에서 겹치지 않는지 확인해요.</p>
@@ -1210,6 +1219,46 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
 var ov=document.getElementById('qrov');
 document.addEventListener('click',function(e){var b=e.target.closest('.qrbtn');if(!b)return;var q=Q[b.dataset.qr];document.getElementById('qrt').textContent=q[0];document.getElementById('qri').src=q[1];document.getElementById('qru').textContent=q[2];ov.style.display='flex'});
 ov.addEventListener('click',function(){ov.style.display='none'});document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.style.display='none'});})();
+</script>
+<script>
+(function(){
+  var TABS=['home','step1','step2','step3','step4'];
+  var NAME={home:'홈',step1:'1단계',step2:'2단계',step3:'3단계',step4:'4단계'};
+  document.body.classList.add('tabbed');
+  // 단계 끝에 이전/다음 버튼
+  TABS.forEach(function(tb,i){
+    var host=tb==='home'?document.getElementById('setup'):document.getElementById(tb);
+    if(!host)return;
+    var box=document.createElement('div');box.className='tabnext'+(tb==='home'?' wrap':'');box.setAttribute('data-tab',tb);
+    var h='';if(i>0)h+='<a href="#'+TABS[i-1]+'">← '+NAME[TABS[i-1]]+'</a>';
+    if(i<TABS.length-1)h+='<a class="nx" href="#'+TABS[i+1]+'">'+(tb==='home'?'1단계 시작하기 →':NAME[TABS[i+1]]+'로 →')+'</a>';
+    box.innerHTML=h;
+    if(tb==='home'){host.querySelector('.wrap').appendChild(box)}
+    else if(tb==='step4'){var b=document.getElementById('bonus');(b?b.querySelector('.wrap'):host).appendChild(box)}
+    else host.appendChild(box);
+  });
+  function tabOf(el){var n=el&&el.closest?el.closest('[data-tab]'):null;return n?n.getAttribute('data-tab'):null}
+  function show(tb,target){
+    if(TABS.indexOf(tb)<0)tb='home';
+    document.querySelectorAll('[data-tab]').forEach(function(e){e.classList.toggle('tab-on',e.getAttribute('data-tab')===tb)});document.body.classList.toggle('tab-home',tb==='home');
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){a.classList.toggle('tab-cur',a.getAttribute('href')==='#'+tb)});
+    var c=document.getElementById(tb);if(c&&c.classList.contains('stepcard'))c.classList.remove('collapsed');
+    try{sessionStorage.setItem('wirye_tab',tb)}catch(e){}
+    if(target&&target.id!==tb){target.scrollIntoView({block:'start'});scrollBy(0,-70)}else scrollTo(0,0);
+  }
+  function route(h){
+    h=(h||'').replace('#','');if(!h||h==='teacher'){var s=null;try{s=sessionStorage.getItem('wirye_tab')}catch(e){}show(s||'home');return}
+    if(TABS.indexOf(h)>=0){show(h);return}
+    var el=document.getElementById(h);var tb=tabOf(el);if(tb)show(tb,el);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h==='#'||h==='#teacher')return;
+    var id=h.slice(1);var el=document.getElementById(id);if(TABS.indexOf(id)<0&&!tabOf(el))return;
+    e.preventDefault();history.replaceState(null,'',h);route(h);
+  },true);
+  addEventListener('hashchange',function(){route(location.hash)});
+  route(location.hash);
+})();
 </script>
 </body>
 </html>
