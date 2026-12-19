@@ -413,8 +413,8 @@
     <div class="rail-spark" id="spark"></div>
     <div class="nodes" id="nodes">
       <button class="node" type="button" data-i="0"><span class="bub"><span class="ic">🧭</span><span class="ck">✓</span></span><span class="lb">학과·계열 정하기<small>메타프롬프트</small></span></button>
-      <button class="node" type="button" data-i="1"><span class="bub"><span class="ic">🔎</span><span class="ck">✓</span></span><span class="lb">대학 권장과목<small>노트북 · RAG</small></span></button>
-      <button class="node" type="button" data-i="2"><span class="bub"><span class="ic">🗺️</span><span class="ck">✓</span></span><span class="lb">언제 들을까<small>편제표 RAG · 과목 지도</small></span></button>
+      <button class="node" type="button" data-i="1"><span class="bub"><span class="ic">🔎</span><span class="ck">✓</span></span><span class="lb">학과 권장과목 찾기<small>노트북 · RAG</small></span></button>
+      <button class="node" type="button" data-i="2"><span class="bub"><span class="ic">🗺️</span><span class="ck">✓</span></span><span class="lb">편제표에서 확인<small>편제표 RAG · 과목 지도</small></span></button>
       <button class="node" type="button" data-i="3"><span class="bub"><span class="ic">✅</span><span class="ck">✓</span></span><span class="lb">수요조사 준비<small>레드팀 점검</small></span></button>
     </div>
     </div>
@@ -453,7 +453,7 @@
     <p>2학년 봄에 실제 시간표가 나와도 그대로 씁니다 — <b>찾고, 확인하고, 점검하는 순서는 똑같아요.</b></p>
     <div class="thumbs">
       <figure><div class="tb"><img src="img/flow-1.jpg" alt=""></div><figcaption>한 줄 카드<small>희망 학과 · 계열</small></figcaption></figure>
-      <figure><div class="tb"><img src="img/flow-2.jpg" alt=""></div><figcaption>대학 권장과목<small>출처 확인</small></figcaption></figure>
+      <figure><div class="tb"><img src="img/flow-2.jpg" alt=""></div><figcaption>학과 권장과목<small>출처 확인</small></figcaption></figure>
       <figure><div class="tb"><img src="img/flow-3.jpg" alt=""></div><figcaption>1·2·3순위 계획<small>편제표 · 과목 지도</small></figcaption></figure>
       <figure><div class="tb"><img src="img/flow-5.jpg" alt=""></div><figcaption>약점 점검<small>“왜 이 과목?”</small></figcaption></figure>
     </div>
@@ -483,7 +483,7 @@
     { no:'STEP 2', title:'내 학과의 권장과목 찾기',
       desc:'제미나이 노트북에 대교협 자료집을 넣고 물으면, AI가 <b>자료 안에서만</b> 찾아 답해요(RAG). 대학별 핵심·권장과목을 표로 받고, <b>출처 번호와 원본으로</b> 확인한 뒤 내 권장과목 1·2·3순위를 적어요.',
       tools:['제미나이 노트북','RAG','대교협 자료집'], badge:'실제 화면' },
-    { no:'STEP 3', title:'권장과목, 언제 들을까?',
+    { no:'STEP 3', title:'우리 학교 편제표에서 권장과목 확인하기',
       desc:'AI는 우리 학교 편제표를 몰라요. 그래서 <b>편제표를 넣고</b> 내 과목이 <b>몇 학기, 어느 묶음</b>에 열리는지 1) 2) 3) 단계로 묻고(여러 자료 RAG + CoT), <b>3년 과목 지도</b>에서 확인하며 핵심 → 앞 과목 → 권장 순서로 1·2·3순위를 짜요.',
       tools:['편제표 RAG','CoT','3년 과목 지도'], badge:'실제 화면' },
     { no:'STEP 4', title:'레드팀으로 마지막 점검',
