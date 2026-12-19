@@ -350,7 +350,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <p><b>AI가 대학 자료집 안에서만 찾아 답하게 하고(RAG), 그 답이 맞는지 내 눈으로 확인해요.</b></p>
       <ol class="rules">
         <li class="key"><span>아래 <b>선생님 노트북</b>을 열어요. 소스는 대교협 자료집 하나예요.</span></li>
-        <li class="key"><span><b>아래 프롬프트</b>로 물어요. AI가 서울·경기·인천 대학 중 내 학과가 실린 대학 3곳을 찾아 핵심·권장과목을 표로 정리해 줘요. 관심 대학이 있으면 적어도 돼요.</span></li>
+        <li class="key"><span><b>아래 프롬프트 중 하나</b>로 물어요. 학과만 정했으면 AI가 서울·경기·인천 대학 3곳을 찾아 주고, 대학까지 정했으면 그 대학만 찾아 줘요.</span></li>
         <li class="key"><span><b>확인해요.</b> AI가 고른 대학 하나를 <a href="kcue.html#srch" target="_blank" rel="noopener" data-bigurl><b>권장과목 앱 · 학과 이름으로 찾기</b></a>에 <i>광운대 컴퓨터</i>처럼 검색해 같은 과목인지 보고, 답의 <b>출처 번호</b>를 눌러 원본 쪽도 봐요. <b>AI 답 → 앱 → 원본</b>, 세 군데가 맞으면 통과예요.</span></li>
       </ol>
       <div class="grid grid-2" style="margin-top:14px">
@@ -385,10 +385,19 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </details>
       
       <p class="plabel">내 학과 권장과목 찾기 <span style="font-weight:600;color:#7b5bd6">· RAG: 자료 안에서만 찾게 하기</span></p>
-      <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
+      <div class="grid grid-2 two-prompts"><div><p class="plabel">학과만 정했어요 <span style="font-weight:600;color:#7b5bd6">· AI가 대학 3곳 찾기</span></p><div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12"> / 비슷한 학과: <input class="blank" type="text" data-card="near" placeholder="예: 경영" aria-label="비슷한 학과" size="10" data-empty="없음">
-관심 있는 대학: <input class="blank" type="text" placeholder="없으면 비워 둬요" aria-label="관심 있는 대학" size="16" data-empty="없음">
-소스에서 서울·경기·인천 대학 중 내 희망 학과(없으면 비슷한 학과)가 실린 대학 3곳을 찾아 줘. 관심 있는 대학을 적었으면 그 대학을 먼저 넣어 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 대학별로 학과 이름·핵심과목·권장과목을 표 하나로 정리하고, 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 표 아래에 여러 대학이 함께 권장한 과목을 따로 모아 줘. 칸마다 출처 번호를 붙여 줘.</div>
+소스에서 서울·경기·인천 대학 중 내 희망 학과(없으면 비슷한 학과)가 실린 대학 3곳을 찾아 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 대학별로 학과 이름·핵심과목·권장과목을 표 하나로 정리하고, 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 표 아래에 여러 대학이 함께 권장한 과목을 따로 모아 줘. 칸마다 출처 번호를 붙여 줘.</div></div><div><p class="plabel">대학과 학과 둘 다 정했어요 <span style="font-weight:600;color:#7b5bd6">· 그 대학만 보기</span></p><div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스에 있는 내용만 사용해. 소스에 없는 내용은 추측하지 말고 '소스에 없음'이라고 적어 줘.
+대학: <input class="blank" type="text" placeholder="예: 광운대" aria-label="대학" size="10"> / 학과: <input class="blank" type="text" data-card="want" data-x="b" placeholder="예: 컴퓨터공학" aria-label="희망 학과" size="12">
+소스에서 이 대학의 이 학과를 찾아 줘. 학과 이름이 조금 달라도 같은 분야면 찾아 줘. 핵심과목·권장과목·비고를 표로 정리하고, 과목 대신 교과(국어·영어·사회 등)로 권장했으면 그대로 적어 줘. 이 대학이나 학과가 소스에 없으면 표를 만들지 말고 '자료집에 없음' 한 줄만 적어 줘. 칸마다 출처 번호를 붙여 줘.</div></div></div>
+      <details class="optbox" style="margin-top:10px"><summary>＋ 내 대학이 자료집에 없다면 (연세대·이화여대·전문대 등)</summary>
+      <ol class="rules" style="margin-top:8px">
+        <li><span>그 대학 <b>입학처 누리집</b>에서 ‘전공 연계 권장과목’이나 ‘교과 이수 권장’ 안내를 찾아요. <b>입학처 공식 자료만</b> 써요. 블로그·학원 자료는 안 돼요.</span></li>
+        <li><span>제미나이 노트북 <b>소스 추가</b> → <b>웹사이트</b>(주소 붙여 넣기)나 <b>파일 업로드</b>(PDF)로 넣어요.</span></li>
+        <li><span>오른쪽 ‘대학과 학과 둘 다 정했어요’ 프롬프트를 그대로 써요. AI가 새로 넣은 자료에서 찾아 답해요. 이게 <b>RAG에 내 자료를 더하는 방법</b>이에요.</span></li>
+      </ol>
+      <p class="hint" style="margin:4px 0 0">시간이 걸리니 수업에서는 선생님이 한 번 보여 주고, 해당하는 친구는 집에서 해 봐요.</p>
+      </details>
       <details class="optbox" style="margin-top:12px"><summary>＋ 시간이 남으면 · 프롬프트 더 해 보기</summary>
       <p class="plabel">AI가 자료를 제대로 읽었는지 먼저 확인</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button>올려 둔 소스가 어떤 자료인지 세 줄로 설명해 줘. 몇 개 대학이 실려 있는지, 권장과목을 정하지 않은 대학은 어디인지도 적어 줘.</div>
