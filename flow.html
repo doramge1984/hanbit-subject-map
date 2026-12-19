@@ -676,7 +676,7 @@
   /* 통합 교안 안에 있으면 홈 탭으로, 단독이면 홈 파일로 */
   var go=document.getElementById('goHome');
   go.addEventListener('click', function(e){
-    if(window.parent && window.parent !== window){ e.preventDefault(); try{ window.parent.location.hash='step1'; }catch(err){ window.open('index.html#step1','_blank'); } }
+    if(window.parent && window.parent !== window){ e.preventDefault(); try{ if(window.parent.WBIG) window.parent.WBIG.close(); window.parent.location.hash='step1'; }catch(err){ window.open('index.html#step1','_blank'); } }
   });
 
   /* 시작 */
@@ -709,6 +709,9 @@
     if(ba5.classList.contains('done')){ reset(); setTimeout(run,300); } else { run(); }
   });
 })();
+</script>
+<script>
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ try{ if(window.frameElement&&window.frameElement.dataset.big) window.parent.WBIG.close(); }catch(_){} } });
 </script>
 </body>
 </html>

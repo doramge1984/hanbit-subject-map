@@ -182,6 +182,12 @@
   @media(max-width:760px){.ofields{grid-template-columns:1fr}}
   .deckbox{position:relative;border-radius:16px;overflow:hidden;background:#1d2738;aspect-ratio:16/10;margin:4px 0 0;box-shadow:0 8px 24px rgba(36,53,81,.15)}
   .deckbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #bigview{position:fixed;inset:0;z-index:1000;background:rgba(15,22,36,.92);display:none;padding:56px 14px 14px}
+  #bigview.on{display:block}
+  #bigview iframe{width:100%;height:100%;border:0;border-radius:14px;background:#fff}
+  #bigview .bvclose{position:absolute;top:10px;right:14px;background:#fff;color:#243551;border:0;border-radius:999px;padding:0 18px;min-height:38px;font:700 .92rem/1 inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #bigview .bvt{position:absolute;top:18px;left:20px;color:#dfe6f1;font-weight:700;font-size:.9rem}
+  body.bvopen{overflow:hidden}
   .deckfs{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:#1967d2;font-weight:700;font-size:.8rem;border-radius:999px;padding:6px 12px;text-decoration:none;z-index:2}
   .flowbox{aspect-ratio:16/9.6;background:#fff;border:1px solid #e8eaed}
   @media(max-width:900px){.flowbox{aspect-ratio:4/5}}
@@ -218,7 +224,7 @@
   <p class="lead">우리는 2029학년도 입시예요. 내신이 5등급이라 “무슨 과목을 들었나”가 차이를 만들고, 선택과목은 블록으로 같은 시간에 열려서 우선순위가 필요해요.</p>
   <div class="deckbox flowbox">
     <iframe src="flow.html" title="오늘의 흐름" loading="lazy"></iframe>
-    <a class="deckfs" href="flow.html" target="_blank" rel="noopener">⛶ 크게 보기</a>
+    <a class="deckfs" href="flow.html" target="_blank" rel="noopener" data-big>⛶ 크게 보기</a>
   </div>
   <details class="tip"><summary>강사 메모 · 도입</summary><div class="tip-body">위 두 줄만 말하고 바로 시작해요. 제미나이 노트북은 크롬 등 브라우저로 notebook.google.com에 들어가게 해요(앱은 메모 기능이 빠져 있을 수 있어요). AI는 자료를 읽고 찾는 일, 과목 지도는 규칙(학점·묶음·순서)을 따지는 일을 한다는 점을 짚어 주세요.</div></details>
 </div></section>
@@ -233,7 +239,7 @@
     <div class="m-body">
       <div class="deckbox">
         <iframe src="meta.html" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
-        <a class="deckfs" href="meta.html" target="_blank" rel="noopener">⛶ 크게 보기</a>
+        
       </div>
       <div style="height:3.2em" aria-hidden="true"></div>
       <div class="grid grid-2 two-prompts">
@@ -584,5 +590,27 @@
 })();
 </script>
 <script type="module" src="fbsync.js"></script>
+<div id="bigview" role="dialog" aria-modal="true" aria-label="크게 보기"><span class="bvt" id="bvt"></span><button type="button" class="bvclose" id="bvclose">✕ 교안으로 돌아가기 (Esc)</button><iframe id="bvframe" title="크게 보기" data-big="1" allowfullscreen></iframe></div>
+<script>
+(function(){
+  var bv=document.getElementById('bigview'), fr=document.getElementById('bvframe'), src=null;
+  function file(w){ try{ return w.location.pathname.split('/').pop()+w.location.hash; }catch(e){ return null; } }
+  window.WBIG={
+    open:function(el){ src=el; var u=(el.contentWindow&&file(el.contentWindow))||el.getAttribute('src');
+      fr.src=u; document.getElementById('bvt').textContent=el.title||''; bv.classList.add('on'); document.body.classList.add('bvopen');
+      setTimeout(function(){ try{ fr.contentWindow.focus(); }catch(e){} },300); },
+    close:function(){ if(!bv.classList.contains('on')) return;
+      var h=null; try{ h=fr.contentWindow.location.hash; }catch(e){}
+      if(src && h){ try{ src.contentWindow.location.hash=h; }catch(e){} }
+      bv.classList.remove('on'); document.body.classList.remove('bvopen'); fr.src='about:blank';
+      if(src){ src.scrollIntoView({block:'center'}); } }
+  };
+  document.getElementById('bvclose').onclick=function(){ WBIG.close(); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') WBIG.close(); });
+  document.querySelectorAll('a.deckfs[data-big]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); WBIG.open(a.parentNode.querySelector('iframe')); });
+  });
+})();
+</script>
 </body>
 </html>
