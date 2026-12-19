@@ -107,10 +107,22 @@
   .plabel.sechead::before{content:"";position:absolute;left:0;top:12px;bottom:2px;width:5px;border-radius:4px;background:linear-gradient(180deg,#4285f4,#9b72cb)}
   .plabel.sechead span{font-size:.86rem}
   .prompt-box{background:#fff;border:1px solid #d4e2ff;border-radius:14px;padding:16px 92px 16px 18px;font-size:.9rem;color:var(--ink);line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;position:relative;margin:6px 0;}
+  /* 프롬프트 블링 */
+  .prompt-box{--pc:234,67,53;--pb:#fff7f6;background:linear-gradient(135deg,var(--pb) 0%,#fff 55%,var(--pb) 100%);border:1.5px solid rgba(var(--pc),.28);box-shadow:0 8px 26px rgba(var(--pc),.13),0 0 0 4px rgba(var(--pc),.05);overflow:hidden}
+  .prompt-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgba(var(--pc),.15),rgba(var(--pc),.85),#fbbc04,rgba(var(--pc),.85),rgba(var(--pc),.15));background-size:200% 100%;animation:pshine 4s linear infinite}
+  .prompt-box::after{content:"✦ 프롬프트";position:absolute;left:14px;top:12px;font-size:.68rem;font-weight:800;letter-spacing:.5px;color:rgb(var(--pc));opacity:.75;white-space:nowrap}
+  .prompt-box[data-tone="blue"]{--pc:26,115,232;--pb:#f3f8ff}
+  .prompt-box[data-tone="purple"]{--pc:123,91,214;--pb:#f7f3ff}
+  .prompt-box[data-tone="green"]{--pc:24,128,56;--pb:#f2fbf5}
+  .prompt-box[data-tone="gold"]{--pc:227,116,0;--pb:#fff8ec}
+  .prompt-box:hover{box-shadow:0 10px 32px rgba(var(--pc),.2),0 0 0 4px rgba(var(--pc),.08)}
+  @keyframes pshine{to{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){.prompt-box::before{animation:none}}
   .prompt-box input.blank{font:inherit;color:#d93025;font-weight:700;border:0;border-bottom:2px solid #d93025;background:#fff4f2;border-radius:6px 6px 0 0;padding:2px 8px;margin:0 2px;max-width:100%;outline:none}
   .prompt-box input.blank:focus{background:#ffe7e3}
   .prompt-box input.blank::placeholder{color:#e8a39c;font-weight:500}
   .prompt-box .copy{position:absolute;top:10px;right:10px;background:#1967d2;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:34px;font:600 .78rem/1 inherit;cursor:pointer;box-shadow:0 3px 10px rgba(25,103,210,.3);}
+  .prompt-box{padding-top:38px}
   .prompt-box .copy.ok{background:var(--teal);}
   .exshot{margin:4.5em 0 6px;border:2px solid #d7cdf4;border-radius:16px;background:#faf8ff;padding:12px 14px}
   .exshot .exh{font-weight:800;color:#5b3fb5;margin-bottom:8px}
@@ -277,11 +289,11 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 
   .grid.two-prompts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px}
   @media(max-width:600px){.grid.two-prompts{grid-template-columns:minmax(0,1fr)}}
-  .grid.two-prompts.vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .grid.vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
   .vsmark{align-self:stretch;display:flex;align-items:flex-start;padding-top:2px;justify-content:center;position:relative;min-width:46px}
   .vsmark::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #d2c6f5}
   .vsmark span{position:relative;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(123,91,214,.35)}
-  @media(max-width:600px){.grid.two-prompts.vs{grid-template-columns:minmax(0,1fr)}.vsmark{min-height:52px}.vsmark::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:2px dashed #d2c6f5}}
+  @media(max-width:600px){.grid.vs{grid-template-columns:minmax(0,1fr)}.vsmark{min-height:52px}.vsmark::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:2px dashed #d2c6f5}}
   .two-prompts .prompt-box{padding-top:44px}
   .two-prompts .prompt-box{font-size:.86rem}
   .ocard{margin-top:6px}
@@ -389,7 +401,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </div>
       <div style="height:3.2em" aria-hidden="true"></div>
       <div class="card" style="border:2px solid #aecbfa;display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-bottom:1em"><p style="margin:0;flex:1;min-width:16em"><b>① 아래 프롬프트에서 ‘복사’</b> → <b>② 제미나이 열기</b> → <b>③ 채팅창에 붙여 넣고 보내기</b>. 학교 구글 계정으로 로그인돼 있는지 확인해요.</p><a class="btnlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기</a></div>
-      <div class="grid grid-2 two-prompts">
+      <div class="grid grid-2 two-prompts vs">
         <div><p class="plabel">① 제미나이 채팅 — 아직 못 정했어요</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button><mark class="mk">나는 고등학교 1학년이고 아직 희망 학과를 못 정했어. 내 학교생활을 바탕으로 맞는 학과를 찾을 수 있게 <b style="color:#d93025">질문을 3개만 해 줘.</b> <b>한 번에 하나씩 묻고, 내 답을 듣고 다음 질문을 해.</b></mark>
 
@@ -404,7 +416,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
             <a href="https://share.gemini.google/i7EWF9bYZAk7" target="_blank" rel="noopener"><b>이과 예시</b> 정보 시간 파이썬 · 데이터 탐구 → 컴퓨터공학 · 경영</a>
             <a href="https://share.gemini.google/fohjaD6fkId6" target="_blank" rel="noopener"><b>문과 예시</b> 통합사회 시장경제 · 축제 부스 → 경영 · 시각디자인</a>
           </div></div>
-        <div><p class="plabel">① 제미나이 채팅 — 이미 정했어요</p>
+        <div class="vsmark" aria-label="또는"><span>VS</span></div><div><p class="plabel">① 제미나이 채팅 — 이미 정했어요</p>
       <div class="prompt-box"><button class="copy" type="button">복사</button><mark class="mk">나는 고등학교 1학년이고 <input class="blank" type="text" placeholder="예: 간호, 게임 개발, 경영" aria-label="가고 싶은 방향" size="16"> 쪽으로 가고 싶어. 이 방향이 나와 맞는지 내 학교생활로 확인할 수 있게 <b style="color:#d93025">질문을 3개만 해 줘.</b> <b>한 번에 하나씩 묻고, 내 답을 듣고 다음 질문을 해.</b></mark>
 
 1/3은 이 방향과 이어지는 1학년 과목과 단원, 2/3은 수행평가·탐구·동아리·독서 중 이 방향과 관련해 해 본 활동, 3/3은 이 방향에서 해 보고 싶은 일을 물어 줘. 질문마다 고를 수 있는 <b>예시 답 3개</b>를 ①②③으로 같이 보여 줘. 내가 번호로만 답해도 되고, 직접 써도 돼.
@@ -593,14 +605,14 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       
       <ol class="steprow"><li><span>노트북에 <b>편제표</b> 넣기</span></li><li><span><b>언제·어느 묶음</b>인지 묻기</span></li><li><span><b>과목 지도</b>에서 확인하고 1·2·3순위 짜기</span></li></ol>
       <p class="plabel sechead">① 노트북에 편제표 넣기 <span style="font-weight:600;color:#7b5bd6">· 자료가 두 개가 되면 AI가 둘을 함께 봐요</span></p>
-      <div class="grid grid-2" style="gap:12px;margin:10px 0 12px">
+      <div class="grid grid-2 vs" style="gap:12px;margin:10px 0 12px">
           <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">선생님 노트북 사본이면</h3><p style="margin:0;font-size:.88rem">왼쪽 출처에 <b>편제표가 이미 들어 있어요.</b> 바로 아래 프롬프트를 넣어요.</p></div>
-          <div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">직접 만든 노트북이면</h3><p style="margin:0 0 8px;font-size:.88rem">먼저 <b>‘① 편제표 열어 보기’</b>로 드라이브에서 한 번 열어요. 그다음 <b>소스 추가 → Google Drive → 최근 문서</b>에 편제표가 보이면 골라요. 안 보이면 ‘편제표 받기’로 내려받아 <b>파일 업로드</b>로 올려요. (30초쯤 걸려요)</p><div class="btnrow3"><a class="btnlink ghost" href="https://drive.google.com/file/d/1N03Ox2uHy6uiz6nl_XME5zP_CA8T-EVJ/view" target="_blank" rel="noopener">① 편제표 열어 보기</a><a class="btnlink" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 받기 (PDF)</a></div></div>
+          <div class="vsmark" aria-label="또는"><span>VS</span></div><div class="card" style="padding:12px 14px"><h3 style="margin:0 0 4px;font-size:.98rem">직접 만든 노트북이면</h3><p style="margin:0 0 8px;font-size:.88rem">먼저 <b>‘① 편제표 열어 보기’</b>로 드라이브에서 한 번 열어요. 그다음 <b>소스 추가 → Google Drive → 최근 문서</b>에 편제표가 보이면 골라요. 안 보이면 ‘편제표 받기’로 내려받아 <b>파일 업로드</b>로 올려요. (30초쯤 걸려요)</p><div class="btnrow3"><a class="btnlink ghost" href="https://drive.google.com/file/d/1N03Ox2uHy6uiz6nl_XME5zP_CA8T-EVJ/view" target="_blank" rel="noopener">① 편제표 열어 보기</a><a class="btnlink" href="wirye-hanbit-2026-curriculum.pdf" target="_blank" rel="noopener" download>편제표 받기 (PDF)</a></div></div>
         </div>
       <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">② 내 권장과목, 언제 열릴까? <span style="font-weight:600;color:#7b5bd6">· 편제표 RAG + CoT: 생각할 단계를 1) 2) 3)으로 정해 줘요</span></p>
       <p class="hint" style="margin:0 0 8px">2단계와 <b>같은 채팅</b>에 이어서 넣어요.</p>
-      <div class="prompt-box" style="background:#fff7f6;border:2px solid #f6aea9;box-shadow:0 0 0 4px rgba(234,67,53,.06),0 8px 28px rgba(234,67,53,.22)"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해. 소스에서 확실하지 않으면 추측하지 말고 '확인 필요', 편제표에 없는 과목은 '편제표에 없음'이라고 적어 줘.
+      <div class="prompt-box" data-tone="red" style="border-width:2px"><button class="copy" type="button">복사</button>편제표 소스와 위 2단계 표 답만 사용해. 소스에서 확실하지 않으면 추측하지 말고 '확인 필요', 편제표에 없는 과목은 '편제표에 없음'이라고 적어 줘.
 내 권장과목: <input class="blank" type="text" placeholder="예: 기하, 미적분Ⅱ, 물리학" aria-label="내 권장과목" size="22" data-rankall="1">
 
 1) 과목마다 우리 학교에서 언제 열리는지 표로 정리해 줘.
@@ -1079,6 +1091,9 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
     e.preventDefault(); go(h);
   },true);
 })();
+</script>
+<script>
+(function(){ var T=['red','blue','purple','gold','green']; document.querySelectorAll('.prompt-box').forEach(function(b,i){ if(!b.dataset.tone) b.dataset.tone=T[i%T.length]; }); })();
 </script>
 <script type="module" src="fbsync.js"></script>
 <div id="bigview" role="dialog" aria-modal="true" aria-label="크게 보기"><span class="bvt" id="bvt"></span><button type="button" class="bvclose" id="bvclose">✕ 교안으로 돌아가기 (Esc)</button><iframe id="bvframe" title="크게 보기" data-big="1" allowfullscreen></iframe></div>
