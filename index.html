@@ -218,6 +218,21 @@
   .heroqr b{color:#1967d2}
   .hero h1,.hero .sub,.hero .meta-row{max-width:calc(100% - clamp(200px,22vw,300px))}
   @media(max-width:860px){.heroqr{display:none}.hero h1,.hero .sub,.hero .meta-row{max-width:none}}
+  .tcl{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px;counter-reset:t}
+  .tcl li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8f9fb;border:1.5px solid #e6e8ee;border-radius:14px;padding:10px 12px;counter-increment:t}
+  .tcl li.ok{background:#e9f7f1;border-color:#9fd8c2}.tcl li.no{background:#fdecea;border-color:#f3b2aa}
+  .tcl .tq{flex:1;min-width:220px;line-height:1.6}
+  .tcl .tq:before{content:counter(t);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#243551;color:#fff;font-size:.8rem;font-weight:800;margin-right:8px}
+  .tcl .tq .btnlink{margin-left:8px;display:inline-block;padding:4px 10px;font-size:.85rem}
+  .tyn{display:flex;gap:6px}
+  .tyn button{border:1.5px solid #cfd5e3;background:#fff;border-radius:10px;padding:7px 11px;font-weight:800;font-size:.88rem;cursor:pointer;color:#3c4352}
+  .tcl li.ok .tyn button[data-v="1"]{background:#1e8e5a;border-color:#1e8e5a;color:#fff}
+  .tcl li.no .tyn button[data-v="0"]{background:#d93025;border-color:#d93025;color:#fff}
+  .tres{margin-top:10px;font-weight:800;border-radius:12px;padding:0}
+  .tres.ok{background:#e9f7f1;color:#12705f;padding:10px 12px}.tres.no{background:#fdecea;color:#b3261e;padding:10px 12px}
+  .tres a{color:inherit}
+  .tfaq{margin-top:10px;font-size:.9rem}.tfaq summary{cursor:pointer;font-weight:800;color:#1967d2}.tfaq ul{margin:6px 0 0;padding-left:18px;line-height:1.7}
+  
   /* 탭 */
   body.tabbed [data-tab]:not(.tab-on){display:none!important}
   body.tabbed .hands-top{display:none}
@@ -377,7 +392,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
 <section id="setup" data-tab="home"><div class="wrap">
   <span class="eyebrow">사전 세팅</span><span class="tmin">수업 전</span>
   <h2 class="sec">시작 전에 · 크롬과 구글 계정 준비</h2>
-  <p class="lead">아래 3가지를 먼저 해 두면 실습이 막히지 않아요.</p>
+  <p class="lead">아래 4가지를 먼저 해 두면 실습이 막히지 않아요.</p>
   <div class="grid" style="gap:14px">
   <div class="card chromecard" id="chromecard"><h3>① 크롬으로 열기</h3>
     <p>오늘 실습(제미나이, 제미나이 노트북, 구글 드라이브)은 모두 <b>크롬</b>에서 해요. 다른 앱이나 브라우저에서 열면 로그인이 풀리거나, 드라이브 ‘최근 문서’가 안 보일 수 있어요.</p>
@@ -389,8 +404,22 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <p>크롬 오른쪽 위 동그란 프로필을 눌러 로그인해요. <b>학교 구글 계정</b>이나 내 구글 계정을 써요. 이미 로그인돼 있으면 넘어가요.</p>
     <div class="cbtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><a class="btnlink" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 계정 로그인하기</a><a class="btnlink ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">로그인 확인 · 제미나이 열기</a></div>
     <p class="hint" style="margin-top:8px">제미나이가 열리고 오른쪽 위에 내 프로필이 보이면 준비 끝이에요.</p></div>
-  <div class="card" id="loanacct"><h3>③ 계정이 없으면 · 선생님 계정 빌리기</h3>
-    <p>구글 계정이 없거나 로그인이 안 되면, 내 <b>반·번호</b>에 맞는 계정으로 로그인해요. <b>비밀번호는 선생님이 칠판이나 종이로 알려 줘요.</b> (이 페이지에는 적지 않아요.)</p>
+  <div class="card" id="toolcheck"><h3>③ 제미나이·노트북이 열리는지 확인</h3>
+    <p>버튼을 눌러 열어 보고, 되면 <b>✓ 돼요</b>, 안 되면 <b>✕ 안 돼요</b>를 눌러요. 하나라도 안 되면 ④로 가요.</p>
+    <ol class="tcl">
+      <li data-k="gem"><div class="tq"><b>제미나이</b> · 채팅창에 “안녕”을 쳐서 <b>답이 오면</b> 성공<a class="btnlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기</a></div><div class="tyn"><button type="button" data-v="1">✓ 돼요</button><button type="button" data-v="0">✕ 안 돼요</button></div></li>
+      <li data-k="nb"><div class="tq"><b>제미나이 노트북</b> · <b>‘새 노트북 만들기’</b>가 보이면 성공<a class="btnlink" href="https://notebook.google.com" target="_blank" rel="noopener">노트북 열기</a></div><div class="tyn"><button type="button" data-v="1">✓ 돼요</button><button type="button" data-v="0">✕ 안 돼요</button></div></li>
+      <li data-k="copy"><div class="tq"><b>선생님 노트북</b> · 열리고 오른쪽 위 <b>‘사본 만들기’</b>(복사)가 되면 성공<a class="btnlink" href="https://notebook.google.com/notebook/85034c55-2f1f-4149-a22c-32abd78f3c87" target="_blank" rel="noopener">선생님 노트북 열기</a></div><div class="tyn"><button type="button" data-v="1">✓ 돼요</button><button type="button" data-v="0">✕ 안 돼요</button></div></li>
+      <li data-k="studio"><div class="tq"><b>스튜디오 메뉴</b> · 노트북 오른쪽(태블릿은 위쪽 탭) <b>‘스튜디오’</b>에 <b>사이트 도구 · 인포그래픽 · 만화</b>가 모두 보이면 성공</div><div class="tyn"><button type="button" data-v="1">✓ 돼요</button><button type="button" data-v="0">✕ 안 돼요</button></div></li>
+    </ol>
+    <div class="tres" id="tres"></div>
+    <details class="tfaq"><summary>이런 화면이 나오면?</summary><ul>
+      <li><b>“사용할 수 없음 / 관리자에게 문의”</b> → 학교 계정에서 아직 꺼져 있는 거예요. ④ 선생님 계정을 빌려요.</li>
+      <li><b>로그인 화면만 계속 나와요</b> → ②로 돌아가 크롬에 로그인했는지 확인해요.</li>
+      <li><b>사이트 도구·만화만 안 보여요</b> → 크롬·앱을 업데이트하고 새로고침해요. 그래도 없으면 짝꿍 화면으로 같이 하거나 ④로 가요.</li>
+    </ul></details></div>
+  <div class="card" id="loanacct"><h3>④ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
+    <p>③에서 안 되는 게 있거나 구글 계정이 없으면, 내 <b>반·번호</b>에 맞는 계정으로 로그인해요. <b>비밀번호는 선생님이 칠판이나 종이로 알려 줘요.</b> (이 페이지에는 적지 않아요.)</p>
     <div id="acctlist" class="note" style="margin-top:8px">계정 목록 준비 중이에요.</div>
     <p class="hint" style="margin-top:8px">수업이 끝나면 크롬 프로필에서 <b>로그아웃</b>해요. 빌린 계정에는 이름·점수 같은 개인정보를 적지 않아요.</p></div>
   </div>
@@ -1269,6 +1298,16 @@ ov.addEventListener('click',function(){ov.style.display='none'});document.addEve
   addEventListener('hashchange',function(){route(location.hash)});
   route(location.hash);
 })();
+</script>
+<script>
+(function(){var K='wirye_check_v1',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+var box=document.getElementById('toolcheck');if(!box)return;
+function draw(){var lis=box.querySelectorAll('.tcl li'),n=0,no=[];lis.forEach(function(li){var v=S[li.dataset.k];li.classList.toggle('ok',v===1);li.classList.toggle('no',v===0);if(v===1)n++;if(v===0)no.push(li.querySelector('b').textContent)});
+var r=document.getElementById('tres');if(no.length){r.className='tres no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+' → <a href="#loanacct">④ 선생님 계정 빌리기</a>로 가서 그 계정으로 다시 확인해요.'}
+else if(n===lis.length){r.className='tres ok';r.innerHTML='✅ 모두 돼요! 오늘 실습 준비 끝이에요.'}else{r.className='tres';r.innerHTML=''}
+if(window.onToolCheck)window.onToolCheck(S,n,no)}
+box.addEventListener('click',function(e){var b=e.target.closest('.tyn button');if(!b)return;var k=b.closest('li').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw()});
+draw()})();
 </script>
 </body>
 </html>
