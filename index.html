@@ -157,6 +157,8 @@
   .fixbox .fxt{margin:8px 0 0;font-size:.82rem;color:#5f6368;line-height:1.55}
   @media(max-width:700px){.fixbox .fxg{grid-template-columns:1fr}}
   button.btnlink{border:0;cursor:pointer;font:inherit}
+  .cardlink{display:inline-block;margin-top:8px;font-size:.86rem;font-weight:700;color:#1a73e8;text-decoration:none}
+  .cardlink:hover{text-decoration:underline}
   .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
   .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
@@ -572,10 +574,10 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <div style="height:2.4em" aria-hidden="true"></div>
       <p class="plabel sechead">듣고 싶은데 우리 학교에 없거나 놓쳤다면</p>
       <div class="grid grid-2" style="margin-top:6px">
-        <div class="card"><span class="kn">1</span><h3>경기이음온학교</h3><p>학교에서 열기 어려운 과목을 실시간 원격수업으로 들어요.</p></div>
-        <div class="card"><span class="kn">2</span><h3>공동교육과정</h3><p>듣는 학생이 적은 과목이나 심화 과목을 여러 학교가 함께 열어요.</p></div>
-        <div class="card"><span class="kn">3</span><h3>학교 밖 학점 인정 · 이중학점</h3><p>지역 기관이나 대학이 여는 강좌도 학점으로 인정받을 수 있어요.</p></div>
-        <div class="card"><span class="kn">4</span><h3>온라인 이수</h3><p>출석이 모자라 못 딴 학점은 온라인 학습 플랫폼에서 다시 채워요.</p></div>
+        <div class="card"><span class="kn">1</span><h3>경기이음온학교</h3><p>학교에서 열기 어려운 과목을 실시간 원격수업으로 들어요.</p><a class="cardlink" href="https://gg-ieumon.goesw.kr" target="_blank" rel="noopener">경기이음온학교 누리집 →</a></div>
+        <div class="card"><span class="kn">2</span><h3>공동교육과정</h3><p>듣는 학생이 적은 과목이나 심화 과목을 여러 학교가 함께 열어요.</p><a class="cardlink" href="https://more.goe.go.kr/hagjeomje/" target="_blank" rel="noopener">경기 고교학점제 지원센터 →</a></div>
+        <div class="card"><span class="kn">3</span><h3>학교 밖 학점 인정 · 이중학점</h3><p>지역 기관이나 대학이 여는 강좌도 학점으로 인정받을 수 있어요.</p><a class="cardlink" href="https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2324895" target="_blank" rel="noopener">경기공유학교 · 고교-대학 학점인정 안내 →</a></div>
+        <div class="card"><span class="kn">4</span><h3>온라인 이수</h3><p>출석이 모자라 못 딴 학점은 온라인 학습 플랫폼에서 다시 채워요.</p><a class="cardlink" href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/e2b13ae0-cb1b-49f0-a7d0-9d90c781c606.pdf" target="_blank" rel="noopener">2026 학점 이수 인정 방안 (PDF) →</a></div>
       </div>
       <div class="note"><b>신청은 학교를 통해서 해요.</b> 2학년 과목 수요조사 때 담임 선생님이나 교육과정 담당 선생님께 말해요. 대학은 학교에 없어서 못 들은 것과 있었는데 안 들은 것을 다르게 봐요.</div>
       <a class="btnlink ghost" href="https://more.goe.go.kr/hagjeomje/" target="_blank" rel="noopener">경기 고교학점제 지원센터</a>
@@ -583,7 +585,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <li>“한 번만 열리는 과목은 그 학기를 놓치면 끝”이라는 것도 한 줄 덧붙여 주세요. 예: 미적분Ⅱ는 3-1 택1에서만 열려요.</li>
         <li>지도의 ‘앞 과목’ 경고는 편제표에서 같은 줄로 이어진 과목 기준이에요. 실제 선수 관계는 천민경 선생님 확인이 필요해요.</li>
         <li><a href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/03/bdfa75f5-7365-4c7d-825d-3424a5928941.pdf" target="_blank" rel="noopener">경기도교육청 2026 고교학점제 학생 안내 PDF</a>: 네 가지 길의 원본. 신청 방법·시기는 여기에도 없음</li>
-        <li>경기이음온학교 단독 홈페이지는 못 찾음. 위례한빛고 신청 시기와 방법은 천민경 선생님께 확인</li>
+        <li>카드 링크: ① 경기이음온학교 누리집 ② 경기 고교학점제 지원센터 ③ 도교육청 보도자료(경기공유학교 학점인정형·고교-대학 학점인정) ④ 도교육청 「2026 고교학점제 및 학점 이수 인정 방안」 3부(미이수 학생 학점 취득). 위례한빛고 신청 시기와 방법은 천민경 선생님께 확인</li>
       </ul></div></details>
     </div>
   </div>
