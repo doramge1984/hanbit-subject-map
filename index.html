@@ -143,6 +143,16 @@
   .ttable th,.ttable td{border:1px solid #e3e6ec;padding:5px 4px}
   .ttable th{background:#f1f3f8}
   .ttable td.e{color:#bdc1c6}
+  .fixbox{background:#f6f7f9;border:1px dashed #c4c9d2;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+  .fixbox .fxh{font-weight:800;font-size:.9rem;color:#5f6368;margin-bottom:6px}
+  .fixbox .fxh span{font-weight:600;font-size:.8rem}
+  .fixbox .fxg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px}
+  .fixbox .fxg div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.82rem}
+  .fixbox .fxg b{color:#5f6368;margin-right:2px}
+  .fixbox .fxg span{background:#e8eaed;color:#5f6368;border-radius:999px;padding:2px 9px;text-decoration:line-through;text-decoration-color:#9aa0a6}
+  .fixbox .fxg span.m{background:#dadce0;color:#3c4043;font-weight:700}
+  .fixbox .fxt{margin:8px 0 0;font-size:.82rem;color:#5f6368;line-height:1.55}
+  @media(max-width:700px){.fixbox .fxg{grid-template-columns:1fr}}
   .exlinks{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:10px 12px;background:#f6f3fd;border:1px solid #e4dcf7;border-radius:12px;font-size:.86rem}
   .exlinks .exh{font-weight:700;color:#7b5bd6;font-size:.8rem}
   .exlinks a{color:#243551;text-decoration:none;line-height:1.5}
@@ -453,7 +463,17 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <p class="plabel">내 권장과목 1·2·3순위 적기 <span style="font-weight:600;color:#7b5bd6">· 3단계 과목 지도로 이어져요</span></p>
       <div class="card rankcard">
         <div class="tonly demorow"><span>강사 시연 · 예시 순위 넣기</span><button type="button" data-rdemo="sci">이과 · 컴퓨터공학</button><button type="button" data-rdemo="hum">문과 · 경영</button><button type="button" data-rdemo="nur">간호</button><button type="button" data-rdemo="clr" class="dc">비우기</button></div>
-        <p class="hint" style="margin:0 0 6px">표2에서 많이 나온 과목 중 <b>우리 학교에서 내가 골라야 하는 과목</b>을 적어요. 대수·미적분Ⅰ·확률과 통계처럼 모두 듣는 과목은 빼요.</p>
+        <p class="hint" style="margin:0 0 8px">표2에서 많이 나온 과목 중 <b>우리 학교에서 내가 골라야 하는 과목</b>만 적어요. 아래 회색 과목은 <b>모두 듣는 과목</b>이라 빼요.</p>
+        <div class="fixbox">
+          <div class="fxh">우리 학교에서 모두 듣는 과목 <span>· 학교 지정 · 안 적어도 돼요</span></div>
+          <div class="fxg">
+            <div><b>2-1</b><span>문학</span><span class="m">대수</span><span>영어Ⅰ</span><span>스포츠 생활1</span></div>
+            <div><b>2-2</b><span>독서와 작문</span><span class="m">미적분Ⅰ</span><span>영어Ⅱ</span><span>스포츠 생활2</span></div>
+            <div><b>3-1</b><span>화법과 언어</span><span class="m">확률과 통계</span><span>영어독해와 작문</span><span>스포츠 문화</span></div>
+            <div><b>3-2</b><span>독서토론과 글쓰기</span><span class="m">실용 통계</span><span>심화영어</span><span>스포츠 과학</span></div>
+          </div>
+          <p class="fxt">표2에 <b>대수 · 미적분Ⅰ · 확률과 통계</b>가 나와도 지워요. 1학년 공통수학·통합과학 같은 과목도 모두 들어요. 남은 <b>기하 · 미적분Ⅱ · 물리학</b> 같은 과목이 내가 고를 과목이에요.</p>
+        </div>
         <p class="hint" style="margin:0 0 10px"><b>가장 중요한 과목을 1번, 그다음을 2번</b>에 하나씩 적어요. 나머지는 <b>3번에 모두</b> 적어요.</p>
         <div class="rankrow"><label><span>1</span><input data-rank="0" placeholder="예: 기하"></label><label><span>2</span><input data-rank="1" placeholder="예: 미적분Ⅱ"></label><label><span>3</span><input data-rank="2" placeholder="예: 물리학"></label></div>
         <p class="hint" id="rankstat" style="margin:8px 0 0">1단계 카드의 반·번호가 있으면 선생님 화면에 함께 저장돼요.</p>
