@@ -374,6 +374,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   .tboard{display:none !important}
   body.tm .tboard{display:grid !important}
   body.tm .tonly{display:flex}
+  body.tm .tonly.tblock{display:block}
 </style>
 </head>
 <body>
@@ -462,11 +463,11 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step1" data-tab="step1">
     <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
+      <div class="tonly tblock"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 메타프롬프트 웹PPT</p>
       <div class="deckbox">
         <iframe src="meta.html" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
-        
       </div>
-      <div style="height:3.2em" aria-hidden="true"></div>
+      <div style="height:3.2em" aria-hidden="true"></div></div>
       <div class="card" style="border:2px solid #aecbfa;display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-bottom:1em"><p style="margin:0;flex:1;min-width:16em"><b>① 아래 프롬프트에서 ‘복사’</b> → <b>② 제미나이 열기</b> → <b>③ 채팅창에 붙여 넣고 보내기</b>. 학교 구글 계정으로 로그인돼 있는지 확인해요.</p><a class="btnlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기</a></div>
       <div class="grid grid-2 two-prompts vs">
         <div><p class="plabel">① 제미나이 채팅 — 아직 못 정했어요</p>
