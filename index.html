@@ -235,6 +235,7 @@
   
   .acg{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px dashed #e3e6ee}.acg b{color:#243551;font-size:.9rem}.acg span{display:flex;flex-wrap:wrap;gap:5px}.acg code{background:#eef3fd;color:#1a4fb8;border-radius:7px;padding:2px 7px;font-weight:700;font-size:.86rem}
   .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
+  [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
   .acsel{display:flex;gap:10px;flex-wrap:wrap}.acsel label{display:flex;align-items:center;gap:8px;font-weight:800;color:#243551;background:#f1f3f8;border-radius:12px;padding:8px 12px}.acsel select{font:inherit;font-size:1.05rem;font-weight:800;border:1.5px solid #c9d7f5;border-radius:10px;padding:6px 10px;background:#fff;color:#1a4fb8}
   .acb{border:1.5px solid #c9d7f5;background:#eef3fd;color:#1a4fb8;border-radius:10px;padding:7px 11px;font-weight:800;font-size:.95rem;cursor:pointer}
   .acb.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
@@ -505,15 +506,15 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <div class="tonly demorow"><span>강사 시연 · 예시 카드 넣기</span><button type="button" data-demo="sci">이과 · 컴퓨터공학</button><button type="button" data-demo="hum">문과 · 경영</button><button type="button" data-demo="nur">간호</button><button type="button" id="democlear" class="dc">비우기</button></div>
       <div class="card ocard" id="ocard">
         <div class="ofields me">
-          <label>반<input data-me="cls" inputmode="numeric" placeholder="예: 3"></label>
-          <label>번호<input data-me="num" inputmode="numeric" placeholder="예: 15"></label>
+          <label>반<select data-me="cls"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+          <label>번호<select data-me="num"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label>
           <label>닉네임<input data-me="nick" placeholder="실명 말고 별명"></label>
         </div>
         <p class="hint" style="margin:6px 0 12px;font-size:.76rem">실명은 적지 않아요. 반·번호·닉네임과 아래 카드가 선생님 화면에 모이고, 2·3단계에서 이어서 써요.</p>
         <div class="ofields">
           <label>희망 학과<input data-k="want" placeholder="예: 컴퓨터공학"></label>
           <label>비슷한 학과<input data-k="near" placeholder="예: 수학교육"></label>
-          <label>검색 낱말 <small style="color:#80868b;font-weight:600">(선택)</small><input data-k="kw" placeholder="비워도 돼요 · 예: 인공지능"></label>
+          <label>검색 낱말 (선택)<input data-k="kw" placeholder="비워도 돼요 · 예: 인공지능"></label>
         </div>
         <div class="obar"><button type="button" class="btnlink" id="ocopy" style="margin:0">카드 복사</button><span class="hint" id="ostat">반·번호를 먼저 적어 주세요.</span></div>
       </div>
@@ -1151,12 +1152,12 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   var K='wirye_card_v1', data={}, st=document.getElementById('ostat');
   try{data=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){data={};}
   function me(){try{return JSON.parse(localStorage.getItem('wirye_me')||'{}')||{};}catch(e){return {};}}
-  var ins=box.querySelectorAll('input[data-k]'), mes=box.querySelectorAll('input[data-me]');
+  var ins=box.querySelectorAll('input[data-k]'), mes=box.querySelectorAll('[data-me]');
   function fill(){ ins.forEach(function(i){ i.value=data[i.dataset.k]||''; }); var m=me(); mes.forEach(function(i){ i.value=m[i.dataset.me]||''; }); }
   fill();
   function keep(){ try{localStorage.setItem(K,JSON.stringify(data));}catch(e){} }
   ins.forEach(function(i){ i.addEventListener('input',function(){ data[i.dataset.k]=i.value; keep(); if(window.WFB){var o={};o[i.dataset.k]=i.value;WFB.save(o);} else st.textContent='이 태블릿에 저장했어요 ✓'; }); });
-  mes.forEach(function(i){ i.addEventListener('input',function(){ var m=me(); m[i.dataset.me]=i.value.trim(); try{localStorage.setItem('wirye_me',JSON.stringify(m));}catch(e){} if(window.WFB){WFB.setMe(m); WFB.save({want:data.want||'',near:data.near||'',kw:data.kw||'',subj:data.subj||''});} }); });
+  mes.forEach(function(i){ i.addEventListener(i.tagName==='SELECT'?'change':'input',function(){ var m=me(); m[i.dataset.me]=i.value.trim(); try{localStorage.setItem('wirye_me',JSON.stringify(m));}catch(e){} if(window.WFB){WFB.setMe(m); WFB.save({want:data.want||'',near:data.near||'',kw:data.kw||'',subj:data.subj||''});} var ab=document.getElementById('acban'),an=document.getElementById('acno'); if(ab&&an&&i.tagName==='SELECT'){ if(m.cls&&+m.cls<10)ab.value=m.cls; if(m.num)an.value=m.num; ab.dispatchEvent(new Event('change')); } }); });
   function hook(){
     WFB.on(function(s){ st.textContent={saving:'저장하는 중…',saved:'선생님 화면에 저장했어요 ✓',needme:'반과 번호를 먼저 적어 주세요.',error:'인터넷 저장이 안 됐어요. 이 태블릿에는 남아 있어요.'}[s]||''; });
     var m=me(); st.textContent=(m.cls&&m.num)?'이어서 쓰면 자동으로 저장돼요.':'반·번호를 먼저 적어 주세요.';
