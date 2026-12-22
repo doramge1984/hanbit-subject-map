@@ -585,7 +585,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
           <label>비슷한 학과 (선택)<input data-k="near" placeholder="비워도 돼요"></label>
           <label>검색 낱말 (선택)<input data-k="kw" placeholder="비워도 돼요 · 예: 인공지능"></label>
         </div>
-        <div class="obar"><button type="button" class="btnlink" id="ocopy" style="margin:0">카드 복사</button><span class="hint" id="ostat">반·번호를 먼저 적어 주세요.</span></div>
+        <div class="obar"><button type="button" class="btnlink" id="ocopy" style="margin:0">📌 포스트잇 붙이기</button><span class="hint" id="ostat">반·번호를 먼저 적어 주세요.</span></div>
       </div>
       <div class="postwrap">
         <div class="mypost" id="mypost" hidden><span class="pin"></span><div class="pn"></div><div class="pw"></div><div class="pnear"></div><div class="pst">📌 선생님 벽에 붙었어요</div></div>
@@ -1269,7 +1269,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
     function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){st.textContent='복사가 안 되면 길게 눌러 직접 복사해요.';}document.body.removeChild(ta);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();
   }
-  document.getElementById('ocopy').addEventListener('click',function(){ copy(txt(),'복사했어요 ✓'); });
+  document.getElementById('ocopy').addEventListener('click',function(){ var m=me(); var w=(data.want||'').trim(); if(!m.cls||!m.num||!w){ st.textContent='반·번호와 희망 학과를 먼저 적어요.'; st.style.color='#c5221f'; return; } st.style.color=''; if(window.WFB){ WFB.setMe(m); WFB.save({want:data.want||'',near:data.near||'',kw:data.kw||''}); } var P=document.getElementById('mypost'); if(P){ P.hidden=false; var z=document.getElementById('mypost0'); if(z) z.hidden=true; P.style.animation='none'; P.offsetHeight; P.style.animation=''; } st.textContent='📌 선생님 벽에 붙었어요 ✓'; });
   // 2단계: 카드의 희망·비슷한 학과를 프롬프트 칸에 자동으로 채움(학생이 고칠 수 있음)
   var cf=document.querySelectorAll('input[data-card]');
   function sync(force){ cf.forEach(function(x){ var v=(data[x.dataset.card]||'').trim(); if(force||!x.dataset.touched){ x.value=v; } }); }
