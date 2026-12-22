@@ -127,16 +127,18 @@ S.forEach((_,k)=>{const d=document.createElement('i');d.title=(k+1)+'쪽';d.oncl
 function fit(){const vp=document.getElementById('vp');const sc=Math.min(vp.clientWidth/1300,vp.clientHeight/740);st.style.transform='scale('+sc+')';}
 function fragNext(){const f=[...S[i].querySelectorAll('.frag:not(.on)')];if(f.length){f[0].classList.add('on');(f[0].dataset.also||'').split(',').filter(Boolean).forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('on');});return true;}return false;}
 function next(){if(!fragNext())go(i+1);}
+function fragPrev(){const f=[...S[i].querySelectorAll('.frag.on')];if(f.length){const l=f[f.length-1];l.classList.remove('on');(l.dataset.also||'').split(',').filter(Boolean).forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on');});return true;}return false;}
+function prev(){if(!fragPrev())go(i-1);}
 function go(k){const back=k<i;i=Math.max(0,Math.min(S.length-1,k));S[i].querySelectorAll('.frag').forEach(f=>f.classList.toggle('on',back));S.forEach((s,n)=>s.classList.toggle('on',n===i));[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('cnt').textContent=(i+1)+' / '+S.length;const n=S[i].querySelector('.notes');nb.innerHTML=n?n.innerHTML:'(이 장은 강사 멘트가 없어요)';try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
-document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>next();
+document.getElementById('pv').onclick=()=>prev();document.getElementById('nx').onclick=()=>next();
 document.getElementById('nt').onclick=()=>nb.classList.toggle('on');
 document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
-document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='n'||e.key==='N')nb.classList.toggle('on');else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();else if(e.key==='Escape'){try{if(window.frameElement&&window.frameElement.dataset.big)window.parent.WBIG.close();}catch(_){}}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);});
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}else if(e.key==='n'||e.key==='N')nb.classList.toggle('on');else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();else if(e.key==='Escape'){try{if(window.frameElement&&window.frameElement.dataset.big)window.parent.WBIG.close();}catch(_){}}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);});
 let x0=null;document.getElementById('vp').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
 document.getElementById('vp').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){if(dx<0)next();else go(i-1);}x0=null;});
 document.getElementById('vp').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=document.getElementById('vp').getBoundingClientRect();if(e.clientX>r.left+r.width/2)next();else go(i-1);});
 const inFrame=window.self!==window.top;if(inFrame){const a=document.querySelector('#bar a[href="index.html"]');if(a)a.remove();const f=document.getElementById('fs');let P=null;try{P=window.parent.WBIG||null;}catch(e){}const big=!!(window.frameElement&&window.frameElement.dataset.big);if(big){f.textContent='✕ 교안으로';f.onclick=()=>P.close();}else{f.textContent='⛶ 크게 보기';f.onclick=()=>{if(P)P.open(window.frameElement);else window.open(location.pathname.split('/').pop()+location.hash,'_blank');};}}
-window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);fit();go(i);
+window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);try{new ResizeObserver(fit).observe(document.getElementById('vp'))}catch(e){}fit();go(i);
 })();
 </script>
 </body>

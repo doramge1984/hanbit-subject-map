@@ -169,7 +169,7 @@ let x0=null;document.getElementById('vp').addEventListener('touchstart',e=>{x0=e
 document.getElementById('vp').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){if(dx<0)next();else go(i-1);}x0=null;});
 document.getElementById('vp').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=document.getElementById('vp').getBoundingClientRect();if(e.clientX>r.left+r.width/2)next();else go(i-1);});
 const inFrame=window.self!==window.top;if(inFrame){const a=document.querySelector('#bar a[href="index.html"]');if(a)a.remove();const f=document.getElementById('fs');let P=null;try{P=window.parent.WBIG||null;}catch(e){}const big=!!(window.frameElement&&window.frameElement.dataset.big);if(big){f.textContent='✕ 교안으로';f.onclick=()=>P.close();}else{f.textContent='⛶ 크게 보기';f.onclick=()=>{if(P)P.open(window.frameElement);else window.open(location.pathname.split('/').pop()+location.hash,'_blank');};}}
-window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);fit();go(i);
+window.addEventListener('hashchange',()=>{const k=(parseInt(location.hash.slice(1),10)||1)-1;if(k!==i)go(k);});window.addEventListener('resize',fit);try{new ResizeObserver(fit).observe(document.getElementById('vp'))}catch(e){}fit();go(i);
 })();
 </script>
 </body>

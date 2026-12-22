@@ -250,8 +250,11 @@ body.tm .metarev{display:none}
 .mv.gone{opacity:0;transform:scale(.98);pointer-events:none}
 .mvreset{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:rgba(31,42,68,.75);color:#fff;font:inherit;font-size:.78rem;padding:5px 12px;cursor:pointer;opacity:0;transition:opacity .3s}
 .metarev.done .mvreset{opacity:1}
-.mvnext{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:#1a73e8;color:#fff;font:inherit;font-weight:800;font-size:clamp(.8rem,1.6vw,1.05rem);padding:8px 18px;cursor:pointer;box-shadow:0 4px 12px rgba(26,115,232,.35)}
+.mvnav{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.mvprev{border:0;border-radius:999px;background:rgba(31,42,68,.7);color:#fff;font:inherit;font-weight:700;font-size:clamp(.75rem,1.5vw,.95rem);padding:8px 14px;cursor:pointer}
+.mvnext{border:0;border-radius:999px;background:#1a73e8;color:#fff;font:inherit;font-weight:800;font-size:clamp(.8rem,1.6vw,1.05rem);padding:8px 18px;cursor:pointer;box-shadow:0 4px 12px rgba(26,115,232,.35)}
 .metarev.done .mvnext{display:none}
+.metarev.start .mvprev{display:none}
 .metarev{cursor:default}
 .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
@@ -504,7 +507,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="mv mvR"><span>▶ 한 번 더 누르면<br><b>메타프롬프트</b>는?</span></div>
         <div class="mv mvB"><span>▶ 마지막 한 줄</span></div>
         <button type="button" class="mvreset" aria-label="처음부터">↺ 처음부터</button>
-        <button type="button" class="mvnext" aria-label="다음">다음 ▶</button>
+        <div class="mvnav"><button type="button" class="mvprev" aria-label="이전">◀ 이전</button><button type="button" class="mvnext" aria-label="다음">다음 ▶</button></div>
       </div>
       <div class="tonly tblock"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 메타프롬프트 웹PPT (그림 → 이게 메타프롬프트 → 한 줄씩 켜 보기)</p>
       <div class="deckbox">
@@ -1445,8 +1448,8 @@ function fb(){var ta=document.createElement('textarea');ta.value=u;document.body
 (function(){document.addEventListener('click',function(e){var b=e.target.closest('.stychip2');if(!b)return;var inp=document.querySelector('input[data-style2]');if(!inp)return;inp.value=b.dataset.s;document.querySelectorAll('.stychip2').forEach(function(x){x.classList.toggle('on',x===b)});inp.dispatchEvent(new Event('input',{bubbles:true}));});})();
 </script>
 <script>(function(){var r=document.getElementById('metarev');if(!r)return;var v=[].slice.call(r.querySelectorAll('.mv')),k=0;
-function nx(){if(k<v.length){v[k++].classList.add('gone');if(k===v.length)r.classList.add('done')}}
-r.addEventListener('click',function(e){if(e.target.closest('.mvreset')){v.forEach(function(x){x.classList.remove('gone')});k=0;r.classList.remove('done');return}if(e.target.closest('.mvnext'))nx()});
-r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nx()}});})();</script>
+function st(){r.classList.toggle('start',k===0);r.classList.toggle('done',k===v.length)}function nx(){if(k<v.length){v[k++].classList.add('gone')}st()}function pv(){if(k>0){v[--k].classList.remove('gone')}st()}st();
+r.addEventListener('click',function(e){if(e.target.closest('.mvreset')){v.forEach(function(x){x.classList.remove('gone')});k=0;st();return}if(e.target.closest('.mvnext'))nx();else if(e.target.closest('.mvprev'))pv()});
+r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();nx()}else if(e.key==='ArrowLeft'){e.preventDefault();pv()}});})();</script>
 </body>
 </html>
