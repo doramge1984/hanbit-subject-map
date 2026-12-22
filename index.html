@@ -1394,7 +1394,7 @@ ov.addEventListener('click',function(e){if(e.target===ov)ov.style.display='none'
 </script>
 <script>
 (function(){var K='wirye_loan2',box=document.getElementById('acpick');if(!box)return;var bs=document.getElementById('acban'),ns=document.getElementById('acno');
-function id(){return bs.value&&ns.value?'aa'+bs.value+String(ns.value).padStart(2,'0')+'@aaj.kr':''}
+var MAPB={'11':'1','12':'2'};function id(){var b=MAPB[bs.value]||bs.value;return bs.value&&ns.value?'aa'+b+String(ns.value).padStart(2,'0')+'@aaj.kr':''}
 function draw(){var v=id();box.hidden=!v;if(v){document.getElementById('acid').textContent=v;document.getElementById('accopy').textContent='아이디 복사'}try{localStorage.setItem(K,JSON.stringify([bs.value,ns.value]))}catch(x){}}
 function copy(s,btn){function ok(){btn.textContent='✓ 복사했어요'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb();
  function fb(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}}
