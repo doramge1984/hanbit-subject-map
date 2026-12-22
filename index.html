@@ -258,6 +258,7 @@ body.tm #metarev{display:none}
 .mvslide img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:12px}
 .mvslide .nslist{display:flex;flex-direction:column;gap:2.5%;margin-top:2%;flex:1;min-height:0}.mvslide .nslist p{margin:0;background:#fff;border:2px solid #f4b4ad;border-radius:16px;padding:2.2% 3%;font-size:clamp(.66rem,1.75vw,1.35rem);line-height:1.45;font-weight:700;color:#1f2a44;display:flex;gap:.6em;align-items:flex-start}.mvslide .nslist p i{font-style:normal;text-align:left;flex:1}.mvslide .nslist p span{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:#e5534b;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900}.mvslide .nslist p em{font-style:normal;color:#b3261e;font-weight:800}
 .srcglow{position:absolute;border-radius:2.2vw;pointer-events:none;animation:srcglow 1.8s ease-in-out infinite}@keyframes srcglow{0%,100%{box-shadow:0 0 0 0 rgba(var(--g),0)}50%{box-shadow:0 0 22px 8px rgba(var(--g),.6)}}
+body:not(.tm) .metarev .mv{display:none!important}body:not(.tm) .metarev .mvnav .mvprev,body:not(.tm) .metarev .mvnav .mvnext,body:not(.tm) .metarev .mvreset{display:none!important}body:not(.tm) .metarev .srcglow{display:block}
 .mv.mvX{left:2.6%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:scale(1.25);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mv.mvX.gone{opacity:1;transform:scale(1);background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px) brightness(.9);backdrop-filter:blur(5px) brightness(.9);border-radius:14px}
 .mv.mvG{left:50.8%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:translateY(30px);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.5,.4,1)}
@@ -1239,10 +1240,11 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
 {
   const tb=document.getElementById('tbtn');
   const setT=on=>{document.body.classList.toggle('tm',on);tb.textContent=on?'강사 모드 켜짐':'강사 모드';tb.setAttribute('aria-pressed',on);try{localStorage.setItem('wirye_tm',on?'1':'0')}catch(e){}};
-  let on=location.hash==='#teacher';try{if(localStorage.getItem('wirye_tm')==='1')on=true}catch(e){}
+  let on=false;try{if(localStorage.getItem('wirye_tm')==='1')on=true}catch(e){}
   setT(on);
-  tb.addEventListener('click',()=>setT(!document.body.classList.contains('tm')));
-  addEventListener('hashchange',()=>{if(location.hash==='#teacher')setT(true)});
+  const ask=()=>{const v=prompt('강사 비밀번호를 넣어 주세요');return v==='1111'};
+  tb.addEventListener('click',()=>{if(document.body.classList.contains('tm')){setT(false);return}if(ask())setT(true);else{tb.textContent='비밀번호가 달라요';setTimeout(()=>{if(!document.body.classList.contains('tm'))tb.textContent='강사 모드'},1500)}});
+  addEventListener('hashchange',()=>{if(location.hash==='#teacher'&&!document.body.classList.contains('tm')&&ask())setT(true)});
 
   window.pclone=function(pb){const c=pb.cloneNode(true);const src=pb.querySelectorAll('input.blank');c.querySelectorAll('input.blank').forEach((x,i)=>{const v=(src[i].value||'').trim();x.replaceWith(document.createTextNode(v?v:(src[i].dataset.empty||'(          )')));});c.querySelectorAll('button').forEach(x=>x.remove());return c;};
   document.addEventListener('click',e=>{
@@ -1538,7 +1540,7 @@ function fb(){var ta=document.createElement('textarea');ta.value=u;document.body
 (function(){document.addEventListener('click',function(e){var b=e.target.closest('.stychip2');if(!b)return;var inp=document.querySelector('input[data-style2]');if(!inp)return;inp.value=b.dataset.s;document.querySelectorAll('.stychip2').forEach(function(x){x.classList.toggle('on',x===b)});inp.dispatchEvent(new Event('input',{bubbles:true}));});})();
 </script>
 <script>(function(){[].forEach.call(document.querySelectorAll('.metarev'),function(r){var v=[].slice.call(r.querySelectorAll('.mv')),k=0;
-function st(){r.classList.toggle('start',k===0);r.classList.toggle('done',k===v.length)}function nx(){if(k<v.length){v[k++].classList.add('gone')}st()}function pv(){if(k>0){v[--k].classList.remove('gone')}st()}st();
+function st(){r.classList.toggle('start',k===0);r.classList.toggle('done',k===v.length)}function T(){return document.body.classList.contains('tm')}function nx(){if(!T())return;if(k<v.length){v[k++].classList.add('gone')}st()}function pv(){if(!T())return;if(k>0){v[--k].classList.remove('gone')}st()}st();
 r.addEventListener('click',function(e){if(e.target.closest('.mvreset')){v.forEach(function(x){x.classList.remove('gone')});k=0;st();return}if(e.target.closest('.mvfs')){var el=r;if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen()}else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen()}return}if(e.target.closest('.mvnext'))nx();else if(e.target.closest('.mvprev'))pv()});
 r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nx()}else if(e.key==='ArrowLeft'){e.preventDefault();pv()}});});})();</script>
 <script>(function(){var P=document.getElementById('mypost'),Z=document.getElementById('mypost0'),box=document.getElementById('ocard');if(!P||!box)return;
