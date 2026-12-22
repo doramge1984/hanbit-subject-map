@@ -249,6 +249,13 @@ body.tm #metarev{display:none}
 .mv span{font-size:clamp(.8rem,1.8vw,1.35rem);color:#7a6f57;line-height:1.5}.mv b{color:#1f2a44}
 .mvL{left:2.6%;top:22.5%;width:46.6%;height:66.2%}.mvR{left:50.8%;top:22.5%;width:46.6%;height:66.2%}.mvB{left:14%;top:89%;width:72%;height:9.8%}
 .mv.gone{opacity:0;transform:scale(.98);pointer-events:none}
+.mv.mvslide{left:0;top:0;width:100%;height:100%;background:#f5f8ff;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:2.5% 3% 9%;gap:2%;transition:opacity .45s ease;box-sizing:border-box}
+.mv.mvslide.gone{opacity:1}
+.mvslide .sh{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.mvslide .stag{color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:clamp(.7rem,1.4vw,1rem)}
+.mvslide .sh b{font-size:clamp(1rem,2.6vw,1.8rem);font-weight:900;color:#1f2a44}
+.mvslide .sh em{font-style:normal;color:#5f6368;font-weight:700;font-size:clamp(.7rem,1.4vw,1rem);flex-basis:100%}
+.mvslide img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:12px}
 .mv.mvX{left:2.6%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:scale(1.25);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mv.mvX.gone{opacity:1;transform:scale(1);background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px) brightness(.9);backdrop-filter:blur(5px) brightness(.9);border-radius:14px}
 .mv.mvG{left:50.8%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:translateY(30px);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.5,.4,1)}
@@ -662,16 +669,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <div class="m-body">
       <div class="metarev" id="ragrev" role="group" tabindex="0" aria-label="할루시네이션과 RAG 하나씩 보기">
         <div class="mvstage"><img src="img/step2-rag.jpg" alt="할루시네이션과 RAG. 문제: AI는 모르는 것도 그럴듯하게 지어내요. 해결: 내가 준 자료 안에서만 답하게 하는 울타리. 방법: 제미나이에 파일 첨부 또는 제미나이 노트북.">
-        <div class="mv" style="left:2.4%;top:18.2%;width:30.2%;height:63.2%;background:#f1f5fd"><span>▶ <b>문제</b>는?</span></div><div class="mv" style="left:35%;top:18.2%;width:30.2%;height:63.2%;background:#f1f5fd"><span>▶ <b>해결</b>은?</span></div><div class="mv" style="left:67.5%;top:18.2%;width:30.2%;height:63.2%;background:#f1f5fd"><span>▶ <b>방법</b>은?</span></div><div class="mv" style="left:2.4%;top:83.5%;width:95.2%;height:13.5%;background:#f1f5fd"><span>▶ 마지막 한 줄</span></div></div>
+        <div class="mv" style="left:2.4%;top:18.2%;width:30.2%;height:63.2%;background:#f1f5fd"><span>▶ <b>문제</b>는?</span></div><div class="mv" style="left:35%;top:18.2%;width:30.2%;height:63.2%;background:#f1f5fd"><span>▶ <b>해결</b>은?</span></div><div class="mv" style="left:67.5%;top:18.2%;width:30.2%;height:63.2%;background:#f1f5fd"><span>▶ <b>방법</b>은?</span></div><div class="mv" style="left:2.4%;top:83.5%;width:95.2%;height:13.5%;background:#f1f5fd"><span>▶ 마지막 한 줄</span></div><div class="mv mvslide" aria-hidden="true"><div class="sh"><span class="stag" style="background:#5f6368">방법 ①</span><b>💬 제미나이 + 파일 첨부</b><em>채팅창 ＋ → 파일 업로드 또는 Drive에서 파일 추가 → 질문</em></div><img src="img/gem-attach.jpg" alt="제미나이 채팅창 더하기 메뉴의 파일 업로드와 Drive에서 파일 추가"></div><div class="mv mvslide" aria-hidden="true"><div class="sh"><span class="stag" style="background:#1a73e8">방법 ② · 오늘 이거!</span><b>📚 제미나이 노트북</b><em>왼쪽 출처에서 쓸 자료만 체크 → 가운데 아래 채팅창에 질문</em></div><img src="img/nb-3sources.jpg" alt="제미나이 노트북 출처 체크와 채팅창 위치"></div></div>
         <button type="button" class="mvreset" aria-label="처음부터">↺ 처음부터</button>
         <div class="mvnav"><button type="button" class="mvfs" aria-label="크게 보기" style="border:0;border-radius:999px;background:rgba(31,42,68,.7);color:#fff;font:inherit;font-weight:700;font-size:clamp(.75rem,1.5vw,.95rem);padding:8px 14px;cursor:pointer">⛶</button><button type="button" class="mvprev" aria-label="이전">◀ 이전</button><button type="button" class="mvnext" aria-label="다음">다음 ▶</button></div>
-      </div>
-      <div style="height:1.4em" aria-hidden="true"></div>
-      <p class="plabel" style="margin:0 0 8px">울타리 치는 법 2가지 · 실제 화면</p>
-      <div class="grid grid-2 two-prompts vs" style="align-items:start">
-        <div class="card" style="margin:0;border:2px solid #d2e3fc"><h3 style="margin-top:0">💬 제미나이 + 파일 첨부</h3><p style="margin:0 0 8px">채팅창 <b>＋</b> → <b>파일 업로드</b> 또는 <b>Drive에서 파일 추가</b> → 질문</p><a href="img/gem-attach.jpg" target="_blank" rel="noopener"><img src="img/gem-attach.jpg" alt="제미나이 채팅창 더하기 메뉴에서 파일 업로드와 Drive에서 파일 추가에 빨간 네모가 쳐진 화면" style="width:100%;border-radius:10px"></a></div>
-        <div class="vsmark" aria-label="또는"><span>OR</span></div>
-        <div class="card" style="margin:0;border:3px solid #1a73e8"><h3 style="margin-top:0">📚 제미나이 노트북 <span style="font-size:.75rem;background:#1a73e8;color:#fff;border-radius:999px;padding:2px 10px">오늘 이거!</span></h3><p style="margin:0 0 8px">왼쪽 <b>출처</b>에서 쓸 자료만 체크 → 가운데 아래 채팅창에 질문</p><a href="img/nb-3sources.jpg" target="_blank" rel="noopener"><img src="img/nb-3sources.jpg" alt="제미나이 노트북에서 출처 체크와 채팅창 위치에 빨간 네모가 쳐진 화면" style="width:100%;border-radius:10px"></a></div>
       </div>
       <div style="height:4.2em" aria-hidden="true"></div>
 
