@@ -771,7 +771,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </div>
 <p class="plabel sechead">내 권장과목 순서대로 적기 <span style="font-weight:600;color:#7b5bd6">· 3단계 과목 지도로 이어져요</span></p>
       <div class="card rankcard">
-        <div class="tonly demorow"><span>강사 시연 · 예시 순위 넣기</span><button type="button" data-rdemo="sci">이과 · 컴퓨터공학</button><button type="button" data-rdemo="hum">문과 · 경영</button><button type="button" data-rdemo="nur">간호</button><button type="button" data-rdemo="art">예체능 · 실용음악</button><button type="button" data-rdemo="clr" class="dc">비우기</button></div>
+        <div class="tonly demorow"><span>강사 시연 · 예시 순위 넣기</span><button type="button" data-rdemo="sci">컴퓨터공학 (실제 답)</button><button type="button" data-rdemo="hum">문과 · 경영</button><button type="button" data-rdemo="nur">간호</button><button type="button" data-rdemo="art">실용음악 (😥 상자 답)</button><button type="button" data-rdemo="clr" class="dc">비우기</button></div>
         <p class="hint" style="margin:0 0 8px"><b><b style="color:#d93025">AI 답 맨 아래 ‘[내 권장과목 한 줄]’을 복사해서 붙여 넣어요.</b></b> 대수·미적분Ⅰ처럼 모두 듣는 과목이 섞여 있어도 빼지 않아도 돼요. 3단계에서 AI와 과목 지도가 알아서 걸러 줘요.</p>
         <p class="hint" style="margin:0 0 10px">한 칸에 <b>표2에서 많이 나온 순서대로</b> 쉼표(,)로 이어 적어요. 맨 앞이 1순위예요.</p>
         <div class="rankrow" style="grid-template-columns:1fr"><label><span style="width:auto;padding:0 10px;border-radius:999px;font-size:.8rem">1순위부터</span><input data-rank="0" placeholder="예: 미적분Ⅱ, 기하, 물리학, 화학, 인공지능 기초" style="width:100%"></label></div>
@@ -1294,7 +1294,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   document.querySelectorAll('input[data-rankall]').forEach(function(x){ x.addEventListener('input',function(){ x.dataset.touched='1'; }); });
   rall();
   var rT=null;
-  var RDEMO={sci:['기하','미적분Ⅱ','물리학, 화학, 인공지능 기초'],hum:['경제','정치','금융과 경제생활, 사회와 문화'],nur:['생명과학','화학','세포와 물질대사, 생물의 유전'],art:['음악연주와 창작','음악감상과 비평','문학과 영상, 물리학, 지식재산일반'],clr:['','','']};
+  var RDEMO={sci:['미적분Ⅱ','기하','확률과 통계, 미적분Ⅰ, 물리학, 대수, 인공지능 수학, 역학과 에너지'],hum:['경제','정치','금융과 경제생활, 사회와 문화'],nur:['생명과학','화학','세포와 물질대사, 생물의 유전'],art:['음악연주와 창작','음악감상과 비평','문학과 영상, 심화영어독해와작문, 물리학, 전자기와 양자, 지식재산일반, 창의공학설계'],clr:['','','']};
   document.querySelectorAll('[data-rdemo]').forEach(function(b){ b.addEventListener('click',function(){ var a=RDEMO[b.dataset.rdemo]; var j=a.filter(Boolean).join(', '); rk[0].value=j; data.subj=j; keep(); rall(); rst.textContent=a.some(Boolean)?'시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요. 3단계 지도에 그대로 들어가요.':'순위를 비웠어요.'; }); });
   rk.forEach(function(x){ x.addEventListener('input',function(){ data.subj=(rk[0].value||'').trim(); keep(); rall(); clearTimeout(rT); rT=setTimeout(function(){ if(window.WFB){ WFB.save({subj:data.subj}); rst.textContent='저장했어요 ✓ (반·번호가 없으면 이 태블릿에만 남아요)'; } else rst.textContent='이 태블릿에 저장했어요 ✓'; },600); }); });
   var dc=document.getElementById('democlear'); if(dc) dc.addEventListener('click',function(){ ins.forEach(function(i){ i.value=''; data[i.dataset.k]=''; }); keep(); if(window.wiryeSync) wiryeSync(true); st.textContent='카드를 비웠어요.'; });
