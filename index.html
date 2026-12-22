@@ -1241,7 +1241,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   fill();
   function keep(){ try{localStorage.setItem(K,JSON.stringify(data));}catch(e){} }
   ins.forEach(function(i){ i.addEventListener('input',function(){ data[i.dataset.k]=i.value; keep(); if(window.WFB){var o={};o[i.dataset.k]=i.value;WFB.save(o);} else st.textContent='이 태블릿에 저장했어요 ✓'; }); });
-  mes.forEach(function(i){ i.addEventListener(i.tagName==='SELECT'?'change':'input',function(){ var m=me(); m[i.dataset.me]=i.value.trim(); try{localStorage.setItem('wirye_me',JSON.stringify(m));}catch(e){} if(window.WFB){WFB.setMe(m); WFB.save({want:data.want||'',near:data.near||'',kw:data.kw||'',subj:data.subj||''});} var ab=document.getElementById('acban'),an=document.getElementById('acno'); if(ab&&an&&i.tagName==='SELECT'){ if(m.cls&&+m.cls<10)ab.value=m.cls; if(m.num)an.value=m.num; ab.dispatchEvent(new Event('change')); } }); });
+  mes.forEach(function(i){ i.addEventListener(i.tagName==='SELECT'?'change':'input',function(){ var m=me(); var old={cls:m.cls,num:m.num}; m[i.dataset.me]=i.value.trim(); var swap=i.tagName==='SELECT'&&old.cls&&old.num&&(old.cls!==m.cls||old.num!==m.num)&&(data.want||data.subj); if(swap){ data={}; keep(); ins.forEach(function(x){x.value='';}); m.nick=''; mes.forEach(function(x){ if(x.dataset.me==='nick') x.value=''; }); try{localStorage.removeItem('wirye_toolcheck_v1');}catch(e){} st.textContent='새 학생으로 시작해요. 이전 카드는 그대로 선생님 화면에 있어요.'; var P=document.getElementById('mypost'); if(P)P.hidden=true; var z=document.getElementById('mypost0'); if(z)z.hidden=false; } try{localStorage.setItem('wirye_me',JSON.stringify(m));}catch(e){} if(window.WFB){ var go=function(){WFB.setMe(m); WFB.save({want:data.want||'',near:data.near||'',kw:data.kw||'',subj:data.subj||''});}; if(swap&&WFB.newSession){WFB.newSession().then(go);} else go(); } var ab=document.getElementById('acban'),an=document.getElementById('acno'); if(ab&&an&&i.tagName==='SELECT'){ if(m.cls)ab.value=m.cls; if(m.num)an.value=m.num; ab.dispatchEvent(new Event('change')); } }); });
   function hook(){
     WFB.on(function(s){ st.textContent={saving:'저장하는 중…',saved:'선생님 화면에 저장했어요 ✓',needme:'반과 번호를 먼저 적어 주세요.',error:'인터넷 저장이 안 됐어요. 이 태블릿에는 남아 있어요.'}[s]||''; });
     var m=me(); st.textContent=(m.cls&&m.num)?'이어서 쓰면 자동으로 저장돼요.':'반·번호를 먼저 적어 주세요.';
@@ -1324,7 +1324,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
 <script>
 (function(){ var T=['red','blue','purple','gold','green']; document.querySelectorAll('.prompt-box').forEach(function(b,i){ if(!b.dataset.tone) b.dataset.tone=T[i%T.length]; }); })();
 </script>
-<script type="module" src="fbsync.js"></script>
+<script type="module" src="fbsync.js?v=41"></script>
 <div id="bigview" role="dialog" aria-modal="true" aria-label="크게 보기"><span class="bvt" id="bvt"></span><button type="button" class="bvclose" id="bvclose">✕ 교안으로 돌아가기 (Esc)</button><iframe id="bvframe" title="크게 보기" data-big="1" allowfullscreen></iframe></div>
 <script>
 (function(){
