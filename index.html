@@ -278,6 +278,13 @@ body.tm .metarev{display:none}
 .cwp b{display:block;font-size:1rem;color:#1f2a44;margin-top:3px;word-break:keep-all}.cwp.me{outline:3px solid #1a73e8}
 .ipgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:700px){.ipgrid{grid-template-columns:1fr}}
 .tabstrip{margin:0 0 14px;padding:9px 14px;border-radius:12px;background:#eef4ff;border:1.5px solid #c6d8fb;font-size:.88rem;line-height:1.6;color:#243551}.tabstrip span{color:#80868b}
+#loanacct{position:relative;border:3px solid #e8b931;background:linear-gradient(135deg,#fffaf0,#fff4d6);box-shadow:0 0 0 0 rgba(232,185,49,.6);animation:goldpulse 2.4s ease-in-out infinite;overflow:hidden}
+#loanacct:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:goldshine 3.6s ease-in-out infinite;pointer-events:none}
+#loanacct h3{color:#8a5a00}
+#loanacct.hot{animation:goldpulse .9s ease-in-out 4}
+@keyframes goldpulse{0%,100%{box-shadow:0 0 0 0 rgba(232,185,49,.0)}50%{box-shadow:0 0 22px 6px rgba(232,185,49,.55)}}
+@keyframes goldshine{0%{left:-60%}55%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){#loanacct,#loanacct:after{animation:none}}
 .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
   .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2.on,.stychip.on{background:#f3cf6f;border-color:#e0b13f}
@@ -490,7 +497,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <li><b>로그인 화면만 계속 나와요</b> → 크롬 오른쪽 위 동그란 프로필을 눌러 로그인했는지 확인해요.</li>
       <li><b>사이트 도구·만화만 안 보여요</b> → 크롬·앱을 업데이트하고 새로고침해요. 그래도 없으면 짝꿍 화면으로 같이 하거나 ③으로 가요.</li>
     </ul></details></div>
-  <div class="card" id="loanacct"><h3>③ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
+  <div class="card" id="loanacct"><h3>✨ ③ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
     <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 선생님 계정으로 로그인해요. 아이디와 비밀번호를 차례로 복사해서 붙여 넣어요.</p>
     <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px">내 <b>반</b>과 <b>번호</b>를 고르면 내 아이디가 나와요. (1반 1번 → aa101, 2반 1번 → aa201)</p>
       <div class="acsel"><label>반 <select id="acban"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>번호 <select id="acno"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label></div>
@@ -1438,7 +1445,7 @@ function draw(){var lis=box.querySelectorAll('.tcl li'),n=0,no=[];lis.forEach(fu
 var r=document.getElementById('tres');if(no.length){r.className='tres no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+' → <a href="#loanacct">③ 선생님 계정 빌리기</a>로 가서 그 계정으로 다시 확인해요.'}
 else if(n===lis.length){r.className='tres ok';r.innerHTML='✅ 모두 돼요! 오늘 실습 준비 끝이에요.'}else{r.className='tres';r.innerHTML=''}
 if(window.onToolCheck)window.onToolCheck(S,n,no)}
-box.addEventListener('click',function(e){var b=e.target.closest('.tyn button');if(!b)return;var k=b.closest('li').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw()});
+box.addEventListener('click',function(e){var b=e.target.closest('.tyn button');if(!b)return;var k=b.closest('li').dataset.k,v=+b.dataset.v;S[k]=S[k]===v?undefined:v;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw();if(v===0&&S[k]===0){var L=document.getElementById('loanacct');if(L){L.classList.remove('hot');void L.offsetWidth;L.classList.add('hot')}}});
 draw()})();
 </script>
 <div id="andov" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(15,20,40,.6);align-items:flex-end;justify-content:center;padding:16px">
