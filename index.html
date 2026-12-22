@@ -241,6 +241,14 @@
 .acrow button,.acrow .acgo{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;background:#1a73e8;color:#fff}
 .acrow .acgo{background:#fff;color:#1a73e8;border:2px solid #1a73e8}
 .acflow{margin:10px 0 0;font-size:.88rem;color:#5f6368;line-height:1.6}.acflow span{color:#80868b}
+.metarev{position:relative;margin:0 0 12px;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(36,53,81,.1);cursor:pointer;user-select:none}
+.metarev img{display:block;width:100%;height:auto}
+.mv{position:absolute;background:#f7f3e8;display:grid;place-items:center;text-align:center;transition:opacity .6s ease,transform .6s ease;border-radius:14px}
+.mv span{font-size:clamp(.8rem,1.8vw,1.35rem);color:#7a6f57;line-height:1.5}.mv b{color:#1f2a44}
+.mvL{left:2.6%;top:22.5%;width:46.6%;height:66.2%}.mvR{left:50.8%;top:22.5%;width:46.6%;height:66.2%}.mvB{left:14%;top:89%;width:72%;height:9.8%}
+.mv.gone{opacity:0;transform:scale(.98);pointer-events:none}
+.mvreset{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:rgba(31,42,68,.75);color:#fff;font:inherit;font-size:.78rem;padding:5px 12px;cursor:pointer;opacity:0;transition:opacity .3s}
+.metarev.done .mvreset{opacity:1}
 .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
   .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2.on,.stychip.on{background:#f3cf6f;border-color:#e0b13f}
@@ -486,7 +494,13 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step1" data-tab="step1">
     <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
-      <a href="img/step1-meta.jpg" target="_blank" rel="noopener" style="display:block;margin:0 0 12px"><img src="img/step1-meta.jpg" alt="메타프롬프트의 비밀: 보통 프롬프트는 누구나 똑같은 답, 메타프롬프트는 AI가 나에게 질문 3개를 하고 나에게 맞는 학과 2개를 추천. 답을 달라고 하지 말고 나한테 질문하게 해요." style="width:100%;height:auto;border-radius:16px;box-shadow:0 6px 18px rgba(36,53,81,.1)"></a>
+      <div class="metarev" id="metarev" role="button" tabindex="0" aria-label="눌러서 하나씩 보기">
+        <img src="img/step1-meta.jpg" alt="메타프롬프트의 비밀: 보통 프롬프트는 누구나 똑같은 답, 메타프롬프트는 AI가 나에게 질문 3개를 하고 나에게 맞는 학과 2개를 추천. 답을 달라고 하지 말고 나한테 질문하게 해요.">
+        <div class="mv mvL"><span>👆 눌러서 보기<br><b>보통 프롬프트</b>는?</span></div>
+        <div class="mv mvR"><span>👆 한 번 더<br><b>메타프롬프트</b>는?</span></div>
+        <div class="mv mvB"><span>👆 마지막 한 줄</span></div>
+        <button type="button" class="mvreset" aria-label="처음부터">↺ 처음부터</button>
+      </div>
       <a href="img/step1-guide.jpg" target="_blank" rel="noopener" style="display:block;margin:0 0 14px"><img src="img/step1-guide.jpg" alt="1단계: AI가 나를 인터뷰해서 학과를 찾아요. 프롬프트 붙여 넣기, 질문 3개에 답하기, 학과 2개 받기, 한 줄 카드 적기" style="width:100%;height:auto;border-radius:16px;box-shadow:0 6px 18px rgba(36,53,81,.1)"></a>
       <div class="tonly tblock"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 메타프롬프트 웹PPT</p>
       <div class="deckbox">
@@ -1423,5 +1437,9 @@ function fb(){var ta=document.createElement('textarea');ta.value=u;document.body
 <script>
 (function(){document.addEventListener('click',function(e){var b=e.target.closest('.stychip2');if(!b)return;var inp=document.querySelector('input[data-style2]');if(!inp)return;inp.value=b.dataset.s;document.querySelectorAll('.stychip2').forEach(function(x){x.classList.toggle('on',x===b)});inp.dispatchEvent(new Event('input',{bubbles:true}));});})();
 </script>
+<script>(function(){var r=document.getElementById('metarev');if(!r)return;var v=[].slice.call(r.querySelectorAll('.mv')),k=0;
+function nx(){if(k<v.length){v[k++].classList.add('gone');if(k===v.length)r.classList.add('done')}}
+r.addEventListener('click',function(e){if(e.target.closest('.mvreset')){v.forEach(function(x){x.classList.remove('gone')});k=0;r.classList.remove('done');return}nx()});
+r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nx()}});})();</script>
 </body>
 </html>
