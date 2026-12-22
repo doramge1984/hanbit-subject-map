@@ -250,7 +250,7 @@ body.tm #metarev{display:none}
 .mvL{left:2.6%;top:22.5%;width:46.6%;height:66.2%}.mvR{left:50.8%;top:22.5%;width:46.6%;height:66.2%}.mvB{left:14%;top:89%;width:72%;height:9.8%}
 .mv.gone{opacity:0;transform:scale(.98);pointer-events:none}
 .mv.mvX{left:2.6%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:scale(1.25);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mv.mvX.gone{opacity:1;transform:scale(1)}
+.mv.mvX.gone{opacity:1;transform:scale(1);background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px) brightness(.9);backdrop-filter:blur(5px) brightness(.9);border-radius:14px}
 .mv.mvG{left:50.8%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:translateY(30px);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.5,.4,1)}
 .mv.mvG.gone{opacity:1;transform:none;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px) brightness(.9);backdrop-filter:blur(5px) brightness(.9);border-radius:14px}
 .mvG .tu{font-size:clamp(3rem,11vw,8rem);line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
@@ -554,7 +554,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </div>
       <div class="tonly tblock"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 메타프롬프트 웹PPT (그림 → 이게 메타프롬프트 → 한 줄씩 켜 보기)</p>
       <div class="deckbox">
-        <iframe src="meta.html?v=46" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
+        <iframe src="meta.html?v=47" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
       </div>
       <div style="height:3.2em" aria-hidden="true"></div></div>
       <a href="img/step1-guide.jpg" target="_blank" rel="noopener" style="display:block;margin:0 0 14px"><img src="img/step1-guide.jpg" alt="1단계: AI가 나를 인터뷰해서 학과를 찾아요. 프롬프트 붙여 넣기, 질문 3개에 답하기, 학과 2개 받기, 한 줄 카드 적기" style="width:100%;height:auto;border-radius:16px;box-shadow:0 6px 18px rgba(36,53,81,.1)"></a>
