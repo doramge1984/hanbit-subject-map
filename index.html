@@ -694,6 +694,18 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         </div></div></div>
       
       <div style="height:4.2em" aria-hidden="true"></div>
+      <div class="card" style="border:2px solid #f3d98a;background:#fffbea;margin:0 0 10px">
+        <p style="margin:0;font-size:1.15rem;font-weight:900">🤔 오늘 노트북에 넣는 자료 4개는 어떤 자료일까요? 왜 이 자료를 넣을까요?</p>
+        <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800;color:#b06000">👀 답 보기</summary>
+          <div class="grid grid-2" style="gap:10px;margin-top:10px">
+            <div class="card" style="margin:0;padding:10px 14px"><b>① 위례한빛고 2026 교육과정 편제표</b><br><span class="hint">우리 학교 2·3학년에 <b>실제로 열리는 과목</b> 목록이에요. → <b>3단계</b>에서 내 권장과목이 우리 학교에 있는지 맞춰 봐요.</span></div>
+            <div class="card" style="margin:0;padding:10px 14px"><b>② 대교협 2028 권장과목 자료집</b><br><span class="hint"><b>50개 대학</b>이 학과별로 “이 과목을 들으면 좋아요”라고 정리한 <b>공식 자료</b>예요. → <b>2단계</b>에서 내 학과 권장과목을 찾아요.</span></div>
+            <div class="card" style="margin:0;padding:10px 14px"><b>③ 연세대 2028 전공연계 권장과목</b><br><span class="hint">연세대는 ② 자료집에 없어서 학교 자료를 따로 넣었어요.</span></div>
+            <div class="card" style="margin:0;padding:10px 14px"><b>④ 이화여대 2028 권장 이수과목</b><br><span class="hint">이화여대도 ② 자료집에 없어서 따로 넣었어요.</span></div>
+          </div>
+          <p style="margin:10px 0 0;font-weight:800">💡 왜? AI가 지어내지 않게, <b style="color:#16a37f">우리 학교와 대학이 직접 낸 공식 자료</b> 안에서만 찾게 하려고요 (RAG 울타리).</p>
+        </details>
+      </div>
       <div class="warn" style="margin-bottom:8px">자료집은 <b>2028학년도</b> 기준이에요. 우리(<b>2029학년도</b>) 자료가 나오기 전까지는 <b>50개 대학이 함께 낸 가장 최신 공식 자료</b>라 과목을 고르는 기준으로 참고할 만해요. 2학년 봄에 희망 대학 입학처에서 꼭 다시 확인해요. <b>연세대·이화여대</b>는 자료집에 없어서 노트북에 따로 넣어 뒀어요. 그 밖에 자료집에 없는 대학과 <b>전문대</b>는 그 대학 입학처 안내를 봐요.</div>
       <details class="pv" id="pdfview" style="margin:0 0 4.5em">
         <summary>📄 2028 모집단위별 반영과목 및 대학별 권장과목 자료집 <span style="font-weight:400;color:#5f6368;font-size:.85rem">· 원본을 여기서 바로 넘겨 봐요</span></summary>
@@ -727,7 +739,6 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         </div>
       </details>
       
-      <div class="secret"><span class="sn">💡 아래 프롬프트의 비밀</span><b>자료 안에서만 답하게 하기 (RAG)</b> · AI에게 자료라는 울타리를 주면 지어내지 못해요. 모르면 모른다고 말해요.<br><span class="sk">핵심 문장 <mark class="mk">소스에 있는 내용만 사용해. 없으면 '소스에 없음'</mark></span></div>
       <div class="tonly tblock talk"><span class="tl">🎤 강사 · 이렇게 말해요</span><p class="tp">띄울 PPT: PPT 8 「실험 · AI는 우리 학교 편제표를 알까?」 → 35 「Grounding &amp; RAG」 → 37 「왜 노트북LM인가?」 · 18 「R-C-T-F」</p><ol><li>“제미나이는 인터넷 전체를 보고 답해서, 모르는 것도 그럴듯하게 지어낼 수 있어요. 아까 실험처럼요. (PPT 8 ERROR)”</li><li>“노트북LM은 <b>내가 넣은 자료 안에서만</b> 답해요. 자료라는 울타리를 치는 거예요. 이걸 <b>RAG</b>라고 해요. (PPT 35·37 유리 상자)”</li><li>“프롬프트의 ‘소스에 없으면 소스에 없음이라고 해’가 핵심이에요. AI에게 <b>모른다고 말할 권리</b>를 주는 거예요.”</li><li>“PPT에서 본 주문서 4요소, 여기서도 찾아볼까요? 내 희망 학과가 <b>C(상황)</b>, 대학 찾기가 <b>T(할 일)</b>, 표1·표2가 <b>F(형식)</b>예요. (PPT 18)”</li></ol></div>
       <div class="card" style="border:2px solid #aecbfa;background:#f4f8ff;margin:0 0 1em;padding:12px 16px;line-height:1.7">
         <b>✅ 제미나이 노트북: 소스 3개만 체크하고 채팅창에 붙여 넣어요</b>
