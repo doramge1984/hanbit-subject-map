@@ -1335,7 +1335,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
     var h=a.getAttribute('href'); if(!HOST.test(h)) return;
-    if(android){ e.preventDefault(); if(window.wiryeAndOpen) window.wiryeAndOpen(h,a.textContent.trim()); return; }  /* 안드로이드: 주소 복사 → 크롬 주소창에 붙여 넣기(앱 가로채기 방지) */
+    if(android||ios){ e.preventDefault(); if(window.wiryeAndOpen) window.wiryeAndOpen(h,a.textContent.trim()); return; }  /* 안드로이드: 주소 복사 → 크롬 주소창에 붙여 넣기(앱 가로채기 방지) */
     if(chrome||!ios) return;
     e.preventDefault(); go(h);
   },true);
@@ -1436,11 +1436,11 @@ draw()})();
 </script>
 <div id="andov" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(15,20,40,.6);align-items:flex-end;justify-content:center;padding:16px">
   <div style="background:#fff;border-radius:22px;max-width:520px;width:100%;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)">
-    <p style="margin:0 0 4px;font-weight:900;font-size:1.15rem;color:#243551">📱 갤럭시탭은 이렇게 열어요</p>
+    <p style="margin:0 0 4px;font-weight:900;font-size:1.15rem;color:#243551">📱 태블릿은 이렇게 열어요</p>
     <p style="margin:0 0 14px;color:#5f6368;line-height:1.6">그냥 누르면 <b>제미나이·노트북 앱</b>으로 넘어가요. 오늘은 <b>크롬</b>에서 해야 하니까 주소를 붙여 넣어요.</p>
     <ol style="margin:0 0 14px;padding-left:20px;line-height:1.9;color:#243551">
       <li><b>주소 복사</b>를 눌러요</li>
-      <li>크롬 위쪽 <b>＋(새 탭)</b>을 눌러요</li>
+      <li>크롬 위쪽 <b>＋(새 탭)</b>을 눌러요 <span style="color:#80868b">(아이패드는 탭 옆 ＋)</span></li>
       <li><b>주소창</b>을 꾹 눌러 <b>붙여넣기</b> → 이동</li>
     </ol>
     <p id="andurl" style="margin:0 0 12px;background:#f1f3f8;border-radius:10px;padding:8px 10px;font-size:.85rem;color:#1a4fb8;word-break:break-all"></p>
