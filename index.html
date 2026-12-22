@@ -604,6 +604,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         </ol>
         <div class="tonly tblock talk" style="margin-top:8px"><span class="tl">🎤 강사 · 이렇게 말해요</span><p class="tp">“제미나이 노트북이 안 열리는 사람 손 들어 볼까요? 괜찮아요. 2단계 맨 위 빨간 칸 🛟을 눌러서 1번부터 해 봐요. 계정이 문제면 선생님 계정을 빌려 주고, 그래도 안 되면 짝꿍이랑 같이 해요.”</p></div>
       </details>
+      <p id="artshelp" style="margin:6px 0 4px;padding:10px 14px;border-radius:12px;background:#fff8e6;border:1.5px solid #f2c14e;font-size:.92rem;line-height:1.6">🎨 <b>애니메이션·디자인·음악·체육 같은 예체능·실기 학과라면?</b> 실기가 중심이라 대학이 권장과목을 거의 정해 두지 않았어요. AI가 <b>‘소스에 없음’</b>이나 <b>교과 이름</b>(국어·미술 등)만 알려 줘도 그게 맞는 답이에요. 그럴 땐 3단계에서 <a href="#kyoprompt" onclick="location.hash='step3';setTimeout(function(){var e=document.getElementById('kyoprompt');if(e)e.scrollIntoView({behavior:'smooth'})},80);return false">＋ ‘교과’ 프롬프트</a>를 쓰고, 미술·정보처럼 내 흥미에 맞는 과목을 골라요. <span style="color:#7a6f57">게임을 만들고 싶다면 ‘소프트웨어’, ‘컴퓨터’로도 찾아봐요.</span></p>
       <div class="grid grid-2" style="margin-top:14px">
         <div class="card" style="border:2px solid #aecbfa"><h3>① 선생님 노트북 열기 <span style="font-size:.75rem;color:#1a73e8">먼저 이것</span></h3><p>자료집을 미리 넣어 둔 노트북이에요. 열리면 오른쪽 위 <b>📋 복사</b> 버튼을 눌러 내 노트북으로 만들고, 이름 앞에 내 이름을 붙여요. 사본을 만들 수 없으면 그대로 채팅창에 질문해도 돼요.</p><img src="img/copy-btn.jpg" alt="노트북 오른쪽 위 복사 버튼 (빨간 네모)" style="width:100%;border-radius:12px;border:1px solid #e3e6ee;margin:6px 0"><a class="btnlink" href="https://notebook.google.com/notebook/01a81e0f-61ad-42ba-b28d-81954df236c7" target="_blank" rel="noopener">제미나이 노트북 열기</a></div>
         <div class="card"><h3>② 안 열리면 직접 만들기 <span style="font-size:.8rem;color:#7b5bd6">· 자료 4개</span></h3>
@@ -781,7 +782,7 @@ https://doramge1984.github.io/hanbit-subject-map/src/2_kcue-2028-subjects.pdf">�
         <b>✅ 답이 나오면</b> 답 아래 <b>‘메모에 저장’</b>을 누르고 <b>4단계</b>로 가요. <a class="btnlink" href="#step4" style="margin-left:6px">4단계로 →</a>
       </div>
       <div style="height:1.6em" aria-hidden="true"></div>
-      <p class="plabel sechead">＋ 권장이 ‘교과’로 나왔다면 · 위 프롬프트 대신 이것 (인문·사회·교육·예체능)</p>
+      <p class="plabel sechead" id="kyoprompt">＋ 권장이 ‘교과’로 나왔다면 · 위 프롬프트 대신 이것 (인문·사회·교육·예체능)</p>
       <p class="hint" style="margin:6px 0 1em">법학·미디어·교대처럼 대학이 ‘국어, 사회’ 같은 <b>교과</b>나 ‘전 과목’으로 권했다면, 우리 학교 과목으로 풀어서 <b>나만의 흐름</b>을 짜요. 권장이 없는 학과(일부 예체능·전문대)도 관심만 적으면 돼요.</p>
       <div class="prompt-box" data-tone="purple"><button class="copy" type="button">복사</button>내 희망 학과: <input class="blank" type="text" data-card="want" placeholder="예: 법학과, 초등교육과" aria-label="희망 학과" size="14"> (관심 대학: <input class="blank" type="text" data-card="univ" placeholder="예: 광운대, 동국대" aria-label="관심 대학" size="14">) / 관심: <input class="blank" type="text" placeholder="예: 사회 문제, 토론" aria-label="관심" size="14">
 1) 대교협 자료집에서 내 학과(비슷한 학과 포함)의 권장을 찾아 줘. 과목이 아니라 '국어, 사회'처럼 교과로만 나오면 교과 이름 그대로 적어 줘. 없으면 '권장 없음'.
