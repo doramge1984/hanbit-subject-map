@@ -622,7 +622,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <div class="gap3" style="height:4.2em" aria-hidden="true"></div>
       <p class="plabel sechead">② 한 줄 카드 적기 — 2단계에서 그대로 써요</p>
 
-      <div class="tonly demorow"><span>강사 시연 · 예시 카드 넣기</span><button type="button" data-demo="sci">이과 · 컴퓨터공학</button><button type="button" data-demo="hum">문과 · 경영</button><button type="button" data-demo="nur">간호</button><button type="button" id="democlear" class="dc">비우기</button></div>
+      <div class="tonly demorow"><span>강사 시연 · 예시 카드 넣기</span><button type="button" data-demo="sci">이과 · 컴퓨터공학</button><button type="button" data-demo="hum">문과 · 경영</button><button type="button" data-demo="nur">간호</button><button type="button" data-demo="art">예체능 · 실용음악</button><button type="button" id="democlear" class="dc">비우기</button></div>
       <div class="card ocard" id="ocard">
         <div class="ofields me">
           <label>반<select data-me="cls"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
@@ -772,7 +772,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       </div>
 <p class="plabel sechead">내 권장과목 순서대로 적기 <span style="font-weight:600;color:#7b5bd6">· 3단계 과목 지도로 이어져요</span></p>
       <div class="card rankcard">
-        <div class="tonly demorow"><span>강사 시연 · 예시 순위 넣기</span><button type="button" data-rdemo="sci">이과 · 컴퓨터공학</button><button type="button" data-rdemo="hum">문과 · 경영</button><button type="button" data-rdemo="nur">간호</button><button type="button" data-rdemo="clr" class="dc">비우기</button></div>
+        <div class="tonly demorow"><span>강사 시연 · 예시 순위 넣기</span><button type="button" data-rdemo="sci">이과 · 컴퓨터공학</button><button type="button" data-rdemo="hum">문과 · 경영</button><button type="button" data-rdemo="nur">간호</button><button type="button" data-rdemo="art">예체능 · 실용음악</button><button type="button" data-rdemo="clr" class="dc">비우기</button></div>
         <p class="hint" style="margin:0 0 8px"><b>AI 답 맨 아래 ‘[내 권장과목 한 줄]’을 복사해서 붙여 넣어요.</b> 대수·미적분Ⅰ처럼 모두 듣는 과목이 섞여 있어도 빼지 않아도 돼요. 3단계에서 AI와 과목 지도가 알아서 걸러 줘요.</p>
         <p class="hint" style="margin:0 0 10px">한 칸에 <b>표2에서 많이 나온 순서대로</b> 쉼표(,)로 이어 적어요. 맨 앞이 1순위예요.</p>
         <div class="rankrow" style="grid-template-columns:1fr"><label><span style="width:auto;padding:0 10px;border-radius:999px;font-size:.8rem">1순위부터</span><input data-rank="0" placeholder="예: 미적분Ⅱ, 기하, 물리학, 화학, 인공지능 기초" style="width:100%"></label></div>
@@ -1328,7 +1328,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   if(window.WFB) hook(); else window.addEventListener('wfb-ready',hook);
   function txt(){ var g=function(k){return (data[k]||'').trim()||'(      )';}; return '희망: '+g('want')+' / 비슷한 학과: '+g('near')+((data.kw||'').trim()?' / 검색 낱말: '+data.kw.trim():''); }
   window.wiryeCard=txt;
-  var DEMO={sci:{want:'컴퓨터공학',near:'경영',kw:'데이터, 소프트웨어'},hum:{want:'경영',near:'시각디자인',kw:'지속가능, 마케팅'},nur:{want:'간호',near:'의예, 생명과학',kw:'간호, 보건'}};
+  var DEMO={sci:{want:'컴퓨터공학',near:'소프트웨어',kw:'데이터, 소프트웨어'},hum:{want:'경영',near:'경제',kw:'지속가능, 마케팅'},art:{want:'실용음악',near:'음악',kw:'음악, 작곡'},nur:{want:'간호',near:'의예, 생명과학',kw:'간호, 보건'}};
   document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ var v=DEMO[b.dataset.demo]; if(!v) return; ins.forEach(function(i){ var k=i.dataset.k; if(k in v){ i.value=v[k]; data[k]=v[k]; } }); keep(); if(window.wiryeSync) wiryeSync(true); st.textContent='시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요.'; }); });
   // 2단계: 권장과목 1·2·3순위 → data.subj 에 저장
   var rk=document.querySelectorAll('input[data-rank]'), rst=document.getElementById('rankstat');
@@ -1338,7 +1338,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
   document.querySelectorAll('input[data-rankall]').forEach(function(x){ x.addEventListener('input',function(){ x.dataset.touched='1'; }); });
   rall();
   var rT=null;
-  var RDEMO={sci:['기하','미적분Ⅱ','물리학, 화학, 인공지능 기초'],hum:['경제','정치','금융과 경제생활, 사회와 문화'],nur:['생명과학','화학','세포와 물질대사, 생물의 유전'],clr:['','','']};
+  var RDEMO={sci:['기하','미적분Ⅱ','물리학, 화학, 인공지능 기초'],hum:['경제','정치','금융과 경제생활, 사회와 문화'],nur:['생명과학','화학','세포와 물질대사, 생물의 유전'],art:['음악연주와 창작','음악감상과 비평','문학과 영상, 물리학, 지식재산일반'],clr:['','','']};
   document.querySelectorAll('[data-rdemo]').forEach(function(b){ b.addEventListener('click',function(){ var a=RDEMO[b.dataset.rdemo]; var j=a.filter(Boolean).join(', '); rk[0].value=j; data.subj=j; keep(); rall(); rst.textContent=a.some(Boolean)?'시연용 예시를 넣었어요. 선생님 화면에는 저장하지 않아요. 3단계 지도에 그대로 들어가요.':'순위를 비웠어요.'; }); });
   rk.forEach(function(x){ x.addEventListener('input',function(){ data.subj=(rk[0].value||'').trim(); keep(); rall(); clearTimeout(rT); rT=setTimeout(function(){ if(window.WFB){ WFB.save({subj:data.subj}); rst.textContent='저장했어요 ✓ (반·번호가 없으면 이 태블릿에만 남아요)'; } else rst.textContent='이 태블릿에 저장했어요 ✓'; },600); }); });
   var dc=document.getElementById('democlear'); if(dc) dc.addEventListener('click',function(){ ins.forEach(function(i){ i.value=''; data[i.dataset.k]=''; }); keep(); if(window.wiryeSync) wiryeSync(true); st.textContent='카드를 비웠어요.'; });
