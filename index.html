@@ -248,6 +248,10 @@ body.tm .metarev{display:none}
 .mv span{font-size:clamp(.8rem,1.8vw,1.35rem);color:#7a6f57;line-height:1.5}.mv b{color:#1f2a44}
 .mvL{left:2.6%;top:22.5%;width:46.6%;height:66.2%}.mvR{left:50.8%;top:22.5%;width:46.6%;height:66.2%}.mvB{left:14%;top:89%;width:72%;height:9.8%}
 .mv.gone{opacity:0;transform:scale(.98);pointer-events:none}
+.mv.mvX{left:2.6%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:scale(1.25);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mv.mvX.gone{opacity:1;transform:scale(1)}
+.mvX svg{width:62%;height:62%;filter:drop-shadow(0 4px 10px rgba(229,57,53,.35))}
+.mvX em{font-style:normal;font-weight:900;color:#fff;background:#e53935;border-radius:12px;padding:6px 14px;font-size:clamp(.75rem,1.6vw,1.15rem);line-height:1.4;text-align:center;margin-top:-4%}
 .mvreset{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:rgba(31,42,68,.75);color:#fff;font:inherit;font-size:.78rem;padding:5px 12px;cursor:pointer;opacity:0;transition:opacity .3s}
 .metarev.done .mvreset{opacity:1}
 .mvnav{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
@@ -504,6 +508,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <div class="metarev" id="metarev" role="button" tabindex="0" aria-label="눌러서 하나씩 보기">
         <img src="img/step1-meta.jpg" alt="메타프롬프트의 비밀: 보통 프롬프트는 누구나 똑같은 답, 메타프롬프트는 AI가 나에게 질문 3개를 하고 나에게 맞는 학과 2개를 추천. 답을 달라고 하지 말고 나한테 질문하게 해요.">
         <div class="mv mvL"><span>▶ 다음을 누르면<br><b>보통 프롬프트</b>는?</span></div>
+        <div class="mv mvX" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#e53935" stroke-width="13" stroke-linecap="round"/></svg><em>“나 무슨 과 가야 돼?”<br>누구에게나 똑같은 답!</em></div>
         <div class="mv mvR"><span>▶ 한 번 더 누르면<br><b>메타프롬프트</b>는?</span></div>
         <div class="mv mvB"><span>▶ 마지막 한 줄</span></div>
         <button type="button" class="mvreset" aria-label="처음부터">↺ 처음부터</button>
