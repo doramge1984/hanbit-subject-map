@@ -276,6 +276,7 @@ body.tm .metarev{display:none}
 .cwp{position:relative;min-height:84px;padding:12px 10px 8px;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.1);transform:rotate(var(--r));font-size:.82rem;animation:pinin .4s ease}
 .cwp:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e53935}
 .cwp b{display:block;font-size:1rem;color:#1f2a44;margin-top:3px;word-break:keep-all}.cwp.me{outline:3px solid #1a73e8}
+.tabstrip{margin:0 0 14px;padding:9px 14px;border-radius:12px;background:#eef4ff;border:1.5px solid #c6d8fb;font-size:.88rem;line-height:1.6;color:#243551}.tabstrip span{color:#80868b}
 .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
   .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2.on,.stychip.on{background:#f3cf6f;border-color:#e0b13f}
@@ -473,7 +474,8 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <p id="cc-state" style="margin-top:6px"></p>
     <div class="cbtns"><a class="btnlink" href="https://apps.apple.com/kr/app/google-chrome/id535886823" target="_blank" rel="noopener">아이패드 · 크롬 설치·업데이트</a><a class="btnlink" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">갤럭시탭 · 크롬 설치·업데이트</a><a class="btnlink ghost" id="cc-open" href="#">크롬으로 이 웹교안 열기</a></div>
     <p class="hint" style="margin-top:8px;background:#fff7e0;border:1px solid #f3d98a;border-radius:10px;padding:8px 12px;color:#5a4300">🔄 <b>크롬이 이미 있어도 한 번 업데이트해요.</b> 위 버튼을 눌러 스토어에서 <b>‘업데이트’</b>가 보이면 눌러요(‘열기’만 보이면 최신이에요). 오래된 크롬은 제미나이·노트북 화면이 깨지거나 버튼이 안 보일 수 있어요.</p>
-    <p class="hint" style="margin-top:8px">크롬을 설치했으면 크롬에서 <b>학교 구글 계정</b>으로 로그인해요. 이 웹교안의 제미나이·노트북·드라이브 버튼은 크롬에서 열려요. <b>갤럭시탭</b>은 앱으로 넘어가지 않게 <b>‘주소 복사 → 새 탭 주소창에 붙여넣기’</b> 안내가 떠요.</p></div>
+    <p class="hint" style="margin-top:8px">크롬을 설치했으면 크롬에서 <b>학교 구글 계정</b>으로 로그인해요. 이 웹교안의 제미나이·노트북·드라이브 버튼은 크롬에서 열려요. <b>아이패드·갤럭시탭</b>은 앱으로 넘어가지 않게 <b>‘주소 복사 → 새 탭 주소창에 붙여넣기’</b> 안내가 떠요.</p></div>
+  <div class="tabstrip" style="grid-column:1/-1">📱 <b>태블릿에서 제미나이·노트북·드라이브 링크를 누르면</b> 창이 떠요 → <b>① 주소 복사</b> → <b>② 크롬 위 ＋(새 탭)</b> → <b>③ 주소창 꾹 → 붙여넣기</b> <span>· ‘그냥 열기’는 앱으로 가요</span></div>
   <div class="card" id="toolcheck"><h3>② 제미나이·노트북이 열리는지 확인</h3>
     <p>버튼을 눌러 열어 보고, 되면 <b>✓ 돼요</b>, 안 되면 <b>✕ 안 돼요</b>를 눌러요. 로그인 화면이 나오면 <b>학교 구글 계정</b>(또는 내 구글 계정)으로 로그인해요. 하나라도 안 되면 ③으로 가요.</p>
     <ol class="tcl">
@@ -521,6 +523,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step1" data-tab="step1">
     <div class="head"><div class="num">1</div><h3>가고 싶은 학과·계열 정하기 + 메타프롬프트<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
+      <div class="tabstrip">📱 <b>태블릿에서 제미나이·노트북·드라이브 링크를 누르면</b> 창이 떠요 → <b>① 주소 복사</b> → <b>② 크롬 위 ＋(새 탭)</b> → <b>③ 주소창 꾹 → 붙여넣기</b> <span>· ‘그냥 열기’는 앱으로 가요</span></div>
       <div class="metarev" id="metarev" role="button" tabindex="0" aria-label="눌러서 하나씩 보기">
         <img src="img/step1-meta.jpg" alt="메타프롬프트의 비밀: 보통 프롬프트는 누구나 똑같은 답, 메타프롬프트는 AI가 나에게 질문 3개를 하고 나에게 맞는 학과 2개를 추천. 답을 달라고 하지 말고 나한테 질문하게 해요.">
         <div class="mv mvL"><span>▶ 다음을 누르면<br><b>보통 프롬프트</b>는?</span></div>
@@ -633,6 +636,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step2" data-tab="step2">
     <div class="head"><div class="num">2</div><h3>내 학과의 권장과목 찾기 + RAG<span class="tmin">10분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
+      <div class="tabstrip">📱 <b>태블릿에서 제미나이·노트북·드라이브 링크를 누르면</b> 창이 떠요 → <b>① 주소 복사</b> → <b>② 크롬 위 ＋(새 탭)</b> → <b>③ 주소창 꾹 → 붙여넣기</b> <span>· ‘그냥 열기’는 앱으로 가요</span></div>
       <p><b>AI가 대학 자료집 안에서만 찾아 답하게 하고(RAG), 맞는지 확인해요.</b></p>
       <ol class="steprow"><li><span><b>노트북</b> 열기</span></li><li><span><b>프롬프트</b> 골라 붙여 넣기</span></li><li><span><b>출처 번호</b>로 원본 확인</span></li></ol>
       <details id="nbhelp" style="margin:12px 0 4px;border:2px solid #f4b4ad;background:#fff6f5;border-radius:14px;padding:10px 14px"><summary style="cursor:pointer;font-weight:900;color:#b3261e">🛟 태블릿에서 ‘제미나이 노트북’이 안 열려요 · 이 순서로 해결해요</summary>
@@ -795,6 +799,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step3" data-tab="step3">
     <div class="head"><div class="num">3</div><h3>우리 학교 편제표에서 권장과목 확인하기 + 편제표 RAG<span class="tmin">8분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
+      <div class="tabstrip">📱 <b>태블릿에서 제미나이·노트북·드라이브 링크를 누르면</b> 창이 떠요 → <b>① 주소 복사</b> → <b>② 크롬 위 ＋(새 탭)</b> → <b>③ 주소창 꾹 → 붙여넣기</b> <span>· ‘그냥 열기’는 앱으로 가요</span></div>
       <p><b>2단계에서 찾은 권장과목, 우리 학교에서는 언제 들을 수 있을까요?</b> 노트북에 편제표를 넣고 묻고, 과목 지도에서 확인한 뒤 1·2·3순위 계획을 짜요.</p>
       
       <ol class="steprow"><li><span>노트북에 <b>편제표</b> 넣기</span></li><li><span><b>언제·어느 묶음</b>인지 묻기</span></li><li><span><b>과목 지도</b>에서 확인하고 1·2·3순위 짜기</span></li></ol>
@@ -965,6 +970,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="stepcard" id="step4" data-tab="step4">
     <div class="head"><div class="num">4</div><h3>내 과목 앱 만들기 · 사이트 도구<span class="tmin">11분</span></h3><button class="donebtn" type="button">✅ 완료</button><span class="chev">▾</span></div>
     <div class="m-body">
+      <div class="tabstrip">📱 <b>태블릿에서 제미나이·노트북·드라이브 링크를 누르면</b> 창이 떠요 → <b>① 주소 복사</b> → <b>② 크롬 위 ＋(새 탭)</b> → <b>③ 주소창 꾹 → 붙여넣기</b> <span>· ‘그냥 열기’는 앱으로 가요</span></div>
       <p class="lead" style="margin:0 0 .6em"><b>1~3단계 자료로 나만의 과목 앱과 인포그래픽을 만들어요.</b></p>
       <ol class="steprow"><li><span><b>메모</b>로 바꾸기</span></li><li><span><b>웹페이지</b> 먼저 눌러 두기</span></li><li><span>기다리는 동안 <b>인포그래픽</b></span></li><li><span>웹페이지 <b>확인</b></span></li></ol>
       <div class="card" style="border:2px solid #c8b6f0;background:#faf7ff;margin:.8em 0 1.4em;padding:12px 16px;line-height:1.8">
