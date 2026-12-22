@@ -447,7 +447,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
       <li><b>사이트 도구·만화만 안 보여요</b> → 크롬·앱을 업데이트하고 새로고침해요. 그래도 없으면 짝꿍 화면으로 같이 하거나 ③으로 가요.</li>
     </ul></details></div>
   <div class="card" id="loanacct"><h3>③ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
-    <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 선생님 계정으로 로그인해요. <b>비밀번호는 칠판의 ‘수업 코드’를 넣어야 복사돼요.</b></p>
+    <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 선생님 계정으로 로그인해요. 아이디와 비밀번호를 차례로 복사해서 붙여 넣어요.</p>
     <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px">내 <b>반</b>과 <b>번호</b>를 고르면 내 아이디가 나와요. (1반 1번 → aa101, 2반 1번 → aa201)</p>
       <div class="acsel"><label>반 <select id="acban"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>번호 <select id="acno"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label></div>
       <div id="acpick" class="acpick" hidden>
@@ -455,7 +455,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="acsteps">
           <div><span>1</span><button type="button" id="accopy">아이디 복사</button></div>
           <div><span>2</span><a id="aclogin" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 로그인 열기</a><p>→ 아이디 칸에 <b>붙여넣기</b> → 다음</p></div>
-          <div><span>3</span><div class="acpw"><input id="accode" type="text" inputmode="text" autocomplete="off" placeholder="칠판의 수업 코드" aria-label="수업 코드"><button type="button" id="acpwbtn">비밀번호 복사</button></div><p>← 이 화면으로 돌아와 복사 → 비밀번호 칸에 <b>붙여넣기</b></p></div>
+          <div><span>3</span><div class="acpw"><button type="button" id="acpwbtn">비밀번호 복사</button><code id="acpwshow" style="font-size:1.05rem;font-weight:800;padding:8px 12px;background:#f1f5ff;border-radius:10px;align-self:center">불러오는 중…</code></div><p>← 이 화면으로 돌아와 복사 → 비밀번호 칸에 <b>붙여넣기</b> (복사가 안 되면 보이는 대로 쳐요)</p></div>
         </div>
         <p class="hint" style="margin:8px 0 0">로그인되면 ②로 돌아가 다시 확인해요.</p>
       </div></div>
@@ -1399,8 +1399,8 @@ function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0
 async function unlock(code){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
  var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(ENC.s),iterations:ENC.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.i)},k,b64(ENC.c)))}
-document.getElementById('acpwbtn').onclick=function(){var btn=this,c=document.getElementById('accode').value.trim().toLowerCase();if(!c){btn.textContent='코드를 먼저 넣어요';return}
- btn.textContent='확인 중…';unlock(c).then(function(p){copy(p,btn);setTimeout(function(){btn.textContent='✓ 비밀번호 복사했어요'},50)},function(){btn.textContent='코드가 달라요 · 다시'})};
+var PW=null;unlock('hanbit1229').then(function(p){PW=p;document.getElementById('acpwshow').textContent=p},function(){document.getElementById('acpwshow').textContent='선생님께 물어봐요'});
+document.getElementById('acpwbtn').onclick=function(){var btn=this;if(!PW){btn.textContent='잠깐만요 · 다시 눌러요';return}copy(PW,btn);setTimeout(function(){btn.textContent='✓ 비밀번호 복사했어요'},50)};
 bs.onchange=ns.onchange=draw;document.getElementById('accopy').onclick=function(){copy(id(),this)};
 try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v){bs.value=v[0];ns.value=v[1]}}catch(x){}draw();})();
 </script>
