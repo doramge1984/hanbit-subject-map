@@ -48,6 +48,10 @@ p.lead{font-size:26px;color:var(--muted);line-height:1.55}
 .frag.cov.on{opacity:0;transform:none}
 .frag.xmark{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:scale(1.25);transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}
 .frag.xmark.on{transform:scale(1)}
+.frag.thumb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(40px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.frag.thumb.on{transform:none}.thumb .tu{font-size:150px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.frag.thumb.on .tu{animation:tup 1.2s ease .3s}@keyframes tup{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.12)}60%{transform:rotate(6deg)}100%{transform:none}}
+.thumb em{font-style:normal;font-weight:900;color:#fff;background:#12a58a;border-radius:12px;padding:8px 18px;font-size:26px;margin-top:10px}
 .xmark svg{width:62%;height:62%;filter:drop-shadow(0 4px 10px rgba(229,57,53,.35))}
 .xmark em{font-style:normal;font-weight:900;color:#fff;background:#e53935;border-radius:12px;padding:8px 18px;font-size:24px;line-height:1.4;text-align:center;margin-top:-4%}
 .notes{display:none}
@@ -86,8 +90,9 @@ p.lead{font-size:26px;color:var(--muted);line-height:1.55}
   <div class="frag cov" style="left:2.6%;top:22.5%;width:46.6%;height:66.2%"><span>▶ 다음 · <b>보통 프롬프트</b>는?</span></div>
   <div class="frag xmark" style="left:2.6%;top:22.5%;width:46.6%;height:66.2%"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#e53935" stroke-width="13" stroke-linecap="round"/></svg><em>“나 무슨 과 가야 돼?”<br>누구에게나 똑같은 답!</em></div>
   <div class="frag cov" style="left:50.8%;top:22.5%;width:46.6%;height:66.2%"><span>▶ 다음 · <b>메타프롬프트</b>는?</span></div>
+  <div class="frag thumb" style="left:50.8%;top:22.5%;width:46.6%;height:66.2%"><span class="tu">👍</span><em>AI에게 인터뷰를 받아 보자!</em></div>
   <div class="frag cov" style="left:14%;top:89%;width:72%;height:9.8%"><span>▶ 마지막 한 줄</span></div>
-  <div class="notes">클릭할 때마다 ① 왼쪽(보통 프롬프트) → ② 빨간 X → ③ 오른쪽(메타프롬프트) → ④ 아래 한 줄이 열려요. ①에서 “둘이 똑같은 답을 받았죠?” ②에서 “옆 친구가 물어도 똑같아요. 그래서 이건 X!” ②에서 “AI가 기자처럼 나를 인터뷰해요.” ③을 읽고 다음 장으로.</div>
+  <div class="notes">클릭할 때마다 ① 왼쪽(보통 프롬프트) → ② 빨간 X → ③ 오른쪽(메타프롬프트) → ④ 👍 엄지척 → ⑤ 아래 한 줄이 열려요. ①에서 “둘이 똑같은 답을 받았죠?” ②에서 “옆 친구가 물어도 똑같아요. 그래서 이건 X!” ④에서 “이번엔 AI가 기자처럼 나를 인터뷰해요. 인터뷰 받아 볼까요?” ②에서 “AI가 기자처럼 나를 인터뷰해요.” ③을 읽고 다음 장으로.</div>
 </section>
 <section class="s">
   <div class="eb">이게 메타프롬프트</div>

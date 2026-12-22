@@ -250,6 +250,12 @@ body.tm .metarev{display:none}
 .mv.gone{opacity:0;transform:scale(.98);pointer-events:none}
 .mv.mvX{left:2.6%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:scale(1.25);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mv.mvX.gone{opacity:1;transform:scale(1)}
+.mv.mvG{left:50.8%;top:22.5%;width:46.6%;height:66.2%;background:transparent;opacity:0;transform:translateY(30px);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.mv.mvG.gone{opacity:1;transform:none}
+.mvG .tu{font-size:clamp(3rem,11vw,8rem);line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.mv.mvG.gone .tu{animation:tup 1.2s ease .3s}
+@keyframes tup{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.12)}60%{transform:rotate(6deg)}100%{transform:none}}
+.mvG em{font-style:normal;font-weight:900;color:#fff;background:#12a58a;border-radius:12px;padding:6px 14px;font-size:clamp(.75rem,1.6vw,1.15rem);margin-top:2%}
 .mvX svg{width:62%;height:62%;filter:drop-shadow(0 4px 10px rgba(229,57,53,.35))}
 .mvX em{font-style:normal;font-weight:900;color:#fff;background:#e53935;border-radius:12px;padding:6px 14px;font-size:clamp(.75rem,1.6vw,1.15rem);line-height:1.4;text-align:center;margin-top:-4%}
 .mvreset{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:rgba(31,42,68,.75);color:#fff;font:inherit;font-size:.78rem;padding:5px 12px;cursor:pointer;opacity:0;transition:opacity .3s}
@@ -516,13 +522,14 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="mv mvL"><span>▶ 다음을 누르면<br><b>보통 프롬프트</b>는?</span></div>
         <div class="mv mvX" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#e53935" stroke-width="13" stroke-linecap="round"/></svg><em>“나 무슨 과 가야 돼?”<br>누구에게나 똑같은 답!</em></div>
         <div class="mv mvR"><span>▶ 한 번 더 누르면<br><b>메타프롬프트</b>는?</span></div>
+        <div class="mv mvG" aria-hidden="true"><span class="tu">👍</span><em>AI에게 인터뷰를 받아 보자!</em></div>
         <div class="mv mvB"><span>▶ 마지막 한 줄</span></div>
         <button type="button" class="mvreset" aria-label="처음부터">↺ 처음부터</button>
         <div class="mvnav"><button type="button" class="mvprev" aria-label="이전">◀ 이전</button><button type="button" class="mvnext" aria-label="다음">다음 ▶</button></div>
       </div>
       <div class="tonly tblock"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 메타프롬프트 웹PPT (그림 → 이게 메타프롬프트 → 한 줄씩 켜 보기)</p>
       <div class="deckbox">
-        <iframe src="meta.html?v=37" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
+        <iframe src="meta.html?v=44" title="메타프롬프트 웹PPT" loading="lazy"></iframe>
       </div>
       <div style="height:3.2em" aria-hidden="true"></div></div>
       <a href="img/step1-guide.jpg" target="_blank" rel="noopener" style="display:block;margin:0 0 14px"><img src="img/step1-guide.jpg" alt="1단계: AI가 나를 인터뷰해서 학과를 찾아요. 프롬프트 붙여 넣기, 질문 3개에 답하기, 학과 2개 받기, 한 줄 카드 적기" style="width:100%;height:auto;border-radius:16px;box-shadow:0 6px 18px rgba(36,53,81,.1)"></a>
