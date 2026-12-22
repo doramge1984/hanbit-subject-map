@@ -272,6 +272,10 @@ body.tm .metarev{display:none}
 .mypost .pn{font-size:.78rem;font-weight:700;color:rgba(0,0,0,.55)}.mypost .pw{font-size:1.25rem;font-weight:900;color:#1f2a44;margin:4px 0;word-break:keep-all}
 .mypost .pnear{font-size:.82rem;color:rgba(0,0,0,.6)}.mypost .pst{margin-top:8px;font-size:.72rem;font-weight:800;color:#2e7d32}
 @keyframes pinin{from{opacity:0;transform:translateY(-14px) rotate(-2deg)}}
+.cwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.cwp{position:relative;min-height:84px;padding:12px 10px 8px;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.1);transform:rotate(var(--r));font-size:.82rem;animation:pinin .4s ease}
+.cwp:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e53935}
+.cwp b{display:block;font-size:1rem;color:#1f2a44;margin-top:3px;word-break:keep-all}.cwp.me{outline:3px solid #1a73e8}
 .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
   .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2.on,.stychip.on{background:#f3cf6f;border-color:#e0b13f}
@@ -598,8 +602,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <div class="mypost" id="mypost" hidden><span class="pin"></span><div class="pn"></div><div class="pw"></div><div class="pnear"></div><div class="pst">📌 선생님 벽에 붙었어요</div></div>
         <p class="hint" id="mypost0" style="margin:0">희망 학과를 적으면 여기에 내 포스트잇이 붙고, 선생님 화면의 <b>포스트잇 벽</b>에도 같이 붙어요.</p>
       </div>
+      <div id="classwall" hidden style="margin-top:14px"><p style="margin:0 0 8px;font-weight:900">📌 우리 반 포스트잇 <span id="cwn" style="color:#5f6368;font-weight:700"></span></p><div class="cwgrid" id="cwgrid"></div></div>
       <div class="tonly tblock" style="margin-top:14px"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 반 전체 포스트잇 벽 (몇 명이 붙였는지 실시간) · <a href="teacher.html?view=wall" target="_blank" rel="noopener">새 탭에서 크게 ↗</a> <span style="color:#80868b">· 처음 한 번은 새 탭에서 선생님 구글 계정으로 로그인해요</span></p>
-        <iframe src="teacher.html?view=wall&amp;embed=1&amp;v=43" title="포스트잇 벽" loading="lazy" style="width:100%;height:520px;border:1px solid #e8eaed;border-radius:14px;background:#f8f9fa"></iframe>
+        <iframe src="teacher.html?view=wall&amp;embed=1&amp;v=45" title="포스트잇 벽" loading="lazy" style="width:100%;height:520px;border:1px solid #e8eaed;border-radius:14px;background:#f8f9fa"></iframe>
       </div>
       <div style="height:2em" aria-hidden="true"></div>
       <div class="card" style="background:#f3faf7;border:2px solid #7cc9a8;margin:0">
@@ -1340,7 +1345,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
 <script>
 (function(){ var T=['red','blue','purple','gold','green']; document.querySelectorAll('.prompt-box').forEach(function(b,i){ if(!b.dataset.tone) b.dataset.tone=T[i%T.length]; }); })();
 </script>
-<script type="module" src="fbsync.js?v=41"></script>
+<script type="module" src="fbsync.js?v=45"></script>
 <div id="bigview" role="dialog" aria-modal="true" aria-label="크게 보기"><span class="bvt" id="bvt"></span><button type="button" class="bvclose" id="bvclose">✕ 교안으로 돌아가기 (Esc)</button><iframe id="bvframe" title="크게 보기" data-big="1" allowfullscreen></iframe></div>
 <script>
 (function(){
@@ -1496,5 +1501,12 @@ P.querySelector('.pn').textContent=(c&&n?c+'반 '+n+'번':'반·번호를 골라
 P.querySelector('.pst').textContent=(c&&n)?'📌 선생님 벽에 붙었어요':'반·번호를 고르면 선생님 벽에 붙어요';
 var was=P.hidden;P.hidden=false;Z.hidden=true;if(was){P.style.animation='none';P.offsetHeight;P.style.animation=''}}
 box.addEventListener('input',upd);box.addEventListener('change',upd);setTimeout(upd,300);setTimeout(upd,1500);})();</script>
+<script>(function(){var W=document.getElementById('classwall'),G=document.getElementById('cwgrid'),N=document.getElementById('cwn'),cur=null;var COL=['#fff59d','#ffccbc','#c8e6c9','#b3e5fc','#e1bee7','#ffe0b2'];
+function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(L){if(!L){W.hidden=true;return}L=L.filter(function(r){return (r.want||'').trim()}).sort(function(a,b){return (+a.num||0)-(+b.num||0)});if(!L.length){W.hidden=true;return}W.hidden=false;N.textContent='· '+L.length+'장';
+G.innerHTML=L.map(function(r){var h=((+r.num||0)*37)%COL.length,rot=(((+r.num||0)*7)%7-3)*.8;return '<div class="cwp'+(r.mine?' me':'')+'" style="background:'+COL[h]+';--r:'+rot+'deg">'+esc(r.num)+'번 · '+esc(r.nick)+'<b>'+esc(r.want)+'</b></div>'}).join('')}
+function watch(){if(!window.WFB||!WFB.onWall)return;var c='';try{c=(JSON.parse(localStorage.getItem('wirye_me')||'{}')||{}).cls||''}catch(e){}if(c===cur)return;cur=c;W.hidden=true;WFB.onWall(c,draw)}
+function start(){watch();document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-me="cls"]'))setTimeout(watch,200)})}
+if(window.WFB)start();else window.addEventListener('wfb-ready',start);})();</script>
 </body>
 </html>

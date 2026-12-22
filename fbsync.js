@@ -1,7 +1,7 @@
 // 위례한빛고 특강 — 파이어베이스 저장(반·번호·닉네임만, 실명 받지 않음)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyALYOUWO0I9s60z7cLZ-cFnpHgavYsFLvU",authDomain:"wirye-hanbit-subject.firebaseapp.com",projectId:"wirye-hanbit-subject",storageBucket:"wirye-hanbit-subject.firebasestorage.app",messagingSenderId:"762671459168",appId:"1:762671459168:web:2e5c8c47de387a4ebdcc05"};
 const app=initializeApp(cfg), auth=getAuth(app), db=getFirestore(app);
 const ME_KEY='wirye_me';
@@ -19,9 +19,11 @@ function save(fields){
     const data={cls:clip(m.cls,10),num:clip(m.num,4),nick:clip(m.nick,20),updatedAt:serverTimestamp()};
     for(const k of ['want','near','kw','subj','major','plan1','plan2','plan3','memo']) if(k in pending) data[k]=clip(pending[k],1500);
     pending={};
-    try{await ready; if(!uid) await ready; await setDoc(doc(db,'cards',uid),data,{merge:true}); emit('saved');}catch(e){console.warn(e);emit('error');}
+    try{await ready; if(!uid) await ready; await setDoc(doc(db,'cards',uid),data,{merge:true}); emit('saved'); if('want' in data||'near' in data||'nick' in data){ const w={cls:data.cls,num:data.num,nick:data.nick,updatedAt:serverTimestamp()}; if('want' in data) w.want=clip(data.want,60); if('near' in data) w.near=clip(data.near,60); setDoc(doc(db,'wall',uid),w,{merge:true}).catch(()=>{}); } }catch(e){console.warn(e);emit('error');}
   },700);
 }
 async function load(){try{await ready;const s=await getDoc(doc(db,'cards',uid));return s.exists()?s.data():null;}catch(e){return null;}}
-window.WFB={get ready(){return ready},save,load,me,setMe,newSession,on:f=>listeners.push(f)};
+let wallUnsub=null;
+async function onWall(cls,cb){ if(wallUnsub){wallUnsub();wallUnsub=null;} if(!cls) return; try{await ready; wallUnsub=onSnapshot(query(collection(db,'wall'),where('cls','==',String(cls))),snap=>cb(snap.docs.map(d=>Object.assign({_id:d.id,mine:d.id===uid},d.data()))),()=>cb(null));}catch(e){cb(null);} }
+window.WFB={get ready(){return ready},onWall,save,load,me,setMe,newSession,on:f=>listeners.push(f)};
 window.dispatchEvent(new Event('wfb-ready'));
