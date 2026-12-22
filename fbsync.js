@@ -25,5 +25,8 @@ function save(fields){
 async function load(){try{await ready;const s=await getDoc(doc(db,'cards',uid));return s.exists()?s.data():null;}catch(e){return null;}}
 let wallUnsub=null;
 async function onWall(cls,cb){ if(wallUnsub){wallUnsub();wallUnsub=null;} if(!cls) return; try{await ready; wallUnsub=onSnapshot(query(collection(db,'wall'),where('cls','==',String(cls))),snap=>cb(snap.docs.map(d=>Object.assign({_id:d.id,mine:d.id===uid},d.data()))),()=>cb(null));}catch(e){cb(null);} }
-window.WFB={get ready(){return ready},onWall,save,load,me,setMe,newSession,on:f=>listeners.push(f)};
+async function setLive(id,k,pin){try{await ready;await setDoc(doc(db,'live',String(id)),{k:Number(k)|0,pin:String(pin||''),at:serverTimestamp()});}catch(e){console.warn('live',e);}}
+let liveUnsub=null;
+async function onLive(cb){try{await ready;if(liveUnsub)liveUnsub();liveUnsub=onSnapshot(collection(db,'live'),snap=>{const m={};snap.docs.forEach(d=>{const x=d.data();m[d.id]={k:x.k,at:x.at&&x.at.toMillis?x.at.toMillis():Date.now()};});cb(m);},()=>{});}catch(e){}}
+window.WFB={get ready(){return ready},onWall,setLive,onLive,save,load,me,setMe,newSession,on:f=>listeners.push(f)};
 window.dispatchEvent(new Event('wfb-ready'));

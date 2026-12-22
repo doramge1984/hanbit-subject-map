@@ -22,6 +22,13 @@ service cloud.firestore {
         && okStr(request.resource.data, 'plan3', 1500);
       allow delete: if isTeacher();
     }
+    match /live/{d} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['k','pin','at'])
+        && request.resource.data.pin == '1111'
+        && request.resource.data.k is int && request.resource.data.k >= 0 && request.resource.data.k <= 30;
+    }
     match /wall/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
