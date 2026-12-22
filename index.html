@@ -234,7 +234,14 @@
   .tfaq{margin-top:10px;font-size:.9rem}.tfaq summary{cursor:pointer;font-weight:800;color:#1967d2}.tfaq ul{margin:6px 0 0;padding-left:18px;line-height:1.7}
   
   .acg{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px dashed #e3e6ee}.acg b{color:#243551;font-size:.9rem}.acg span{display:flex;flex-wrap:wrap;gap:5px}.acg code{background:#eef3fd;color:#1a4fb8;border-radius:7px;padding:2px 7px;font-weight:700;font-size:.86rem}
-  .acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
+  .acrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed #ecd9a0}
+.acrow:last-of-type{border-bottom:0}
+.aclab{min-width:4.6em;font-weight:800;color:#5f6368}
+.acval{font-size:1.35rem;font-weight:900;color:#1a56c4;letter-spacing:.02em;min-width:7em}
+.acrow button,.acrow .acgo{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;background:#1a73e8;color:#fff}
+.acrow .acgo{background:#fff;color:#1a73e8;border:2px solid #1a73e8}
+.acflow{margin:10px 0 0;font-size:.88rem;color:#5f6368;line-height:1.6}.acflow span{color:#80868b}
+.acpw{display:flex;gap:6px;flex-wrap:wrap}.acpw input{font:inherit;border:1.5px solid #c9d7f5;border-radius:12px;padding:9px 12px;width:170px}
   [data-me]{font:inherit}select[data-me]{border:1.5px solid #dadce0;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700;min-width:84px}
   .stybox{margin:0 0 .8em;padding:10px 12px;background:#fff8ec;border:1.5px solid #f3d98a;border-radius:14px}.stychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.stychip{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2{border:1.5px solid #f0c75e;background:#fff;color:#5a4300;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer}.stychip2.on,.stychip.on{background:#f3cf6f;border-color:#e0b13f}
   .sparkbtn{position:relative;display:inline-block;padding:16px 26px;border-radius:18px;font-weight:900;font-size:1.08rem;color:#fff;text-decoration:none;background:linear-gradient(120deg,#4285f4,#9b72cb,#d96570,#f6b26b,#4285f4);background-size:300% 100%;animation:sparkBg 4s linear infinite,sparkGlow 1.6s ease-in-out infinite;overflow:hidden}
@@ -451,12 +458,9 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
     <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px">내 <b>반</b>과 <b>번호</b>를 고르면 내 아이디가 나와요. (1반 1번 → aa101, 2반 1번 → aa201)</p>
       <div class="acsel"><label>반 <select id="acban"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>번호 <select id="acno"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label></div>
       <div id="acpick" class="acpick" hidden>
-        <p class="acmine">내가 빌린 계정 <b id="acid"></b></p>
-        <div class="acsteps">
-          <div><span>1</span><button type="button" id="accopy">아이디 복사</button></div>
-          <div><span>2</span><a id="aclogin" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 로그인 열기</a><p>→ 아이디 칸에 <b>붙여넣기</b> → 다음</p></div>
-          <div><span>3</span><div class="acpw"><button type="button" id="acpwbtn">비밀번호 복사</button><code id="acpwshow" style="font-size:1.05rem;font-weight:800;padding:8px 12px;background:#f1f5ff;border-radius:10px;align-self:center">불러오는 중…</code></div><p>← 이 화면으로 돌아와 복사 → 비밀번호 칸에 <b>붙여넣기</b> (복사가 안 되면 보이는 대로 쳐요)</p></div>
-        </div>
+        <div class="acrow"><span class="aclab">아이디</span><b id="acid" class="acval"></b><button type="button" id="accopy">아이디 복사</button><a id="aclogin" class="acgo" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 로그인 열기 ↗</a></div>
+        <div class="acrow"><span class="aclab">비밀번호</span><b id="acpwshow" class="acval">불러오는 중…</b><button type="button" id="acpwbtn">비밀번호 복사</button></div>
+        <p class="acflow"><b>아이디 복사</b> → <b>구글 로그인 열기</b> → 아이디 붙여넣기 → 다음 → 이 화면으로 돌아와 <b>비밀번호 복사</b> → 붙여넣기 <span>(복사가 안 되면 보이는 대로 쳐요)</span></p>
         <p class="hint" style="margin:8px 0 0">로그인되면 ②로 돌아가 다시 확인해요.</p>
       </div></div>
     <p class="hint" style="margin-top:8px">수업이 끝나면 크롬 프로필에서 <b>로그아웃</b>해요. 빌린 계정에는 이름·점수 같은 개인정보를 적지 않아요.</p></div>
