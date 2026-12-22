@@ -781,6 +781,8 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
           <p class="fxt">이 과목이 섞여 있어도 괜찮아요. 3단계에서 AI와 과목 지도가 ‘학교 지정’으로 따로 표시해 줘요.</p>
         </div></details>
         <p class="hint" id="rankstat" style="margin:8px 0 0">1단계 카드의 반·번호가 있으면 선생님 화면에 함께 저장돼요.</p>
+        <div id="classwall2" hidden style="margin-top:14px"><p style="margin:0 0 8px;font-weight:900">📌 우리 반 2단계 포스트잇 <span id="cwn2" style="color:#5f6368;font-weight:700"></span></p><div class="cwgrid" id="cwgrid2"></div></div>
+        <div class="tonly tblock" style="margin-top:14px"><p class="hint" style="margin:0 0 6px">👩‍🏫 강사 모드에서만 보여요 · 반 전체 포스트잇 벽 (2단계 ✓ 표시로 진행 확인)</p><iframe src="teacher.html?view=wall&amp;embed=1&amp;v=45" title="반 포스트잇 벽" style="width:100%;height:460px;border:1px solid #dadce0;border-radius:12px" loading="lazy"></iframe><a href="teacher.html?view=wall" target="_blank" rel="noopener" class="hint">새 탭에서 크게 열기 ↗</a></div>
       </div>
       <details class="optbox" style="margin:1.2em 0 0"><summary>👀 실제로 이렇게 나와요 · 컴퓨터공학으로 돌려 본 결과</summary>
       <div class="exshot"><div class="exh">실제로 이렇게 나와요 <span>· 컴퓨터공학으로 돌려 본 결과 (50초) · 안에서 스크롤해요</span></div>
@@ -1394,7 +1396,7 @@ E블록 (화 3교시, 목 3교시, 금 6교시): 일본어, 중국어, 한문
 <script>
 (function(){ var T=['red','blue','purple','gold','green']; document.querySelectorAll('.prompt-box').forEach(function(b,i){ if(!b.dataset.tone) b.dataset.tone=T[i%T.length]; }); })();
 </script>
-<script type="module" src="fbsync.js?v=45"></script>
+<script type="module" src="fbsync.js?v=46"></script>
 <div id="bigview" role="dialog" aria-modal="true" aria-label="크게 보기"><span class="bvt" id="bvt"></span><button type="button" class="bvclose" id="bvclose">✕ 교안으로 돌아가기 (Esc)</button><iframe id="bvframe" title="크게 보기" data-big="1" allowfullscreen></iframe></div>
 <script>
 (function(){
@@ -1553,7 +1555,8 @@ var was=P.hidden;P.hidden=false;Z.hidden=true;if(was){P.style.animation='none';P
 box.addEventListener('input',upd);box.addEventListener('change',upd);setTimeout(upd,300);setTimeout(upd,1500);})();</script>
 <script>(function(){var W=document.getElementById('classwall'),G=document.getElementById('cwgrid'),N=document.getElementById('cwn'),cur=null;var COL=['#fff59d','#ffccbc','#c8e6c9','#b3e5fc','#e1bee7','#ffe0b2'];
 function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function draw(L){if(!L){W.hidden=true;return}L=L.filter(function(r){return (r.want||'').trim()}).sort(function(a,b){return (+a.num||0)-(+b.num||0)});if(!L.length){W.hidden=true;return}W.hidden=false;N.textContent='· '+L.length+'장';
+var W2=document.getElementById('classwall2'),G2=document.getElementById('cwgrid2'),N2=document.getElementById('cwn2');function draw2(L){if(!W2)return;L=(L||[]).filter(function(r){return (r.subj||'').trim()}).sort(function(a,b){return (+a.num||0)-(+b.num||0)});if(!L.length){W2.hidden=true;return}W2.hidden=false;N2.textContent='· '+L.length+'장';G2.innerHTML=L.map(function(r){var h=((+r.num||0)*37+2)%COL.length,rot=(((+r.num||0)*5)%7-3)*.8,sj=String(r.subj||'').split(/[,，、]\s*/).filter(Boolean).slice(0,3).join(' · ');return '<div class="cwp'+(r.mine?' me':'')+'" style="background:'+COL[h]+';--r:'+rot+'deg">'+esc(r.num)+'번 · '+esc(r.nick)+'<b>'+esc(r.want||'')+'</b><span style="display:block;font-size:.82rem;margin-top:4px">'+esc(sj)+'</span></div>'}).join('')}
+function draw(L){draw2(L);if(!L){W.hidden=true;return}L=L.filter(function(r){return (r.want||'').trim()}).sort(function(a,b){return (+a.num||0)-(+b.num||0)});if(!L.length){W.hidden=true;return}W.hidden=false;N.textContent='· '+L.length+'장';
 G.innerHTML=L.map(function(r){var h=((+r.num||0)*37)%COL.length,rot=(((+r.num||0)*7)%7-3)*.8;return '<div class="cwp'+(r.mine?' me':'')+'" style="background:'+COL[h]+';--r:'+rot+'deg">'+esc(r.num)+'번 · '+esc(r.nick)+'<b>'+esc(r.want)+'</b></div>'}).join('')}
 function watch(){if(!window.WFB||!WFB.onWall)return;var c='';try{c=(JSON.parse(localStorage.getItem('wirye_me')||'{}')||{}).cls||''}catch(e){}if(c===cur)return;cur=c;W.hidden=true;WFB.onWall(c,draw)}
 function start(){watch();document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-me="cls"]'))setTimeout(watch,200)})}

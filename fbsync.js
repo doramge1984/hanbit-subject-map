@@ -19,7 +19,7 @@ function save(fields){
     const data={cls:clip(m.cls,10),num:clip(m.num,4),nick:clip(m.nick,20),updatedAt:serverTimestamp()};
     for(const k of ['want','near','kw','subj','major','plan1','plan2','plan3','memo']) if(k in pending) data[k]=clip(pending[k],1500);
     pending={};
-    try{await ready; if(!uid) await ready; await setDoc(doc(db,'cards',uid),data,{merge:true}); emit('saved'); if('want' in data||'near' in data||'nick' in data){ const w={cls:data.cls,num:data.num,nick:data.nick,updatedAt:serverTimestamp()}; if('want' in data) w.want=clip(data.want,60); if('near' in data) w.near=clip(data.near,60); setDoc(doc(db,'wall',uid),w,{merge:true}).catch(()=>{}); } }catch(e){console.warn(e);emit('error');}
+    try{await ready; if(!uid) await ready; await setDoc(doc(db,'cards',uid),data,{merge:true}); emit('saved'); if('want' in data||'near' in data||'nick' in data){ const w={cls:data.cls,num:data.num,nick:data.nick,updatedAt:serverTimestamp()}; if('want' in data) w.want=clip(data.want,60); if('near' in data) w.near=clip(data.near,60); setDoc(doc(db,'wall',uid),w,{merge:true}).catch(()=>{}); } if('subj' in data){ setDoc(doc(db,'wall',uid),{cls:data.cls,num:data.num,nick:data.nick,subj:clip(data.subj,120),updatedAt:serverTimestamp()},{merge:true}).catch(()=>{}); } }catch(e){console.warn(e);emit('error');}
   },700);
 }
 async function load(){try{await ready;const s=await getDoc(doc(db,'cards',uid));return s.exists()?s.data():null;}catch(e){return null;}}

@@ -25,10 +25,11 @@ service cloud.firestore {
     match /wall/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['cls','num','nick','want','near','updatedAt'])
+        && request.resource.data.keys().hasOnly(['cls','num','nick','want','near','subj','updatedAt'])
         && okStr(request.resource.data, 'cls', 10) && okStr(request.resource.data, 'num', 4)
         && okStr(request.resource.data, 'nick', 20) && okStr(request.resource.data, 'want', 60)
-        && okStr(request.resource.data, 'near', 60);
+        && okStr(request.resource.data, 'near', 60)
+        && okStr(request.resource.data, 'subj', 120);
       allow delete: if isTeacher();
     }
   }
