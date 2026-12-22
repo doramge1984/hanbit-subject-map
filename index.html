@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>프롬프트로 짜는 내 2·3학년 과목 로드맵 · 위례한빛고 1학년 특강</title>
-<meta name="claude:search" content="고등학교 1학년이 프롬프트와 AI로 2·3학년 선택과목 로드맵을 직접 짜 보는 45분 실습 웹교안입니다. 대학 권장과목 문서를 먼저 소스로 넣어 희망 학과의 과목을 찾고, 그 결과를 소스로 바꿔 학교 편제표와 겹쳐 학기별 계획과 우선순위를 정합니다. 흰 바탕에 구글 블루와 제미나이 그라데이션, 접고 펼치는 단계 카드와 완료 버튼, 복사 버튼이 있는 프롬프트가 있고, 강사 모드를 켜면 강사 메모가 보입니다.">
+<meta name="claude:search" content="고등학교 1학년이 프롬프트와 AI로 2·3학년 선택과목 로드맵을 직접 짜 보는 50분 실습 웹교안입니다. 대학 권장과목 문서를 먼저 소스로 넣어 희망 학과의 과목을 찾고, 그 결과를 소스로 바꿔 학교 편제표와 겹쳐 학기별 계획과 우선순위를 정합니다. 흰 바탕에 구글 블루와 제미나이 그라데이션, 접고 펼치는 단계 카드와 완료 버튼, 복사 버튼이 있는 프롬프트가 있고, 강사 모드를 켜면 강사 메모가 보입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -422,7 +422,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <p class="sub">가고 싶은 학과를 정하고, 대학이 권하는 과목을 찾고, 그 과목이 우리 학교에서 언제 열리는지 확인해 우선순위를 정해요. 오늘 만든 로드맵은 2학년 과목 수요조사 때 꺼내 쓰고, 3학년 선택 때 다시 고쳐 써요.</p>
   <div class="meta-row">
     <span class="chip">대상 <b>1학년</b></span>
-    <span class="chip">시간 <b>45분</b></span>
+    <span class="chip">시간 <b>50분</b></span>
     <span class="chip">기법 <b>메타프롬프트 · RAG · CoT · 사이트 도구</b></span>
     <span class="chip">입시 <b>2029학년도</b></span>
   </div>
@@ -456,7 +456,7 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
   <div class="card" id="loanacct"><h3>③ 안 되거나 계정이 없으면 · 선생님 계정 빌리기</h3>
     <p>②에서 안 되는 게 있거나 구글 계정이 없으면, 선생님 계정으로 로그인해요. 아이디와 비밀번호를 차례로 복사해서 붙여 넣어요.</p>
     <div id="acctlist" style="margin-top:8px"><p style="margin:0 0 8px">내 <b>반</b>과 <b>번호</b>를 고르면 내 아이디가 나와요. (1반 1번 → aa101, 2반 1번 → aa201)</p>
-      <div class="acsel"><label>반 <select id="acban"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>번호 <select id="acno"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label></div>
+      <div class="acsel"><label>반 <select id="acban"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>번호 <select id="acno"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select></label></div>
       <div id="acpick" class="acpick" hidden>
         <div class="acrow"><span class="aclab">아이디</span><b id="acid" class="acval"></b><button type="button" id="accopy">아이디 복사</button><a id="aclogin" class="acgo" href="https://accounts.google.com/AddSession?continue=https%3A%2F%2Fgemini.google.com%2Fapp" target="_blank" rel="noopener">구글 로그인 열기 ↗</a></div>
         <div class="acrow"><span class="aclab">비밀번호</span><b id="acpwshow" class="acval">불러오는 중…</b><button type="button" id="acpwbtn">비밀번호 복사</button></div>

@@ -49,7 +49,7 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
 </head>
 <body>
 <header><div class="wrap">
-  <span class="tag">12/29 고교학점제 특강 · 수업 전 준비</span>
+  <span class="tag">고교학점제 특강 · 수업 전 준비</span>
   <h1>내 태블릿, 준비됐나요? ✅</h1>
   <p>수업 날 바로 실습할 수 있게 <b>5가지</b>만 미리 확인해요. 10분이면 끝나요.</p>
   <div class="me"><label>반 <select id="cls"><option value="">선택</option></select></label><label>번호 <select id="num"><option value="">선택</option></select></label></div>
@@ -134,7 +134,7 @@ footer{margin-top:26px;font-size:.82rem;color:#5f6673}
     var n=0,no=[];document.querySelectorAll('.step').forEach(function(s){var v=S[s.dataset.k];s.classList.toggle('ok',v===1);s.classList.toggle('no',v===0);if(v===1)n++;if(v===0)no.push(names[s.dataset.k])});
     document.querySelectorAll('.acct button').forEach(function(x){x.classList.toggle('on',x.dataset.a===S.acct)});
     var r=document.getElementById('res');
-    if(n===5){r.className='res ok';r.innerHTML='🎉 준비 완료! 12/29 수업 때 만나요.<small>이 화면을 캡처해 두면 좋아요.</small>'}
+    if(n===5){r.className='res ok';r.innerHTML='🎉 준비 완료! 특강 시간에 만나요.<small>이 화면을 캡처해 두면 좋아요.</small>'}
     else if(no.length){r.className='res no';r.innerHTML='✕ 안 되는 것: '+no.join(', ')+'<small>괜찮아요! 담임 선생님께 알려 주세요. 수업 때 선생님 계정을 빌려줄 수 있어요.</small>'}
     else{r.className='res';r.innerHTML='위 5가지를 해 보고 ✓ 또는 ✕를 눌러요.'}
   }
