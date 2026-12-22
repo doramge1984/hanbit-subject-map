@@ -22,6 +22,8 @@ nav select option{color:#000}
 .btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
 .tag{display:inline-block;background:#e8f0fe;color:#174ea6;border-radius:999px;padding:2px 9px;font-size:.75rem;margin:2px 3px 0 0}
 [hidden]{display:none!important}
+.px{position:absolute;top:4px;right:6px;border:0;background:rgba(0,0,0,.08);color:rgba(0,0,0,.55);width:24px;height:24px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;opacity:.5}.px:hover{opacity:1;background:#e53935;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.chips button{border:2px solid #cfd8e3;background:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;color:#243551}.chips button.on{background:#243551;color:#fff;border-color:#243551}
 .del{float:right;border:0;background:transparent;cursor:pointer;font-size:.9rem;opacity:.45}.del:hover{opacity:1}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .pi{position:relative;min-height:120px;padding:14px 12px 10px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(var(--r));font-size:.9rem;line-height:1.4;animation:pin .4s ease}
@@ -37,7 +39,7 @@ body.embed nav{padding:8px 12px}body.embed nav b{font-size:.9rem}body.embed .wra
 <nav><b>선생님 화면 · 과목 계획 모아 보기</b><select id="cls"><option value="">전체 반</option></select><button id="wallbtn" type="button">📌 포스트잇 보기</button><button id="resetcls" type="button" hidden>🧹 이 반 포스트잇 지우기</button><button id="prep" type="button">사전 점검 표</button><button id="csv" type="button">CSV 받기</button><button id="out" type="button" hidden>로그아웃</button></nav>
 <div class="wrap">
   <div id="gate" class="msg"><p>선생님 구글 계정으로 로그인해야 볼 수 있어요.</p><button class="btn" id="login" type="button">Google 계정으로 로그인</button><p id="err" style="color:#c5221f;font-size:.85rem"></p></div>
-  <div id="main" hidden><div class="sum" id="sum"></div><div id="ptab" hidden style="overflow:auto;margin-bottom:14px"></div><div class="grid" id="list"></div><div class="wall" id="wall" hidden></div></div>
+  <div id="main" hidden><div class="sum" id="sum"></div><div id="ptab" hidden style="overflow:auto;margin-bottom:14px"></div><div class="grid" id="list"></div><div class="chips" id="chips" hidden></div><div class="wall" id="wall" hidden></div></div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -58,7 +60,7 @@ onAuthStateChanged(auth,u=>{
 });
 function render(){
   const cs=[...new Set(rows.map(r=>r.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
-  const sel=$('cls'),cur=sel.value||(window.__qc!==undefined?'':new URLSearchParams(location.search).get('cls')||'');window.__qc=1;sel.innerHTML='<option value="">전체 반</option>'+cs.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+  const sel=$('cls');let cur=sel.value;if(window.__qc===undefined){window.__qc=1;let q=new URLSearchParams(location.search).get('cls');if(q===null){try{q=localStorage.getItem('wirye_wall_cls')}catch(e){}}cur=q||'';}sel.innerHTML='<option value="">전체 반</option>'+[...new Set(cs.concat(cur?[cur]:[]))].map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
   const L=rows.filter(r=>!cur||r.cls===cur).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
   const want={};L.forEach(r=>{const w=(r.want||'').trim();if(w)want[w]=(want[w]||0)+1;});
   $('sum').innerHTML=`<span>학생 <b>${L.length}</b>명</span><span>카드 작성 <b>${L.filter(r=>r.want).length}</b>명</span><span>계획 저장 <b>${L.filter(r=>r.plan1).length}</b>명</span><span>사전 점검 완료 <b>${L.filter(r=>/사전 점검/.test(r.memo||'')&&!/[✕-]/.test((r.memo||'').replace('사전 점검: ',''))).length}</b>명</span><span style="color:#c5221f">점검 중 안 됨 <b>${L.filter(r=>/✕/.test(r.memo||'')).length}</b>명</span>`+Object.entries(want).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>`<span>${esc(k)} ${v}</span>`).join('');
@@ -70,17 +72,21 @@ function render(){
 const Q=new URLSearchParams(location.search);let WALL=Q.get('view')==='wall';if(Q.get('embed'))document.body.classList.add('embed');
 const COL=['#fff59d','#ffccbc','#c8e6c9','#b3e5fc','#e1bee7','#ffe0b2'];
 function stage(r){return r.plan1?'3단계 ✓':r.subj?'2단계 ✓':r.want?'1단계 ✓':'시작'}
-function renderWall(){const w=$('wall'),l=$('list');w.hidden=!WALL;l.hidden=WALL;$('wallbtn').textContent=WALL?'🗂 카드 목록 보기':'📌 포스트잇 보기';if(!WALL)return;
+function renderWall(){const w=$('wall'),l=$('list');w.hidden=!WALL;l.hidden=WALL;$('chips').hidden=!WALL;
+ if(WALL){const cs=['7','8','9','10','11','12'].concat([...new Set(rows.map(r=>r.cls).filter(Boolean))]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const cur0=$('cls').value;$('chips').innerHTML=cs.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===cur0?'on':''}">${esc(c)}반</button>`).join('')+`<button type="button" data-c="" class="${cur0?'':'on'}">전체</button>`;}$('wallbtn').textContent=WALL?'🗂 카드 목록 보기':'📌 포스트잇 보기';if(!WALL)return;
  const cur=$('cls').value;const L=rows.filter(r=>(!cur||r.cls===cur)&&r.want).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
  const all=rows.filter(r=>!cur||r.cls===cur);const s2=all.filter(r=>r.subj).length,s3=all.filter(r=>r.plan1).length;
  $('sum').innerHTML=`<span class="big">📌 붙인 카드 <b>${L.length}</b>장</span><span class="big">2단계 끝 <b>${s2}</b></span><span class="big">3단계 끝 <b>${s3}</b></span>`+(cur?'':'<span>반을 고르면 그 반만 보여요</span>');
- w.innerHTML=L.map(r=>{const h=((+r.num||0)*37+(+r.cls||0)*11)%COL.length;const rot=(((+r.num||0)*7)%7-3)*0.8;return `<div class="pi" style="background:${COL[h]};--r:${rot}deg"><div class="n">${esc(r.cls)}반 ${esc(r.num)}번 · ${esc(r.nick||'')}</div><div class="w">${esc(r.want)}</div>${r.near?`<div style="font-size:.8rem;color:rgba(0,0,0,.6)">+ ${esc(r.near)}</div>`:''}<div class="st">${stage(r)}</div></div>`}).join('')||'<div class="msg">아직 붙은 카드가 없어요.</div>';}
+ w.innerHTML=L.map(r=>{const h=((+r.num||0)*37+(+r.cls||0)*11)%COL.length;const rot=(((+r.num||0)*7)%7-3)*0.8;return `<div class="pi" style="background:${COL[h]};--r:${rot}deg"><button type="button" class="px" data-id="${esc(r._id)}" title="이 포스트잇 지우기">×</button><div class="n">${esc(r.cls)}반 ${esc(r.num)}번 · ${esc(r.nick||'')}</div><div class="w">${esc(r.want)}</div>${r.near?`<div style="font-size:.8rem;color:rgba(0,0,0,.6)">+ ${esc(r.near)}</div>`:''}<div class="st">${stage(r)}</div></div>`}).join('')||'<div class="msg">아직 붙은 카드가 없어요.</div>';}
 $('wallbtn').onclick=()=>{WALL=!WALL;render();renderWall();};
 function resetVis(){$('resetcls').hidden=!$('cls').value;}
+function pickCls(c){const sel=$('cls');if(c&&![...sel.options].some(o=>o.value===c)){const o=document.createElement('option');o.value=o.textContent=c;sel.appendChild(o);}sel.value=c;try{localStorage.setItem('wirye_wall_cls',c)}catch(e){}render();renderPrep();renderWall();resetVis();}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)pickCls(b.dataset.c);});
+$('wall').addEventListener('click',async e=>{const b=e.target.closest('.px');if(!b)return;const r=rows.find(x=>x._id===b.dataset.id);if(!r||!confirm((r.cls||'')+'반 '+(r.num||'')+'번 '+(r.nick||'')+' 포스트잇을 지울까요? 되돌릴 수 없어요.'))return;try{await deleteDoc(doc(db,'cards',b.dataset.id));}catch(err){alert('지우지 못했어요: '+err.code);}});
 $('resetcls').onclick=async()=>{const c=$('cls').value;if(!c)return;const L=rows.filter(r=>r.cls===c);if(!L.length){alert(c+'반 카드가 없어요.');return;}
  if(!confirm(c+'반 카드 '+L.length+'장을 모두 지울까요?\n다른 반 카드는 그대로예요. 지우면 되돌릴 수 없어요.'))return;
  let n=0;for(const r of L){try{await deleteDoc(doc(db,'cards',r._id));n++;}catch(e){}} alert(c+'반 카드 '+n+'장을 지웠어요.');};
-$('cls').onchange=()=>{render();renderPrep();renderWall();resetVis();};
+$('cls').onchange=()=>{try{localStorage.setItem('wirye_wall_cls',$('cls').value)}catch(e){}render();renderPrep();renderWall();resetVis();};
 $('list').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;const r=rows.find(x=>x._id===b.dataset.id);if(!r||!confirm((r.cls||'')+'반 '+(r.num||'')+'번 '+(r.nick||'')+' 카드를 지울까요? 되돌릴 수 없어요.'))return;try{await deleteDoc(doc(db,'cards',b.dataset.id));}catch(err){alert('지우지 못했어요: '+err.code);}});
 $('prep').onclick=()=>{const p=$('ptab');p.hidden=!p.hidden;renderPrep();};
 function renderPrep(){const p=$('ptab');if(p.hidden)return;const cur=$('cls').value;const N=['크롬','로그인','제미나이','노트북 사본','스튜디오'];
