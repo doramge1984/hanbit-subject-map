@@ -22,6 +22,7 @@ nav select option{color:#000}
 .btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
 .tag{display:inline-block;background:#e8f0fe;color:#174ea6;border-radius:999px;padding:2px 9px;font-size:.75rem;margin:2px 3px 0 0}
 [hidden]{display:none!important}
+.del{float:right;border:0;background:transparent;cursor:pointer;font-size:.9rem;opacity:.45}.del:hover{opacity:1}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .pi{position:relative;min-height:120px;padding:14px 12px 10px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(var(--r));font-size:.9rem;line-height:1.4;animation:pin .4s ease}
 .pi:before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#e53935;box-shadow:0 2px 3px rgba(0,0,0,.3)}
@@ -41,7 +42,7 @@ body.embed nav{padding:8px 12px}body.embed nav b{font-size:.9rem}body.embed .wra
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyALYOUWO0I9s60z7cLZ-cFnpHgavYsFLvU",authDomain:"wirye-hanbit-subject.firebaseapp.com",projectId:"wirye-hanbit-subject",storageBucket:"wirye-hanbit-subject.firebasestorage.app",messagingSenderId:"762671459168",appId:"1:762671459168:web:2e5c8c47de387a4ebdcc05"});
 const auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -52,7 +53,7 @@ onAuthStateChanged(auth,u=>{
   if(unsub){unsub();unsub=null;}
   if(!u||u.isAnonymous){$('gate').hidden=false;$('main').hidden=true;$('out').hidden=true;return;}
   $('out').hidden=false;
-  unsub=onSnapshot(collection(db,'cards'),snap=>{rows=snap.docs.map(d=>d.data());$('gate').hidden=true;$('main').hidden=false;render();renderPrep();renderWall();},
+  unsub=onSnapshot(collection(db,'cards'),snap=>{rows=snap.docs.map(d=>Object.assign({_id:d.id},d.data()));$('gate').hidden=true;$('main').hidden=false;render();renderPrep();renderWall();},
     e=>{$('gate').hidden=false;$('main').hidden=true;$('err').textContent=u.email+' 계정은 볼 수 있는 권한이 없어요.';});
 });
 function render(){
@@ -61,7 +62,7 @@ function render(){
   const L=rows.filter(r=>!cur||r.cls===cur).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
   const want={};L.forEach(r=>{const w=(r.want||'').trim();if(w)want[w]=(want[w]||0)+1;});
   $('sum').innerHTML=`<span>학생 <b>${L.length}</b>명</span><span>카드 작성 <b>${L.filter(r=>r.want).length}</b>명</span><span>계획 저장 <b>${L.filter(r=>r.plan1).length}</b>명</span><span>사전 점검 완료 <b>${L.filter(r=>/사전 점검/.test(r.memo||'')&&!/[✕-]/.test((r.memo||'').replace('사전 점검: ',''))).length}</b>명</span><span style="color:#c5221f">점검 중 안 됨 <b>${L.filter(r=>/✕/.test(r.memo||'')).length}</b>명</span>`+Object.entries(want).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>`<span>${esc(k)} ${v}</span>`).join('');
-  $('list').innerHTML=L.map(r=>`<div class="c"><h3>${esc(r.cls)}반 ${esc(r.num)}번 <small>${esc(r.nick)}</small></h3>
+  $('list').innerHTML=L.map(r=>`<div class="c"><h3>${esc(r.cls)}반 ${esc(r.num)}번 <small>${esc(r.nick)}</small><button type="button" class="del" data-id="${esc(r._id)}" title="이 카드 지우기">🗑</button></h3>
     <p>희망 <b>${esc(r.want||'-')}</b> · 비슷한 학과 ${esc(r.near||'-')}</p>
     ${r.memo?`<p style="color:${/✕/.test(r.memo)?'#c5221f':'#137333'}"><b>${esc(r.memo)}</b></p>`:''}<p>검색 낱말 ${esc(r.kw||'-')}</p><p>권장과목 순위 ${(r.subj||'').split(/\s*\/\s*|[,·]/).filter(x=>x.trim()).map(x=>`<span class="tag">${esc(x.trim())}</span>`).join('')||'-'}</p>
     ${r.plan1?`<details><summary>과목 계획 보기</summary><pre>${esc(r.plan1)}</pre>${r.plan2?`<pre>${esc(r.plan2)}</pre>`:''}${r.plan3?`<pre>${esc(r.plan3)}</pre>`:''}</details>`:''}</div>`).join('')||'<div class="msg">아직 저장된 카드가 없어요.</div>';
@@ -76,6 +77,7 @@ function renderWall(){const w=$('wall'),l=$('list');w.hidden=!WALL;l.hidden=WALL
  w.innerHTML=L.map(r=>{const h=((+r.num||0)*37+(+r.cls||0)*11)%COL.length;const rot=(((+r.num||0)*7)%7-3)*0.8;return `<div class="pi" style="background:${COL[h]};--r:${rot}deg"><div class="n">${esc(r.cls)}반 ${esc(r.num)}번 · ${esc(r.nick||'')}</div><div class="w">${esc(r.want)}</div>${r.near?`<div style="font-size:.8rem;color:rgba(0,0,0,.6)">+ ${esc(r.near)}</div>`:''}<div class="st">${stage(r)}</div></div>`}).join('')||'<div class="msg">아직 붙은 카드가 없어요.</div>';}
 $('wallbtn').onclick=()=>{WALL=!WALL;render();renderWall();};
 $('cls').onchange=()=>{render();renderPrep();renderWall();};
+$('list').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;const r=rows.find(x=>x._id===b.dataset.id);if(!r||!confirm((r.cls||'')+'반 '+(r.num||'')+'번 '+(r.nick||'')+' 카드를 지울까요? 되돌릴 수 없어요.'))return;try{await deleteDoc(doc(db,'cards',b.dataset.id));}catch(err){alert('지우지 못했어요: '+err.code);}});
 $('prep').onclick=()=>{const p=$('ptab');p.hidden=!p.hidden;renderPrep();};
 function renderPrep(){const p=$('ptab');if(p.hidden)return;const cur=$('cls').value;const N=['크롬','로그인','제미나이','노트북 사본','스튜디오'];
   const L=rows.filter(r=>/사전 점검/.test(r.memo||'')&&(!cur||r.cls===cur)).sort((a,b)=>(a.cls||'').localeCompare(b.cls||'','ko',{numeric:true})||(+a.num||0)-(+b.num||0));
