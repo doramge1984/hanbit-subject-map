@@ -673,6 +673,13 @@ details.pv>summary::after{content:"";position:absolute;top:0;left:-60%;width:40%
         <button type="button" class="mvreset" aria-label="처음부터">↺ 처음부터</button>
         <div class="mvnav"><button type="button" class="mvfs" aria-label="크게 보기" style="border:0;border-radius:999px;background:rgba(31,42,68,.7);color:#fff;font:inherit;font-weight:700;font-size:clamp(.75rem,1.5vw,.95rem);padding:8px 14px;cursor:pointer">⛶</button><button type="button" class="mvprev" aria-label="이전">◀ 이전</button><button type="button" class="mvnext" aria-label="다음">다음 ▶</button></div>
       </div>
+      <div style="height:1.4em" aria-hidden="true"></div>
+      <p class="plabel" style="margin:0 0 8px">울타리 치는 법 2가지 · 실제 화면 <span style="font-weight:600;color:#7b5bd6">· 그림을 누르면 크게 보여요</span></p>
+      <div class="grid grid-2 two-prompts vs" style="align-items:start">
+        <div class="card" style="margin:0;border:2px solid #d2e3fc"><h3 style="margin-top:0">💬 제미나이 + 파일 첨부</h3><p style="margin:0 0 8px">채팅창 <b>＋</b> → <b>파일 업로드</b> 또는 <b>Drive에서 파일 추가</b> → 질문</p><img class="zoom" src="img/gem-attach.jpg" alt="제미나이 채팅창 더하기 메뉴에서 파일 업로드와 Drive에서 파일 추가에 빨간 네모가 쳐진 화면" style="width:100%;border-radius:10px"></div>
+        <div class="vsmark" aria-label="또는"><span>OR</span></div>
+        <div class="card" style="margin:0;border:3px solid #1a73e8"><h3 style="margin-top:0">📚 제미나이 노트북 <span style="font-size:.75rem;background:#1a73e8;color:#fff;border-radius:999px;padding:2px 10px">오늘 이거!</span></h3><p style="margin:0 0 8px">왼쪽 <b>출처</b>에서 쓸 자료만 체크 → 가운데 아래 채팅창에 질문</p><img class="zoom" id="nbplainimg" src="img/nb-sources-plain.jpg" alt="제미나이 노트북에서 출처 목록과 채팅창에 빨간 네모가 쳐진 화면" style="width:100%;border-radius:10px"></div>
+      </div>
       <div style="height:4.2em" aria-hidden="true"></div>
 
       
@@ -1540,5 +1547,8 @@ G.innerHTML=L.map(function(r){var h=((+r.num||0)*37)%COL.length,rot=(((+r.num||0
 function watch(){if(!window.WFB||!WFB.onWall)return;var c='';try{c=(JSON.parse(localStorage.getItem('wirye_me')||'{}')||{}).cls||''}catch(e){}if(c===cur)return;cur=c;W.hidden=true;WFB.onWall(c,draw)}
 function start(){watch();document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('[data-me="cls"]'))setTimeout(watch,200)})}
 if(window.WFB)start();else window.addEventListener('wfb-ready',start);})();</script>
+<div id="zoombox" hidden role="dialog" aria-modal="true" aria-label="크게 보기"><button type="button" id="zoomx" aria-label="닫기">✕</button><img id="zoomimg" alt=""></div>
+<style>img.zoom{cursor:zoom-in}#zoombox{position:fixed;inset:0;z-index:9999;background:rgba(15,20,40,.88);display:flex;align-items:center;justify-content:center;padding:3vh 3vw}#zoombox[hidden]{display:none}#zoombox img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}#zoomx{position:fixed;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#1f2a44;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}</style>
+<script>(function(){var B=document.getElementById('zoombox'),I=document.getElementById('zoomimg');function close(){B.hidden=true;I.src=''}document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('img.zoom');if(t){e.preventDefault();I.src=t.currentSrc||t.src;I.alt=t.alt;B.hidden=false;return}if(!B.hidden&&(e.target===B||e.target.closest('#zoomx')))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!B.hidden)close()})})();</script>
 </body>
 </html>
